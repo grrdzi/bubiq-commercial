@@ -1,0 +1,100 @@
+/* M3E23 Focus Procurement Operations — screen presentation only.
+   Scoped to three pages. Print/preview styles and business logic remain untouched. */
+@media screen {
+  .bqfo-proc { min-width:0; }
+  .bqfo-proc :is(.bqfo-proc-hero,.supplier-return-header-card,.supplier-return-detail-hero) {
+    min-width:0; padding:clamp(14px,1.8vw,22px); border:1px solid rgb(var(--btp-border));
+    border-radius:18px; background:linear-gradient(125deg,rgb(var(--btp-card)),rgb(var(--btp-surface-2))) !important;
+    box-shadow:inset 0 1px rgb(255 255 255 / .035) !important;
+  }
+  .bqfo-proc :is(.bqfo-proc-hero,.supplier-return-header-card,.supplier-return-detail-hero) h1 {
+    font-size:clamp(1.25rem,1.8vw,1.6rem); letter-spacing:-.035em; overflow-wrap:anywhere;
+  }
+  .bqfo-proc :is(.bqfo-proc-purchase-note,.bqfo-proc-purchase-items,.bqfo-proc-purchase-summary,.supplier-return-editor-section,.supplier-return-summary-card,.supplier-return-detail-main,.supplier-return-detail-aside) {
+    min-width:0; border:1px solid rgb(var(--btp-border)) !important; border-radius:16px;
+    background:rgb(var(--btp-card)) !important; box-shadow:none !important;
+  }
+  .bqfo-proc :is(.bqfo-proc-purchase-note,.bqfo-proc-purchase-items,.bqfo-proc-purchase-summary) { padding:clamp(12px,1.5vw,18px); }
+  .bqfo-proc :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]) { min-width:0; max-width:100%; }
+  .bqfo-proc :is(button,a,input,select,textarea):focus-visible,
+  .bqfo-proc-cancel-dialog :is(button,input,textarea):focus-visible { outline:2px solid rgb(var(--btp-primary)); outline-offset:2px; }
+  .bqfo-proc .number-display { font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .bqfo-proc .bqfo-proc-primary { background:rgb(var(--btp-primary)) !important; color:rgb(var(--btp-primary-foreground)) !important; border-radius:11px; box-shadow:none; }
+  .bqfo-proc .bqfo-proc-primary:not(:disabled):hover { filter:brightness(1.08); transform:none; }
+  /* Purchase: flexible editor + summary and a responsive six-field item editor. */
+  .bqfo-proc-purchase { container:proc-purchase / inline-size; }
+  .bqfo-proc-purchase .bqfo-proc-purchase-layout { grid-template-columns:minmax(0,1fr); gap:16px; align-items:start; }
+  .bqfo-proc-purchase .bqfo-proc-purchase-editor > :not([hidden]) ~ :not([hidden]) { margin-top:16px; }
+  .bqfo-proc-purchase .bqfo-proc-purchase-summary { position:static; }
+  .bqfo-proc-purchase .bqfo-proc-note-fields { grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr)); gap:12px; }
+  .bqfo-proc-purchase .bqfo-proc-note-fields > div { min-width:0; }
+  .bqfo-proc-purchase .purchase-item-table { container:proc-items / inline-size; min-width:0; overflow:visible !important; }
+  .bqfo-proc-purchase .purchase-item-table-scroll { overflow:visible !important; }
+  .bqfo-proc-purchase :is(.bqfo-proc-item-head,.bqfo-proc-item-row) {
+    grid-template-columns:minmax(160px,1fr) minmax(64px,.35fr) minmax(106px,.55fr) minmax(72px,.4fr) minmax(100px,.55fr) minmax(82px,.4fr);
+    gap:8px;
+  }
+  .bqfo-proc-purchase .bqfo-proc-item-row > div { min-width:0; overflow-wrap:anywhere; }
+  .bqfo-proc-purchase .bqfo-proc-item-head { background:rgb(var(--btp-surface-2)); border-radius:13px 13px 0 0; }
+  @container proc-purchase (min-width:1120px) {
+    .bqfo-proc-purchase .bqfo-proc-purchase-layout { grid-template-columns:minmax(0,1fr) minmax(300px,320px); }
+  }
+  @container proc-items (max-width:759px) {
+    .bqfo-proc-purchase .bqfo-proc-item-head { display:none; }
+    .bqfo-proc-purchase .bqfo-proc-item-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:12px; }
+    .bqfo-proc-purchase .bqfo-proc-item-row > :first-child,
+    .bqfo-proc-purchase .bqfo-proc-item-row > :last-child { grid-column:1/-1; }
+    .bqfo-proc-purchase .bqfo-proc-item-row > :nth-child(n+2):nth-child(-n+5)::before {
+      display:block; margin-bottom:5px; font-size:10px; font-weight:700; text-align:left; color:rgb(var(--btp-text-muted));
+    }
+    .bqfo-proc-purchase .bqfo-proc-item-row > :nth-child(2)::before { content:"Qty"; }
+    .bqfo-proc-purchase .bqfo-proc-item-row > :nth-child(3)::before { content:"Harga Awal"; }
+    .bqfo-proc-purchase .bqfo-proc-item-row > :nth-child(4)::before { content:"Disc"; }
+    .bqfo-proc-purchase .bqfo-proc-item-row > :nth-child(5)::before { content:"Modal Final"; }
+  }
+  @container proc-items (max-width:300px) {
+    .bqfo-proc-purchase .bqfo-proc-item-row { grid-template-columns:minmax(0,1fr); }
+  }
+  /* Return create: do not clip the existing in-place batch/product dropdowns. */
+  .bqfo-proc-return-create .supplier-return-workspace {
+    display:flex; flex-wrap:wrap; align-items:flex-start; gap:14px; overflow:visible !important;
+  }
+  .bqfo-proc-return-create .supplier-return-editor-section { flex:1 1 650px; min-width:0; }
+  .bqfo-proc-return-create .supplier-return-summary-column { flex:1 1 286px; min-width:0; }
+  .bqfo-proc-return-create .supplier-return-control-strip {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); align-items:end; gap:10px;
+    background:rgb(var(--btp-surface-2)) !important; border-radius:15px 15px 0 0; overflow:visible !important;
+  }
+  .bqfo-proc-return-create .supplier-return-item-card {
+    min-width:0; border-radius:13px; background:rgb(var(--btp-surface-2)) !important;
+    box-shadow:none !important; overflow:visible !important;
+  }
+  .bqfo-proc-return-create .bqfo-proc-return-fields { grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:10px; }
+  .bqfo-proc-return-create :is(.bqfo-proc-return-fields,.supplier-return-control-strip) > div { min-width:0; }
+  /* Return detail: one scroll region with a wrapping action sidebar. */
+  .bqfo-proc-return-detail { display:block; min-height:0; overflow-y:auto !important; }
+  .bqfo-proc-return-detail .bqfo-proc-detail-workspace { overflow:visible; min-height:0; }
+  .bqfo-proc-return-detail .supplier-return-detail-layout { display:flex; flex-wrap:wrap; align-items:flex-start; gap:14px; }
+  .bqfo-proc-return-detail .supplier-return-detail-main { flex:1 1 620px; overflow:visible; }
+  .bqfo-proc-return-detail .supplier-return-detail-aside { flex:1 1 320px; position:static; max-height:none; }
+  .bqfo-proc-return-detail .bqfo-proc-detail-metrics { grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); gap:8px; }
+  .bqfo-proc-return-detail :is(.supplier-return-info-tile,.supplier-return-detail-item,.supplier-return-action-card,.supplier-return-action-subcard) {
+    min-width:0; border-radius:13px; box-shadow:none !important;
+  }
+  .bqfo-proc-return-detail .supplier-return-info-tile p { overflow-wrap:anywhere; }
+  .bqfo-proc-return-detail .supplier-return-batch-row { grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr)); }
+  .bqfo-proc-return-detail .supplier-return-batch-row > div { min-width:0; overflow-wrap:anywhere; }
+  .bqfo-proc-cancel-dialog { max-height:calc(100dvh - 2rem); overflow-y:auto; overscroll-behavior:contain; border-radius:16px; }
+  @media(max-width:1023px) {
+    .bqfo-proc-return-detail { height:auto; min-height:calc(100dvh - var(--btp-main-offset)); overflow:visible !important; }
+  }
+  @media(max-width:640px) {
+    .bqfo-proc :is(.bqfo-proc-hero,.supplier-return-header-card,.supplier-return-detail-hero) { padding:12px; border-radius:14px; }
+    .bqfo-proc-purchase .bqfo-proc-purchase-layout { gap:12px; }
+    .bqfo-proc-return-detail .supplier-return-batch-row > div { text-align:left; }
+    .bqfo-proc-cancel-dialog { padding:12px; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .bqfo-proc-return-create,.bqfo-proc-return-detail,.bqfo-proc-return-detail .supplier-detail-card-enter { animation:none !important; }
+  }
+}

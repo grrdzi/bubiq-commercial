@@ -1,0 +1,56 @@
+/* Bubiq Focus M3E6 — inventory controls, scoped to three operational pages.
+ * Visual-only bridge. The original API hooks, calculations, permissions and actions remain intact.
+ */
+.bqfi-controls{--bqfi-surface:#182b30;--bqfi-surface-2:#203c3c;--bqfi-line:#355750;--bqfi-text:#eaf7f3;--bqfi-muted:#a8c6be;--bqfi-accent:#73dfcb;--bqfi-input:#132629;color:var(--bqfi-text);min-width:0}
+.bqfi-controls .bqfi-hero{background:linear-gradient(112deg,#203b3b 0%,#172e31 60%,#10272b 100%)!important;border:1px solid var(--bqfi-line)!important;border-radius:18px!important;padding:20px!important;box-shadow:0 12px 35px #07131922}
+.bqfi-controls .bqfi-hero h1{color:var(--bqfi-text)!important;letter-spacing:-.035em;font-size:clamp(20px,1.8vw,28px)}
+.bqfi-controls .bqfi-hero p{color:var(--bqfi-muted)!important;line-height:1.55}
+.bqfi-controls .bqfi-hero button,.bqfi-controls .bqfi-hero a{border-radius:11px;min-height:40px}
+.bqfi-controls input:focus-visible,.bqfi-controls select:focus-visible,.bqfi-controls button:focus-visible,.bqfi-controls a:focus-visible,.bqfi-controls summary:focus-visible{outline:2px solid var(--bqfi-accent);outline-offset:2px}
+/* Classification: preserve cards, nested forms, selection and reward workflows. */
+.bqfi-classification .bqfi-hero>.pointer-events-none{height:3px;background:linear-gradient(90deg,transparent,#73e7d1,transparent)!important}
+.bqfi-classification .bqfi-overview{background:linear-gradient(180deg,#162e31,#172a30)!important;border-color:var(--bqfi-line)!important}
+.bqfi-classification .bqfi-overview>div{border-color:var(--bqfi-line)!important;min-height:86px}
+.bqfi-classification .bqfi-overview>div>span:first-child{background:#294944!important;color:#94f0d8!important}
+.bqfi-classification .bqfi-overview>div>span:last-child>span:first-child{font-variant-numeric:tabular-nums;color:var(--bqfi-text)!important}
+.bqfi-classification .bqfi-filters{background:var(--bqfi-surface)!important;border:1px solid var(--bqfi-line)!important;border-radius:17px!important;box-shadow:0 10px 32px #00000010}
+.bqfi-classification .bqfi-filter-row{border-color:var(--bqfi-line)!important;background:#10282b!important;gap:10px}
+.bqfi-classification .bqfi-filter-row input{border-color:#436a60!important;background:var(--bqfi-input)!important;color:var(--bqfi-text)!important}
+.bqfi-classification .bqfi-filters>div:first-child h2{color:var(--bqfi-text)!important}
+/* Policy: stats show ONLY current visible page, not global inventory. */
+.bqfi-stock-policy .bqfi-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bqfi-stock-policy .bqfi-stat-grid .bqfd-stat{min-height:106px;border:1px solid var(--bqfi-line);background:linear-gradient(125deg,#1d3838,#152c31);border-radius:15px;overflow:hidden}
+.bqfi-stock-policy .bqfi-stat-grid .bqfd-stat-value{font-variant-numeric:tabular-nums;font-size:clamp(20px,2.1vw,29px)}
+.bqfi-stock-policy .bqfi-panel{border:1px solid var(--bqfi-line)!important;background:var(--bqfi-surface)!important;border-radius:16px!important;box-shadow:0 8px 24px #0000000d;padding:16px!important}
+.bqfi-stock-policy .bqfi-panel select,.bqfi-stock-policy .bqfi-policy-editor input[type="number"]{background:var(--bqfi-input)!important;color:var(--bqfi-text)!important;border-color:#466d63!important;min-height:38px}
+.bqfi-stock-policy .bqfi-policy-table>div:first-child>div:first-child{background:var(--bqfi-input);border-color:var(--bqfi-line);border-radius:12px}
+.bqfi-stock-policy .bqfi-table-scroll{border:1px solid var(--bqfi-line);border-radius:12px;max-width:100%}
+.bqfi-stock-policy table{border-collapse:separate;border-spacing:0}
+.bqfi-stock-policy th{background:#223e3f;color:#bfe0d7!important;position:sticky;top:0;z-index:1;padding:12px 10px}
+.bqfi-stock-policy td{padding-top:13px;padding-bottom:13px;border-color:var(--bqfi-line)!important}
+.bqfi-stock-policy tr:hover td{background:#20413d55}
+.bqfi-stock-policy .bqfi-policy-editor>div{align-items:end}
+.bqfi-stock-policy .bqfi-policy-editor button:not(:disabled){background:#7ae4cf!important;color:#123b34!important;border-color:transparent!important;min-height:39px}
+/* Intelligence: read-only recommendations with owner review, NOT auto-purchasing. */
+.bqfi-intelligence .bqfi-intelligence-board,.bqfi-intelligence .bqfi-intelligence-table{border:1px solid var(--bqfi-line)!important;background:var(--bqfi-surface)!important;border-radius:17px!important;box-shadow:0 10px 30px #00000012}
+.bqfi-intelligence .bqfi-intelligence-board article{border-color:var(--bqfi-line)!important;background:#122b2d!important;border-radius:12px}
+.bqfi-intelligence .bqfi-intelligence-stats>div{border:1px solid var(--bqfi-line)!important;background:linear-gradient(120deg,#1c3838,#152a31)!important;border-radius:14px!important;min-width:0}
+.bqfi-intelligence .bqfi-intelligence-table>div.overflow-x-auto{border:1px solid var(--bqfi-line);border-radius:11px}
+.bqfi-intelligence .bqfi-intelligence-table th{background:#223f3e;color:#c0ded6!important;padding-top:13px;padding-bottom:13px}
+.bqfi-intelligence .bqfi-intelligence-table td{border-color:var(--bqfi-line)!important}
+.bqfi-intelligence .bqfi-intelligence-table tr:hover td{background:#1d3a3a66}
+.bqfi-intelligence button:disabled{cursor:not-allowed;opacity:.5}
+@media(max-width:900px){.bqfi-stock-policy .bqfi-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bqfi-classification .bqfi-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.bqfi-controls .bqfi-hero{padding:15px!important}.bqfi-stock-policy .bqfi-stat-grid{grid-template-columns:1fr;gap:8px}.bqfi-stock-policy .bqfi-stat-grid .bqfd-stat{min-height:86px}.bqfi-classification{padding:12px!important}.bqfi-classification .bqfi-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.bqfi-classification .bqfi-overview>div{min-width:0;padding:13px!important}.bqfi-stock-policy .bqfi-panel{padding:12px!important}.bqfi-intelligence .bqfi-intelligence-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bqfi-intelligence .bqfi-intelligence-board{padding:12px!important}}
+/* Light mode: scope against existing root theme. No global brand/style changes. */
+:root[data-theme="light"] .bqfi-controls,.light .bqfi-controls{--bqfi-surface:#f6fbf8;--bqfi-surface-2:#e9f4ee;--bqfi-line:#c6ddd2;--bqfi-text:#173a32;--bqfi-muted:#476e62;--bqfi-accent:#197e68;--bqfi-input:#fff;color:var(--bqfi-text)!important}
+:root[data-theme="light"] .bqfi-controls .bqfi-hero,.light .bqfi-controls .bqfi-hero{background:linear-gradient(115deg,#e3f4eb,#d8eee7)!important}
+:root[data-theme="light"] .bqfi-classification .bqfi-overview,.light .bqfi-classification .bqfi-overview{background:#f3faf6!important}
+:root[data-theme="light"] .bqfi-classification .bqfi-filter-row,.light .bqfi-classification .bqfi-filter-row{background:#edf7f0!important}
+:root[data-theme="light"] .bqfi-stock-policy .bqfi-stat-grid .bqfd-stat,.light .bqfi-stock-policy .bqfi-stat-grid .bqfd-stat,:root[data-theme="light"] .bqfi-intelligence .bqfi-intelligence-stats>div,.light .bqfi-intelligence .bqfi-intelligence-stats>div{background:#f9fcfa!important}
+:root[data-theme="light"] .bqfi-stock-policy .bqfi-table-scroll th,.light .bqfi-stock-policy .bqfi-table-scroll th,:root[data-theme="light"] .bqfi-intelligence .bqfi-intelligence-table th,.light .bqfi-intelligence .bqfi-intelligence-table th{background:#e6f3eb!important;color:#335e50!important}
+:root[data-theme="light"] .bqfi-intelligence .bqfi-intelligence-board article,.light .bqfi-intelligence .bqfi-intelligence-board article{background:#eef7f2!important}
+:root[data-theme="light"] .bqfi-stock-policy tr:hover td,.light .bqfi-stock-policy tr:hover td,:root[data-theme="light"] .bqfi-intelligence .bqfi-intelligence-table tr:hover td,.light .bqfi-intelligence .bqfi-intelligence-table tr:hover td{background:#e5f2ec!important}
+:root[data-theme="light"] .bqfi-stock-policy .text-slate-100,:root[data-theme="light"] .bqfi-stock-policy .text-slate-200,:root[data-theme="light"] .bqfi-stock-policy .text-slate-300,:root[data-theme="light"] .bqfi-intelligence .text-slate-100,:root[data-theme="light"] .bqfi-intelligence .text-slate-200,:root[data-theme="light"] .bqfi-intelligence .text-slate-300,.light .bqfi-stock-policy .text-slate-100,.light .bqfi-intelligence .text-slate-100{color:#173a32!important}
+:root[data-theme="light"] .bqfi-stock-policy .text-slate-400,:root[data-theme="light"] .bqfi-stock-policy .text-slate-500,:root[data-theme="light"] .bqfi-intelligence .text-slate-400,:root[data-theme="light"] .bqfi-intelligence .text-slate-500{color:#527367!important}
+@media(prefers-reduced-motion:reduce){.bqfi-controls *{transition-duration:.01ms!important;animation-duration:.01ms!important}}

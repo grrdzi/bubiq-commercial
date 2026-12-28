@@ -1,0 +1,1312 @@
+{
+  "files": [
+    {
+      "path": "commercial_app/backend/package-lock.json",
+      "sha256": "1d8876780cb037a40951f54690b3f8275fe3f280fd1af6c3032acae9ee219f50"
+    },
+    {
+      "path": "commercial_app/backend/package.json",
+      "sha256": "992060d6894057f1d5aee481e5578e42ca90e100e94ffe8148740e338c46e3eb"
+    },
+    {
+      "path": "commercial_app/backend/prisma.config.ts",
+      "sha256": "5fa209307b86eca69b463ee60ac21f179a37a3eea0c3801477df8661e53d8c88"
+    },
+    {
+      "path": "commercial_app/backend/prisma/schema.prisma",
+      "sha256": "3caaf6c3c3ffce4e0701dc5d4d48fb47f702f39ebb6bba66e5f5b381945a490c"
+    },
+    {
+      "path": "commercial_app/backend/src/config/businessRules.ts",
+      "sha256": "c358c976cac716af21991f69fc0bedb3e5cafb27fc1360d205ec5391b0dfac1a"
+    },
+    {
+      "path": "commercial_app/backend/src/config/commercialIsolation.ts",
+      "sha256": "73a97af0e4c06751afe23d08ef4ed03d7b2ae073a31f9ef1e238eed7c34108c2"
+    },
+    {
+      "path": "commercial_app/backend/src/config/jwtSecret.ts",
+      "sha256": "600bbddc91b04ff2bd62f480d04e991049d95779d286c25f0acb38bb181c743c"
+    },
+    {
+      "path": "commercial_app/backend/src/config/prisma.ts",
+      "sha256": "d07b73b2931a754ee894a2251f398d7491ed1e1213402d730b74ddd2e23124ee"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/activityLog.controller.ts",
+      "sha256": "790abd3a3c064f7ce2766737cd06de6cb5db3812eac3e27286eca2c7384b8584"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/aiBusinessHealth.controller.ts",
+      "sha256": "a6688dde3a013ee533b108a1ff3071b32f10038a8a1fa9359ac1682e28f33fdf"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/aiRecommendation.controller.ts",
+      "sha256": "500559102899b1dbca6a5efdc28ed6ab2e3670842b662d31eca600bc1b2de61c"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/auth.controller.ts",
+      "sha256": "82287e6741faeddd5a32bb208757775ff7d0cea739b23e862960d69ee3b7479e"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/backup.controller.ts",
+      "sha256": "0b00a93c59d34acfbd58e8d1a9708df11bdd939d0807d0553defed9f888a7bec"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/businessRules.controller.ts",
+      "sha256": "d4144ead3ae6308f98171e3cbdc8d4415fcbef2fdb856ae49904e057c7b4e270"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/cash.controller.ts",
+      "sha256": "bedec973a6cdd5496d9aeee153df9b5bccf60df0bee4acc924c0bb4dab201d53"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/cashReview.controller.ts",
+      "sha256": "2c509e77e49bbc8e2ce02979ccb5d7db4c7acf354680b863a7183c64f973bf96"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/category.controller.ts",
+      "sha256": "5b820deadbf91ad472e346b4271f7c95c850b443ba11139538497acbfc3417b2"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/customer.controller.ts",
+      "sha256": "40edcff06511d88aacd45cb990fa83f521e8e203e40e85b83db82d3d591d271a"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/customerDebtAdjustment.controller.ts",
+      "sha256": "205d2a60f6f10c1301a47fcb7527993bd90cc7e4eefe1206cebeb849078dda61"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/customerDebtQuery.controller.ts",
+      "sha256": "4a6060d82490d27eaa0754b92de7e046c90dc02ffa8e1b0cd2c85faecf6b7efb"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/customerDebtSettlement.controller.ts",
+      "sha256": "f73c2baf6a0abb2eaf56b339201665849fc97e1d08612c5c86f7d278a5192347"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/customerPricing.controller.ts",
+      "sha256": "e84f197eef1ca056d3efcc79bc153b4e65b9ce3629d386b82af11e6d339d046c"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/customerThr.controller.ts",
+      "sha256": "e5d3189bf34583a27220554754ab880a51cd09f15b5a8e0540e759ee76276cae"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/dashboard.controller.ts",
+      "sha256": "58765f5fac9149f7eb80ffd667c85a748e61fb5699a347b533980f2cc7613c77"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/exchange.controller.ts",
+      "sha256": "99635ce8fab42acf2b1e5e20787e5d737a24253157285bf5b11f8d7b13556dd7"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/finance.controller.ts",
+      "sha256": "8dd5fc1e71ab0cae10676b9ce9a490ff68800c782350b50d428783863237a8ad"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/fullBackup.controller.ts",
+      "sha256": "96fa022e84953ab07097ff48cbd76c7da427bdd5587b7dbb5e13bbbb32df9fab"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/healthCheck.controller.ts",
+      "sha256": "d24523bcf79c2ffdcbd65c347fc9c6e7007e29b2b19fe6e945d20791568691a8"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/healthCheckRepair.controller.ts",
+      "sha256": "727d37c8f02904facb9e33abb2df268c7c2b43a1dcdd5ae0758c74a18975c3d8"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/markupCommission.controller.ts",
+      "sha256": "e76a8c84ea12456b62a5bb3723915e8370972df032597669b819702c1c425159"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/notification.controller.ts",
+      "sha256": "026ce63b9150f9b9b879adee1f7217efb25914f36dfc9ee2b23abe867127d190"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/ownerDailyBrief.controller.ts",
+      "sha256": "cacb697f1df3dd5dbc7f51326d8221e7646c548de5bce20a7dcd17157c14d91a"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/paymentProof.controller.ts",
+      "sha256": "1c3d05ca6b1a43a34cb8d5738c03d36cc11cd3d525577915aa7dfd5c3cb791aa"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/payroll.controller.ts",
+      "sha256": "50fb81b6a33c3f60383c5d5cff986ad645210d44f00ce9d32fc8119d749d4590"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/periodicProductSales.controller.ts",
+      "sha256": "1c8887af6fea17503b00e7879411a9e06bde7196774c2c1a0717fba07d40bc93"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/printerProfile.controller.ts",
+      "sha256": "e664bd5b3bffd1d8dcf737f95b6799defd3b82adc077a0590f2ae74cf8d8591e"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/product.controller.ts",
+      "sha256": "cb5759800f795d5a4f7259b844c6b68872ed74bff9f36d0b54f32eb837e6869a"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/productClassification.controller.ts",
+      "sha256": "4f07c4709b5bb23e72e7749d063dffc19c46bbe3c1e58ccee4c695093be7a0f9"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/productCostReference.controller.ts",
+      "sha256": "8ef7d9ee6a7c8aa714f55517cdbf146fc4dfdb56da0db3fca9a2e15917fb4478"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/purchase.controller.ts",
+      "sha256": "343382a5e06b0b85a782a2893aeca0e9f2537321d0984a70322c1ca9106f5357"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/purchaseListPaged.controller.ts",
+      "sha256": "5478e0cddc2eb075c8edc5f31f7c6105a629e673ade8c5d559348912f197322c"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/quarantine.controller.ts",
+      "sha256": "73243190c9231ec4af63cce0ad98a08928b588ead9aee14d3ec6bb560da826e9"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/report.controller.ts",
+      "sha256": "da5ae7df54930b6853b9e8c40abf07787b503f8cd4299527facff1baf95cfb53"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/return.controller.ts",
+      "sha256": "2e0abe6c15604740122f98a9f8c57cf7fb96cad3882dedb482bb9815cdd51a80"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/sale.controller.ts",
+      "sha256": "200eae7288ce702397ed2b0464e47c388cd6937a9d0711906b120fbe8a6df4fc"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/saleCorrectionAudit.controller.ts",
+      "sha256": "10ec85537fd12d53dd7ae0ddceea7e757228ab35080d588f648cbc96373b56d2"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/saleListPaged.controller.ts",
+      "sha256": "9f896c2f01be83d139a93406c33344bd5573c168c94fa32f92d651510e45edc1"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/saleQuery.controller.ts",
+      "sha256": "d75af02abbe8669a9fde1a2724688d5e1ba3435995e1d11411dffde8338de2fb"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/saleReturn.controller.ts",
+      "sha256": "33f0d67b979a649bd9cc8ca17eef02d91d949ad8452d2924654f230e4ad395c3"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/saleVoid.controller.ts",
+      "sha256": "5da02a6e01d80f33ea9d87677a01548e3b001f0a2d081011ee6b3611b8e7e736"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/saleWrite.controller.ts",
+      "sha256": "653d858c8f844007b80c2705786bb78bf220dd0b5c991eee4d519514f6995947"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/setting.controller.ts",
+      "sha256": "58c97e4ded892750994c39d8f03a5669c947e36bc536ecb7e7239d64f52c7269"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/stock.controller.ts",
+      "sha256": "f48a5c20500a2e78701a7e5bfdcdfa14c4e1f4ad8ee4b854ef61d849edd2fa18"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/stockAdjustment.controller.ts",
+      "sha256": "71c57feba6909442b37a2d2c3d7f5e07ef78769a009bb87c33a758d845a78b39"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/stockMovementPaged.controller.ts",
+      "sha256": "a7bb754fd1555de088e6bbb078fe1e6c4591da23b910440dbf32b3786159df87"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/stockPolicy.controller.ts",
+      "sha256": "84febc14136f616b868fbcc2672d18845261210b86969a2774eea7633f956e21"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/supplier.controller.ts",
+      "sha256": "a092325a55c779436c1e10c0c51d42c0896c8989d29d3c754b0bcb0e4e2bb910"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/supplierInvoice.controller.ts",
+      "sha256": "22462f38cda9c8dd2736461ec02ccfa0f551d6248a462956f70366426d42f5d0"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/supplierReturn.controller.ts",
+      "sha256": "c1cf9448e887cb5009b2ef64410162d4a34b225f2a773655df7a87d8fa103523"
+    },
+    {
+      "path": "commercial_app/backend/src/controllers/user.controller.ts",
+      "sha256": "afaa76ea8f5365dcb7e603760521af772a3f315019bc2428bdb593f90f4eb2ba"
+    },
+    {
+      "path": "commercial_app/backend/src/middlewares/auth.middleware.ts",
+      "sha256": "6dfbb0eb0a58ff31799c8cf77aa99a1e4c218a1d98e03662e7b8f87a19d47f2a"
+    },
+    {
+      "path": "commercial_app/backend/src/middlewares/role.middleware.ts",
+      "sha256": "fef8aa93b20d428d4b9bdafbe320db4df12dbe921c50399d58010d44a8502154"
+    },
+    {
+      "path": "commercial_app/backend/src/middlewares/upload.middleware.ts",
+      "sha256": "2e294586cfd34f98eafd6b1f91f28127e5b5dae383f3aa6449a2f8449f9211bd"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/activityLog.routes.ts",
+      "sha256": "67b4ecda26af2d0a72263d913b65d2d09934375b0f59e72bd0136d5c49508f89"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/aiBusinessHealth.routes.ts",
+      "sha256": "bfb648131a6f4502d06cf367bff2ef9b9384b187c487f236c7f1b8d60971612e"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/aiRecommendation.routes.ts",
+      "sha256": "d5f5800c9287a28188c24fe3de2a027bd512e3292cf37cbe1e36a881a90c8c66"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/auth.routes.ts",
+      "sha256": "44da9cdac5ef773d6f7a379aa85f62884d312a29a47bcff5ad859d67d646dc35"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/backup.routes.ts",
+      "sha256": "a95ea25fc73ea30b718e38fb1541c75ecfe1f782bcc700cdeb957ad2fafd2ed2"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/businessRules.routes.ts",
+      "sha256": "d979e96a5e8195dbdb69932d4491c7ac37aa39a795040d8ff0b60f5a72ba8a41"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/cash.routes.ts",
+      "sha256": "57764f6d99d20503a1be8102445fb25aa3adf97124e7e598e02adfef94ff1c4e"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/category.routes.ts",
+      "sha256": "4e7d84490523b9fa17d2dcd7999c6b64bcb49ea5956e7e0d03dcf7416051ab64"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/customer.routes.ts",
+      "sha256": "aad868b637804a96b767d335e510715b971fea3508956961def4f4480b495932"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/customerThr.routes.ts",
+      "sha256": "5233e8694ee36f1687983c60ec44bc786fdd7f853dbc91661a2d7a7ea335f16c"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/dashboard.routes.ts",
+      "sha256": "00975a1e0967ef320dfa663bced08da31950acae23c379afdcf9c8840820b57a"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/exchange.routes.ts",
+      "sha256": "1fac2d166c68159def4655ad849aa7575bbd7e42f28c654ed540da6f3015385f"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/finance.routes.ts",
+      "sha256": "a5ffb33f9eaeed01c9c8222141b80e44b2a30cba16f8bfa66daecea36371fa7d"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/healthCheck.routes.ts",
+      "sha256": "220d3ce3b9153261a771ab114585cb4501ec94e3208cc7e5855775611590674f"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/markupCommission.routes.ts",
+      "sha256": "7c18860562318b21762a8b8411a957ba3778dee823456434572cb2105f3db477"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/notification.routes.ts",
+      "sha256": "502c76c9bd1e2e5d111764a7305b57baa59a6fa8716a9594c656abe92559a67c"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/ownerDailyBrief.routes.ts",
+      "sha256": "3f5904ac6450f60967ce66e1226b4cec53c66297f3ae7d82beb90bb91821ec0f"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/paymentProof.routes.ts",
+      "sha256": "2e257a6d6c854a0d193249d9eccaea9e4a6753f8682f95777dc0235b0119cd64"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/payroll.routes.ts",
+      "sha256": "a9e62f5bf12a9419c5cb7b9f8c5cc5ef96f11638f0dd0170cfa6b50cf0d0fadf"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/printerProfile.routes.ts",
+      "sha256": "bdbfa8758a56114cbb427d597fe83e66eaab4232123e7bd5951caf36a5a4663c"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/product.routes.ts",
+      "sha256": "3a4de113f99f58b8a552be0ce374776536b26781a04acb00e02a2d506d4e5f8a"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/productClassification.routes.ts",
+      "sha256": "996793edc12e503221f26a5a6131ee91ed840b7a11ed8a28061dd6a67d359d80"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/purchase.routes.ts",
+      "sha256": "5152c2276eac3e4d37ff86a596f5b717dece8b8e29912404fc4e7f276aa324d3"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/quarantine.routes.ts",
+      "sha256": "368b592e26f9934af430f2a65424b3b2be4121339071494171eb0d45386bbf2e"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/reports.routes.ts",
+      "sha256": "f1f71e54e3c0f7686ba05e65d8719a37fd9b9a9d06afb4f7ed099f193e40f0cc"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/return.routes.ts",
+      "sha256": "22d7b79b3e406d7fa1c92e4300c93009c3697dbd8a503d15e830154360687796"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/sale.routes.ts",
+      "sha256": "edc453405669f48493df0b2a7ca8f17b22f62e52ffd234d8c0afc9bdea01c5f9"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/setting.routes.ts",
+      "sha256": "efb2fad9914d1bed00c0631f714a8af80b118e8d207d96e287981dbacf35b407"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/stock.routes.ts",
+      "sha256": "3fe8e3055358581181f35afb93c0e0ff8dd2d0d0ab6598dd00cea6334739dade"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/stockAdjustment.routes.ts",
+      "sha256": "d7b87ec5ada78346b2adc12b7bfa30fa5ec012a7b9cfafde3d5513dc7a99f550"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/stockPolicy.routes.ts",
+      "sha256": "b7953ccb032b0d44770cf800133fedd8d3f2cf04a96a3e3f4ad32ff641aef877"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/supplier.routes.ts",
+      "sha256": "d86b03141ee3b86dc0d86d052d96c48b11692b06804e22f1e245130743d408dd"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/supplierReturn.routes.ts",
+      "sha256": "cccd1e48bad8d53a7ae9428be2344848c1f958b63a863bd9e99abe0811678417"
+    },
+    {
+      "path": "commercial_app/backend/src/routes/user.routes.ts",
+      "sha256": "c7205c35ac816cdffd9791c97c478ad5911666ce581554188c555d35f98ef92f"
+    },
+    {
+      "path": "commercial_app/backend/src/server.ts",
+      "sha256": "20d7826ef9f12e96b667017d0df1236de3b3043fe834c3261f36497100427756"
+    },
+    {
+      "path": "commercial_app/backend/src/services/backupScheduler.service.ts",
+      "sha256": "5bac81f13b9c3295ba1c6767170803d0a81035cf66214de2fce95fe77c6e1f5e"
+    },
+    {
+      "path": "commercial_app/backend/src/services/commercialInputPolicy.service.ts",
+      "sha256": "c3da2710385ec8640fdf0e912bf5c5cee59d6542c95faabd72ad2bd3e1e8ac3b"
+    },
+    {
+      "path": "commercial_app/backend/src/services/commercialLiabilityPaymentPosting.service.ts",
+      "sha256": "f2b0cd050adc9ca88f7b50b993e20afee3d5fb8300d8bda01ed25aa21334fbf6"
+    },
+    {
+      "path": "commercial_app/backend/src/services/commercialPassThroughLedger.service.ts",
+      "sha256": "84e24b674511fe52df159675e0883b108f96a37c3dabd94f8cdacdc4e78aa1f1"
+    },
+    {
+      "path": "commercial_app/backend/src/services/commercialPaymentAllocationPreview.service.ts",
+      "sha256": "24cc665c45a2bdee9d7451899143cbfd4aeaf0e1ae1c20dab030e9b3d9660376"
+    },
+    {
+      "path": "commercial_app/backend/src/services/commercialReceiptOrder.service.ts",
+      "sha256": "edb17404a66983877fb18c6ffbaed39f577c6f308d9ae9db7652d187e9f748b6"
+    },
+    {
+      "path": "commercial_app/backend/src/services/commercialReceiptPreview.service.ts",
+      "sha256": "6fb3924531dd059cb43f33b94f1306aed74593fdf6af70bdf04b33fd24999164"
+    },
+    {
+      "path": "commercial_app/backend/src/services/commercialSaleContract.service.ts",
+      "sha256": "f906fc0c434759e5296d68ce5eb9fd285ddd38773d92416e84280b0b6915ed94"
+    },
+    {
+      "path": "commercial_app/backend/src/services/commercialThirdPartyLifecycle.service.ts",
+      "sha256": "bcc1a5b1af985efe2b2d974a474ff5c8a26f2c5db4c40459b38f0c35676a9317"
+    },
+    {
+      "path": "commercial_app/backend/src/services/componentRule.service.ts",
+      "sha256": "dfb0cf2b07633e39f5d0e1cf5138b00af3c0cdb8fa9443ed6fcd779b3ed7f1bc"
+    },
+    {
+      "path": "commercial_app/backend/src/services/createSale.service.ts",
+      "sha256": "e40775d1554b93d31fcdd901caed2962e2ebdc497cd3e2d0a7dca5843bab2413"
+    },
+    {
+      "path": "commercial_app/backend/src/services/customerDebtCancellation.service.ts",
+      "sha256": "e32eeea995dd13ad4ae0202995076d963ac3e48df7d54a267330b3898e7c3f47"
+    },
+    {
+      "path": "commercial_app/backend/src/services/customerDebtMarkup.service.ts",
+      "sha256": "ec4ce7a49d428b3d0c0315271600ed39c601a31eee543c2e97b6dca5cfbf7e8e"
+    },
+    {
+      "path": "commercial_app/backend/src/services/customerDebtPayment.service.ts",
+      "sha256": "ca30734086c56322753eaab1ccead25d41a42365e69a2a980bd45189a70f7262"
+    },
+    {
+      "path": "commercial_app/backend/src/services/customerPaymentProof.service.ts",
+      "sha256": "890f18c6a5435b72e46f77349b9b5299016d1ca7eef121f8053296a83aa55b06"
+    },
+    {
+      "path": "commercial_app/backend/src/services/customerThrPayout.service.ts",
+      "sha256": "d7d8c67048eef83934743533a5a79137b4adce33dc642646e588353f77d35923"
+    },
+    {
+      "path": "commercial_app/backend/src/services/debtCollectionPriority.service.ts",
+      "sha256": "4e56ee66ef6c86fcb36b9d98b3c734fe79a9b82ff27cbe2e54868f3bbe31088f"
+    },
+    {
+      "path": "commercial_app/backend/src/services/debtSaleAdjustment.service.ts",
+      "sha256": "cc509a1d41b45c96e878391ba6e3a0c769a5c3feadb08b9649154ad6df22e83e"
+    },
+    {
+      "path": "commercial_app/backend/src/services/financialLedger.service.ts",
+      "sha256": "8136413703ee8eb03187255af2cbd959db7d9fc44e10046c26ced6171a373397"
+    },
+    {
+      "path": "commercial_app/backend/src/services/fullBackup.service.ts",
+      "sha256": "68d1a74dd11581a0aff8e3c4eb7bc381f5701035ceb8768ad7253169b2fbdf8d"
+    },
+    {
+      "path": "commercial_app/backend/src/services/healthCheckRepair.service.ts",
+      "sha256": "27230e12a5fb94d9ec46d8c8075019b4ef6aa976f4879a8a0b9e032efc11243d"
+    },
+    {
+      "path": "commercial_app/backend/src/services/inventoryValuation.service.ts",
+      "sha256": "c522ca7b0c8cb6a5f950ade59d5aef7e9a8ab6273408564c776348c10b83dcc9"
+    },
+    {
+      "path": "commercial_app/backend/src/services/markupCommission.service.ts",
+      "sha256": "d1a14783106888c709bdac233b3b033c3158ad9940bce701abe966a84346af70"
+    },
+    {
+      "path": "commercial_app/backend/src/services/mutationIdempotency.service.ts",
+      "sha256": "d7de1e2737c620156665c75a00652bb9d65a0eebcf2a0f4a4ede55b897af47a8"
+    },
+    {
+      "path": "commercial_app/backend/src/services/notificationRefinement.service.ts",
+      "sha256": "b9faf995f95607c0c749003520a07ec45b4dd83ad82ae60ddd82b8cb77dbd55c"
+    },
+    {
+      "path": "commercial_app/backend/src/services/ownerDailyBrief.service.ts",
+      "sha256": "4a9f08366a4138a22e504efac59b3d7827ac920912fef08cf1e574a425c9f852"
+    },
+    {
+      "path": "commercial_app/backend/src/services/paymentIdempotency.service.ts",
+      "sha256": "8411583bb5c322ea984f7ce8317a2c38b958ed45acb5fa73974cb3862c8e7cf1"
+    },
+    {
+      "path": "commercial_app/backend/src/services/postgresArchive.service.ts",
+      "sha256": "4b9b7aa7098adf21ec0dc6339c31565d7b8012d511321d4f5e2696f7a0c1b666"
+    },
+    {
+      "path": "commercial_app/backend/src/services/priceReview.service.ts",
+      "sha256": "9f7035938e8f0d5f791d7e7f1d0fac49d5227f7f57549e6248629057931cd36e"
+    },
+    {
+      "path": "commercial_app/backend/src/services/productReward.service.ts",
+      "sha256": "abb19810951fc1de2add6f2a83766a660f7d5bd1f9f68db4592e7b441ddeadde"
+    },
+    {
+      "path": "commercial_app/backend/src/services/profitGuard.service.ts",
+      "sha256": "26935b1a290e300ec4e34580bcf388959a803891d4c4834ecb370ed27cbb825f"
+    },
+    {
+      "path": "commercial_app/backend/src/services/quarantine.service.ts",
+      "sha256": "ef969d607ae24664d184bc5fb428dc8a3367ce417b7ae4ff0b37e3865544d29a"
+    },
+    {
+      "path": "commercial_app/backend/src/services/responseSecurity.service.ts",
+      "sha256": "199d72af87d8eb657ff0f4224d5fce6c33965b470c23e5dc0de757a71b144fa1"
+    },
+    {
+      "path": "commercial_app/backend/src/services/saleComponentSetHpp.service.ts",
+      "sha256": "2e1f2d7303b3ed6cd46cf11720dfaf894dd49f65cdc23950bc0d9b7becbec197"
+    },
+    {
+      "path": "commercial_app/backend/src/services/saleFinancial.service.ts",
+      "sha256": "6ecc91e26d261f12ffcb3a406916fa215ee759821f4739cb26501f9175e33157"
+    },
+    {
+      "path": "commercial_app/backend/src/services/saleIdempotency.service.ts",
+      "sha256": "f7d08095558b702029715641b15340b43d0abe91a9af7aa1d59d70c775a8de87"
+    },
+    {
+      "path": "commercial_app/backend/src/services/saleInvoice.service.ts",
+      "sha256": "d0c52a12596e2813f20d7302139cafc4339d1cf646fa4f006fef18550023f5e5"
+    },
+    {
+      "path": "commercial_app/backend/src/services/salePaymentCalculation.service.ts",
+      "sha256": "5b24aeffb1239a83a55a49b61b696d4d6e084adf6ffe363fce869ff06810f8a3"
+    },
+    {
+      "path": "commercial_app/backend/src/services/saleStockDeduction.service.ts",
+      "sha256": "5efb20a337d6c6de767721487144b7b68d3e609cd5e0b0674acb4cfbc298887c"
+    },
+    {
+      "path": "commercial_app/backend/src/services/saleTime.service.ts",
+      "sha256": "3127be664babd0fa83a0bc7f07f37317fcee9e99ea5cb96c3c8aef435556ae12"
+    },
+    {
+      "path": "commercial_app/backend/src/services/stockPolicyAuto.service.ts",
+      "sha256": "2c490a914e3a77baef369a5d5bc2f96b37625bf76e2e73b2cd6fabbd55f6d9ef"
+    },
+    {
+      "path": "commercial_app/backend/src/services/supplierInvoice.service.ts",
+      "sha256": "2c3d1cd4e24df285bf243fbc68741fab62236ad7a9b19700286e640132b46ace"
+    },
+    {
+      "path": "commercial_app/backend/src/services/supplierPaymentPriority.service.ts",
+      "sha256": "aac3b62b448b62df2c08356ab313d03aaa3bb21c6314c52cf2bcb4dca8d84bde"
+    },
+    {
+      "path": "commercial_app/backend/src/services/thr.service.ts",
+      "sha256": "c7c26612f9e56c2e0da019a564c5cf6d2b91ef0494174695c010997f1305a2b8"
+    },
+    {
+      "path": "commercial_app/backend/src/services/uploadRoots.service.ts",
+      "sha256": "6c1339a98d83af02a4fde28a8541d18b26313bd1fad2282ba269bed308fd2b94"
+    },
+    {
+      "path": "commercial_app/backend/src/utils/activityLog.ts",
+      "sha256": "a3a41358e6b3fd75a592f4eb6cd44d5bce40620beed7b3e0b0b876e8f5f4c89c"
+    },
+    {
+      "path": "commercial_app/backend/src/utils/productRules.ts",
+      "sha256": "937ffd572054a272737b754ccacbe155439ae790a2cbaa41ff8e87ae107bd515"
+    },
+    {
+      "path": "commercial_app/backend/tsconfig.json",
+      "sha256": "d57cc57fd85d098dc70c1bf02b2438c98db1d7ef7a023211f48978397d20279b"
+    },
+    {
+      "path": "commercial_app/frontend/index.html",
+      "sha256": "1568f83f8bd2feeb2a33d6bdda9f3a23168289b93d6979eb952ce1c06be98197"
+    },
+    {
+      "path": "commercial_app/frontend/package-lock.json",
+      "sha256": "cc0d743c03c4e7adcfe3a2273869d9e362b7cc56402dd6326d82d25ba32671cf"
+    },
+    {
+      "path": "commercial_app/frontend/package.json",
+      "sha256": "5f5631132a484e5328e5c2287b9fcc2f73cdb7329855f9629fd920369b3db567"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-amber-dark.png",
+      "sha256": "44b86915c6ee8619197dab9b3a120653681f789245c6ca2747539772e4ab001d"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-amber-light.png",
+      "sha256": "77263ae25d4223c0657cd854856ca95388c92548581050a2c7e305aeb96b32bb"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-aqua-dark.png",
+      "sha256": "2631f7bbb1c5dea278dd25e4222e8720008ba13bc5d0529bf908aab274bf4afc"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-aqua-light.png",
+      "sha256": "7b0ceefd9824534df4ed1d8c277e412f8dcb0a630fc209089c9d3c129e63866e"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-blue-dark.png",
+      "sha256": "b3f19c034462b73165e8a3947880bf41cfe799bc0656fb19b5e0f6354b866e1a"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-blue-light.png",
+      "sha256": "9385c4604e79d9395cdd898cf76ef5ef3fd0327f6052a2bc5a57e52114c5c52f"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-dark.png",
+      "sha256": "c0b3a8ad61291617eb1f6f0d5fe5ec5e4cc00f0524bef64f34fa708452ab5388"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-emerald-dark.png",
+      "sha256": "044a83bc88ebc1350654f852bbdacf1b90506dfcb174194c81727f6e32647a09"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-emerald-light.png",
+      "sha256": "d9c2362012b307ca24ce172b676be2d790d8997f7dd34c51fcb17a03b25a4f39"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-light.png",
+      "sha256": "0c93eb64591a1d5fadc03382505969997c248c760ec9343fa6a5d91a391ddd7b"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-rose-dark.png",
+      "sha256": "6d11272e6a1f1d672f8ef8988b29b87e7471265fb0ad79757153d0b388ee97eb"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-rose-light.png",
+      "sha256": "27b1f1212667137ee9971fd1b2cba489ce24066c05ccce37b127f1fcecc4f934"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-slate-dark.png",
+      "sha256": "692dbbe62e01c807c46de9a79d53629f8ecf001b938afef0000c3dc2a6a83e13"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-slate-light.png",
+      "sha256": "e2b43e69814831eb78db3fac3c79b9adc70df400fbe5f44afa51e32d43b02fcb"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-violet-dark.png",
+      "sha256": "c0b3a8ad61291617eb1f6f0d5fe5ec5e4cc00f0524bef64f34fa708452ab5388"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon-violet-light.png",
+      "sha256": "0c93eb64591a1d5fadc03382505969997c248c760ec9343fa6a5d91a391ddd7b"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-icon.ico",
+      "sha256": "b0fb9a58d5b71708371b51c0025601c382a94584abb55503ef0249e0886f7557"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-amber-dark.png",
+      "sha256": "17c4b9bdea19dc9d36b7028bd25bec173218deba41a249c8a5332d13887618a4"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-amber-light.png",
+      "sha256": "a51131c8e0bd00f6f860b5be01c374469ab4a408fbf0bbd14158e9aaaca96929"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-aqua-dark.png",
+      "sha256": "31ea4aaf3934a5f286211431ea1d92b3b88d9706c9b217fbac44b61c8f48bf21"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-aqua-light.png",
+      "sha256": "d98b865745fa73f25b17a2815f1934e18025baefd0de583d8b8a210d230bfb97"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-blue-dark.png",
+      "sha256": "489ed395105c03492c91fa03b8188ed839bbe316ef4addd5f56289ec38a53bff"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-blue-light.png",
+      "sha256": "16fafcf3e31303208d18258702284104bca12599c6f4242d0c75040a68312242"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-dark.png",
+      "sha256": "0b2d5e37070085bb8a3e9aaad6ea3873d465732f47aa2bb679d461c10c87a5da"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-emerald-dark.png",
+      "sha256": "3973803955e290851f91f2e5353e1b0ffa0ddb1c894e38d27ccf49284a4728b8"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-emerald-light.png",
+      "sha256": "30034c8ac8cce17509bb97d034df5376cea5e68800849fe3b29ad2c354bf1efe"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-rose-dark.png",
+      "sha256": "1406d7eb6a72f6b6972791d3145872a982650bba330f66874a66aaf6ea6ab56a"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-rose-light.png",
+      "sha256": "be0802b0b18d5b1c6094375e9a58f92572a9f5bb232a812718ba04c7003fdeb9"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-slate-dark.png",
+      "sha256": "71ef0e9530bdc58be9f390b6bd097534549219bc9566fa027c7f94c9491aef39"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-slate-light.png",
+      "sha256": "b65d557183e893b6dfa31490af4b78ac2e43ee03e22a20b461400b7142f02d31"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-violet-dark.png",
+      "sha256": "0b2d5e37070085bb8a3e9aaad6ea3873d465732f47aa2bb679d461c10c87a5da"
+    },
+    {
+      "path": "commercial_app/frontend/public/bubiq-logo-violet-light.png",
+      "sha256": "39484bdf3f82e0e83ada66e48721cab6f0c9d7fa8cc163ae36b4c80a1c1dd9d2"
+    },
+    {
+      "path": "commercial_app/frontend/public/fonts/JetBrainsMono-OFL.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    {
+      "path": "commercial_app/frontend/public/fonts/JetBrainsMono-Variable.ttf",
+      "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+    },
+    {
+      "path": "commercial_app/frontend/public/fonts/PlusJakartaSans-OFL.txt",
+      "sha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99"
+    },
+    {
+      "path": "commercial_app/frontend/public/fonts/PlusJakartaSans-Variable.ttf",
+      "sha256": "89b3fb38aa0d275d7a731d0d817a4f1622b316b4d7fbdedcf02ee9099ff68bc8"
+    },
+    {
+      "path": "commercial_app/frontend/public/notification-custom.mp3",
+      "sha256": "0e1c715ffa8e40a4a0a29b18e43f4bf7297a0ab3c2ab867ffe4e3edb12445729"
+    },
+    {
+      "path": "commercial_app/frontend/src/App.css",
+      "sha256": "6e25a776d3e8102da5bacb3cb99f4a5fc662a2e01e6143140671a556d28c3d5c"
+    },
+    {
+      "path": "commercial_app/frontend/src/App.tsx",
+      "sha256": "5fc0ac521e45452a959d1280a5ae6a63f2ffa63790e70d1d8e06b432ad75fc62"
+    },
+    {
+      "path": "commercial_app/frontend/src/api/api.ts",
+      "sha256": "21a14bf6321def50b52a1e490873e1af38ba24b9e3c3a6bafb4e3fe1dff72f3f"
+    },
+    {
+      "path": "commercial_app/frontend/src/assets/react.svg",
+      "sha256": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5"
+    },
+    {
+      "path": "commercial_app/frontend/src/assets/vite.svg",
+      "sha256": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f"
+    },
+    {
+      "path": "commercial_app/frontend/src/commercialFocus/FocusDesignShowcase.tsx",
+      "sha256": "08819f0327b1afca043dbe92b68c0786d2966a62a79c4881bd5afd379fc7a9f6"
+    },
+    {
+      "path": "commercial_app/frontend/src/commercialFocus/FocusNavigation.tsx",
+      "sha256": "4d3dad8537b0eaa01ec9899ed947724b92551f008c27dccb5e8233993ad4ae65"
+    },
+    {
+      "path": "commercial_app/frontend/src/commercialFocus/FocusPreviewPage.tsx",
+      "sha256": "cea125f0d9fb30492b1c22ee8ce994391a3cb5d253635efe65220b0b0192331f"
+    },
+    {
+      "path": "commercial_app/frontend/src/commercialFocus/FocusPrimitives.tsx",
+      "sha256": "5bdc9a4807f878888461b9914c46dc1880ad8af5dd63dbd3d5bb16dde3d01e16"
+    },
+    {
+      "path": "commercial_app/frontend/src/commercialFocus/FocusShell.tsx",
+      "sha256": "47f6121f0a810a9fb4fea379e44bcad16346182108c87fcc43119bbc4e7bc860"
+    },
+    {
+      "path": "commercial_app/frontend/src/commercialFocus/focus-design-system.css",
+      "sha256": "95bf047a8eaa3c6fc7b713fcab1c5cd1ce62cff61457d8070f613e3176e80873"
+    },
+    {
+      "path": "commercial_app/frontend/src/commercialFocus/focus-nav-bridge.css",
+      "sha256": "95f5a9f9513bac3ce6ea2da402901cc06027e90b61bf0421f1864c81a0cd8d2a"
+    },
+    {
+      "path": "commercial_app/frontend/src/commercialFocus/focus-shell.css",
+      "sha256": "ff8c2143e7fd6a3df9d3768ee4587b13a75c7cc0aeaf802ffa1852b4a0eac3b2"
+    },
+    {
+      "path": "commercial_app/frontend/src/commercialFocus/focusRegistry.ts",
+      "sha256": "855d3d11af75f282a8b0c026478715d92ad5f66f8c18fe3a7cd68f5ca27408e6"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/CommercialReceiptOrderModal.tsx",
+      "sha256": "ef4351215d1f2162048119324d85c924d6b2889ea047d79fa98a8b4813257fd1"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/CustomPrintReceiptModal.tsx",
+      "sha256": "d6f37adcac1fbf7b5012a453abf558379fb7d78cf318b6a41204c4bdc34ffa7f"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/CustomerThrPayoutModal.tsx",
+      "sha256": "fc19b0eabd9e23af166eb848bbdb1f0d0bf24d184ede0c481203fb1a37fb822e"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/ExchangePrint.tsx",
+      "sha256": "49f29a65f40b7f3d372294c0ee2362d7102c329ed94df1200d672685913944e6"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/LiveFinanceNav.tsx",
+      "sha256": "2679cadd950f451de071259d9cb6a5d9837043306259eecedfc9f4461b4db6bd"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/LiveSettingsShell.tsx",
+      "sha256": "d89493fa7047751018a48e31b453a2a321d3e5cb843e7915ee9fefcf37082a7e"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/MarkupReceiptPrint.tsx",
+      "sha256": "ef0754e0a4bc7c57f240c591d400793f47cf7bd1793388233e2e9a06b6ff2a69"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/NotificationSmartActions.tsx",
+      "sha256": "3c25fa01b2489424837cb7fadbd1cc1994bd79d9eddf24db304080cd30919045"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/ProductPriceReviewPanel.tsx",
+      "sha256": "0fc559307aa6a904d875a63cac59ae4086a9a2659cb1a9a632290da0704b93a9"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/QuarantineDispositionFields.tsx",
+      "sha256": "c5a5b8826ce205ed136e1a32ef5774d117292d92a64d0d341ab1e14f0eba1ddc"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/ReceiptPrint.tsx",
+      "sha256": "abfbeb084470b33ae2fbd2a713c9d4bf8a6ee5d3e68f58d1e3a4b4bcfd04a230"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/SaleCorrectionAuditPanel.tsx",
+      "sha256": "ff4d0fc596f29cf8726b3c733535c25eb7ce7ceb745b7f54a8884bb3b0f14f74"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/SecurePaymentProofLink.tsx",
+      "sha256": "af4d6c2fd13f4860bbae565b41b25e60d79aed00b10fa1a301a7d9003e2c3c8b"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/StudioAppearancePanel.tsx",
+      "sha256": "eddb89573a750e5310a239968f5815f9dc82c00c42429d8c975b11e847d26942"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/StudioDashboardOverview.tsx",
+      "sha256": "d0d84f9e2130b2c0c1b5e79f2fccc1bd8861c71d3ce2c1dc0559dedd3170892c"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/StudioDebtNav.tsx",
+      "sha256": "035ed2805ff83d918785f4906a2cf21cb47020dfd2b35f47a2f0d7decc4ed2e0"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/StudioInventoryNav.tsx",
+      "sha256": "9d2e93c9fb528048e870e78622879326e897f502135b597821dee710c30e2a56"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/StudioProcurementNav.tsx",
+      "sha256": "079d53dab98ce484cec3b3aff0736ad50a70083831f48c91914d826bff36d529"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/StudioSectionNav.tsx",
+      "sha256": "daf66cb83b309c475380e7aefa240cc507f2b6a19b2334bbc611cf813d83a451"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/StudioTransactionNav.tsx",
+      "sha256": "b277cb348da552410a6e0c68dca00610777bd51b712bcd48fc8b8d1aa7e26130"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/SupplierPurchaseHeader.tsx",
+      "sha256": "30358cbbcc7c1093955cdffeb5f1e1d1dbd90c4efca57763a062fbfc40231133"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/SupplierReturnPrint.tsx",
+      "sha256": "646339fc9a60a4cfa56dfaac9de386aedfcad5d9884a7e067bcb39318d26b8f6"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/bubiq-live.css",
+      "sha256": "13c71063180086d69129664209482755bd4d7628701763c995317e1642b13590"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/live-inventory.css",
+      "sha256": "fc0ab25ebe7c6f9290cc20083215840542463ceafe567c36131c60f22848f994"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/live-money.css",
+      "sha256": "5cea42a1fe553209290fcde1fa6a0b6a3c83d696495fd598fb7f8724439a7e96"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/live-settings.css",
+      "sha256": "6d4f0e7dbddd5c5caef8c801ff0b472decb80333dcfee043f894afb6e646676b"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/ui/ConfirmProvider.tsx",
+      "sha256": "1d0163a528f34dda99a81f612f301e448af2037fc0b61f39bc67447a11050f40"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/ui/SearchableSelect.tsx",
+      "sha256": "80166958ee6e1b9b070762ff2b56255dc135c5029f3b043f5c134e8d6aaa2223"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/ui/ToastProvider.tsx",
+      "sha256": "c598e322e1ea66e9470243be9b0be633f3dba42402d1113b93e125bc1ce5ea91"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/ui/confirm-context.ts",
+      "sha256": "779cdfa7d3f36c1fc964a177e9b7d644be9b19f29fba74cf4f01e19445bd1656"
+    },
+    {
+      "path": "commercial_app/frontend/src/components/ui/toast-context.ts",
+      "sha256": "469e4eee6f9ea3376bff558a40bc1eb920717a98a95fb8c34e1b6f2b21a21ac0"
+    },
+    {
+      "path": "commercial_app/frontend/src/hooks/useRememberedListState.ts",
+      "sha256": "17918c6cde7412423f0bd2dd3714d5a0911080d10678e1c8d858701d9a95f1c1"
+    },
+    {
+      "path": "commercial_app/frontend/src/index.css",
+      "sha256": "b10610903e46203a4d83caea9dc57def5a6a27f69094ef2ee5aab42e501db656"
+    },
+    {
+      "path": "commercial_app/frontend/src/index.theme-foundation.css",
+      "sha256": "a9b4d286b1214c63b11879bee0235c1de0f7fee0e1f945cb8ceb3af18f44e192"
+    },
+    {
+      "path": "commercial_app/frontend/src/layouts/MainLayout.tsx",
+      "sha256": "6cb81dc4d0e7e994beea4688a744262819aa8d8abcd93b06f1e2376676694749"
+    },
+    {
+      "path": "commercial_app/frontend/src/layouts/aurora-studio-shell.css",
+      "sha256": "4335cdba4192fe277bbf731f38be8d36e302602f648d83afb490c64c4be9d974"
+    },
+    {
+      "path": "commercial_app/frontend/src/lib/language.ts",
+      "sha256": "e521793114010c7ff4075e743dc699937f5320aac670be93eb6c945ee669dcb8"
+    },
+    {
+      "path": "commercial_app/frontend/src/lib/notificationCenter.ts",
+      "sha256": "9ecd5151aa4f44aacc30408378af70b9907a9ccbf729e516b373f0c868ff1e52"
+    },
+    {
+      "path": "commercial_app/frontend/src/lib/notificationSound.ts",
+      "sha256": "32b1dd878b976ae286df66da818aa7e45f7e6c9dc890c6b50ff54bda3a234274"
+    },
+    {
+      "path": "commercial_app/frontend/src/lib/studioPreferences.ts",
+      "sha256": "eef7abfd350e4e207755b6154fe7c9d51560fc3b4767aabddd5d35159e7cba7b"
+    },
+    {
+      "path": "commercial_app/frontend/src/lib/theme.ts",
+      "sha256": "5136c495fa2efdf25f5b735b38fac2f4fd2fd7278ab8d259aae69038c3936253"
+    },
+    {
+      "path": "commercial_app/frontend/src/main.tsx",
+      "sha256": "7ad4a872872c9f8b66b19ba960306c3e5368a03757ee2c00e2d5e3358ee4be0c"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/AIRecommendationPage.tsx",
+      "sha256": "7d388ce3d6d4bf38d1b83f94c5929c41277b78e0e1d9190d07e72a22ec28df8a"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/ActivityLogPage.tsx",
+      "sha256": "a846bba4b992caf3d323a6283342666a47dc4206ba46980e230b1ee873dd9137"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/CashPage.tsx",
+      "sha256": "21b2dfe4a10ec3b0c11c8ae90a17ff7c7f3d8476bfd772ef7ec808388243ddec"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/CashReviewPage.tsx",
+      "sha256": "dc4f3295fc05b61ea65b4f3605b32cd4247ad01cc11e6a938cc3bb81b4bebdbd"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/CustomerDebtPage.tsx",
+      "sha256": "48b859c97d4f71d4e9d4f38e2bbf4b36f92d9bf1c4b6edca22e82a5148ea53c6"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/CustomerDetailPage.tsx",
+      "sha256": "0288c019d2ba4bf6ccb089b12c5c76c435fa14898fffa689c39cc659e496e413"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/CustomerPage.tsx",
+      "sha256": "a8d8705fc692864be7afd6fbe8abb8f3f5e86b011c13d5d55d6cf93da23f2df0"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/DashboardPage.tsx",
+      "sha256": "00a0b9b41f7076cdffe2f0055263136fd157c795a593a1c98759cbaaa7a44dcd"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/ExchangePage.tsx",
+      "sha256": "a7970e5092f734e820efc55cbf3cbe47d4afb6670856599ac1b38f735d0cd4d4"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/FinancePage.tsx",
+      "sha256": "2ed0e585b31765b3fb59d7c8ea2d6c9da966ebffc46fd26d53425bb1d8c04653"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/HealthCheckPage.tsx",
+      "sha256": "a8d13e6626d07d0ab8c6a6ab132921915a315a549e4b4413b7b3f5648813b109"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/LegacyExchangePage.tsx",
+      "sha256": "c1c08f538619533c7019c5b91f71b94da535e729d95e7bed5df45baa1efd1cee"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/LegacyQuarantinePage.tsx",
+      "sha256": "75526093a4d881c52491f343889cb59729893c98a408115d1845c41ce2711ea8"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/LoginPage.tsx",
+      "sha256": "02f0c7994025596edfffec60f7600d9479a5d3f531900807d7d066f97e90aba1"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/OwnerDailyBriefPage.tsx",
+      "sha256": "0e1e68f95f5c9f5f7efd9b82c1d8a1cb7a02a62f3401127b24402cbc361c85f4"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/POSPage.tsx",
+      "sha256": "fcf008da5c31419fe21cf64c1905a619c226e32ee0e1f7035d33130d06319a36"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/PayrollPage.tsx",
+      "sha256": "07c1c172a2d70d53968676f7e1ae5ce8f908bbdd8579c85ff42dc76d6eabb43a"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/PeriodicSalesPage.tsx",
+      "sha256": "dec3b9cd0164d933465e3b4e7f17b41468b95ef021515833f0ecb45a9642589d"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/ProductClassificationPage.tsx",
+      "sha256": "cdaf1c990fffc3dbafd92b867b2536cd8704e17b7e6ae829fc559ec0f1eea944"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/ProductPage.tsx",
+      "sha256": "fd2438ca6f7e05f02b2bbffafb2e9f22b8138ea602d48dd85747020691d541fa"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/PurchaseDetailPage.tsx",
+      "sha256": "ff191998d085c0eb96e0f3b04283834770abcafa78ad34f86a872444af461354"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/PurchaseListPage.tsx",
+      "sha256": "101ad6ebdbf025017988a776e2fa88247a1eac4b7502a8106e355d008d8f5e24"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/PurchasePage.tsx",
+      "sha256": "b1736c8df49b47dd406127f7d7ddec02b9f5576620a06195b8c1e49c92ba80de"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/QuarantinePage.tsx",
+      "sha256": "7366a47f4b9dca309fa8bedabe20879a66094b306bce765c012f24d811ed0819"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/ReportPage.tsx",
+      "sha256": "9b20d97fffdbea7d2d950e1a06b39f39970a46349f885ed5178f1deaafe987ff"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/ReturnExchangePage.tsx",
+      "sha256": "681802b8bc5cfd83d457f884656ec20c8142442d85877d9f4b1daba8d701fbc7"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/ReturnPage.tsx",
+      "sha256": "2449dbfe892aaa1f091cdd84df50e2c22653950cbadc1d585b52ac223a1fe68d"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/SaleDetailPage.tsx",
+      "sha256": "97e23f2ffb234cea1b6f35823f0b7495f6693fd3b4aca28fabb0c221dae0a173"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/SalesPage.tsx",
+      "sha256": "924419343eeddc62bb31b8deded2ca731008008c0ec2d56de5ccef6e1dc51cba"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/SettingPage.tsx",
+      "sha256": "1bd5f72a62ec22449c3f1dac46675aad4909a7cbf0593e3549ebf52a90d51d71"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/SetupOwnerPage.tsx",
+      "sha256": "837f57ec8bf20479ba94b5b0a0face5ff1ba9f600100382f836d0102ab3e3211"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/StockAdjustmentPage.tsx",
+      "sha256": "ebdf94d9daa989819a2dd1d06d652215ad44a3ab577e54f6e8cb4b448c511bb6"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/StockMovementPage.tsx",
+      "sha256": "1da45c9ce901ab06daba1bb8ccc0dc257532512fc511299a9c679b3f2f8136f1"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/StockPolicyPage.tsx",
+      "sha256": "7408c6836da12dff4dc26a861f9a58a1c50dd27f2a2cd4f496e76f92df85a0dd"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/SupplierDebtDetailPage.tsx",
+      "sha256": "f3117fb5b4eadfbe23aa503e0594c8277c17f913f431d66e3f90bde9f22d0a44"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/SupplierDebtPage.tsx",
+      "sha256": "d2201c02050b0d8ad11bb49f1e7cca516fa3eabe7d53f11eb607b61647638639"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/SupplierPage.tsx",
+      "sha256": "55e723e7181b115bec00049c4e28dcacb072aa46f0df40d48d25eef3fd5c3f5b"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/SupplierReturnCreatePage.tsx",
+      "sha256": "de713cf25427145f0da3f8498f775e20c3124ba3013adabd3b65c4bd9811b266"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/SupplierReturnDetailPage.tsx",
+      "sha256": "20e32f76102687998b38ed5ffd27a7efecd61363d56192435daf6277f8a058d5"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/SupplierReturnListPage.tsx",
+      "sha256": "bcd7a9f8e0288387bdc6ebfd55224f7b1dce6d345a458bdcd5fb89df830749c6"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/UserPage.tsx",
+      "sha256": "c4356182ee50e658a7c4bf042eb2e6621634db8879fe90e26b0668ddffdd8dd0"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/activity-focus.css",
+      "sha256": "53ff12f8820ed81b1cf21dd37efc5fee1f664483a5fb6591c499f2d594b0afe6"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/auth-focus.css",
+      "sha256": "3490d1971ca21b59692de5a8b02b2074c00bb2bc51ef023e61b47de7006f3c15"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/cash-focus.css",
+      "sha256": "1346403c12db505023e0fa2ebd0b53ff936d5f6bbde3942a192adf53048b55f1"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/cash-review-focus.css",
+      "sha256": "2520419316e256b00ef86820fa928bb27845aa7f6abf1b0b8788a6dac63c297f"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/contacts-focus.css",
+      "sha256": "012b6217f434766dac3eb109970983e0df25a37297c973f264689cd72236ca30"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/customer-debt-focus.css",
+      "sha256": "252d614ff239376c75ef63a0b7e79525b0198d1287677de0f7b86b774e6a6fb3"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/customer-detail-focus.css",
+      "sha256": "9a0d7590f5bc9b6361d7edd49ff352300ab82a83147675c10e731defb70adf79"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/dashboard-focus.css",
+      "sha256": "aae4b7a874c08939263e123aed6ab66fbeea52d0aea055cc7c9ad076b1a02d1d"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/finance-focus.css",
+      "sha256": "ecb38808aecee7447958873ed740841ce1a26d327c7f179a9a158427c3bff936"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/health-check-focus.css",
+      "sha256": "cb57debd5f74b0065ea982109823a31c9f8f7930c501bded9670933ce334bb96"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/inventory-controls-focus.css",
+      "sha256": "89aa2e502353e611e5ecbda544904a876624033420942a5d718f7f58c8f5b7b0"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/inventory-operations-focus.css",
+      "sha256": "b1acf23273e3bb119b2741e5e66947d1ee49f341beb9c7f89c0dcc695ee0880e"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/owner-brief-focus.css",
+      "sha256": "9631dfa4fc20de46bef54ea63f60f5c1bb101950f62ee2b3a168d144d4f07045"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/payroll-focus.css",
+      "sha256": "08bb90473636aeaf06b64ff12e29ef8a341537b547ef87f54654f15a872a6b80"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/periodic-sales-focus.css",
+      "sha256": "3248beef77f91aa74d60c30a2f3d39863d0f7080983e19156edebbe7ba8ea161"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/pos-focus.css",
+      "sha256": "22efef4f049f0961451af301d7fd4f42cdcbbc9b51969ccbb2a1697107afd3e9"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/procurement-focus.css",
+      "sha256": "8d9e67203e63e1e38c0ead3fe163b3b46b1106a7430d6c5763fd218b3d1cbbb2"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/procurement-operations-focus.css",
+      "sha256": "d65673935d78c866c3ac1b56c208a6af1242a6ac5941dc08a4954e18aa8c2eae"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/quarantine-legacy-focus.css",
+      "sha256": "94ce51ed71ca4b7b5bbc5589fa3b58793944150f81f78ec40ca01812da0dd053"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/report-focus.css",
+      "sha256": "81fb34b5f96da7d8c18d4d99ccd45a1e2c543e93253436f24ca61c0e593c29db"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/sales-operations-focus.css",
+      "sha256": "2d125733c320c9568bd7fcd720071c113bd6b5eae1aa341bd4f448629b0950a3"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/settings-focus.css",
+      "sha256": "10f7102283de08b0b6d26cab35ba78177a81964a44a3c6588863b4eeb116364a"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/stock-movement-focus.css",
+      "sha256": "04ce0011cb3a7f8aa0c023a3361373f0a450e00c749a405f63eb3649753f629a"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/studio-debts.css",
+      "sha256": "489d304e7aeceddc889cd8612dcd91e82f5dfc42f3092d4e88e917bbd4c9c8fc"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/studio-final.css",
+      "sha256": "851691abdf9e4fd06f5bea8a913d8fa2ac1d2f586786e6ad0aa12102a2cc78db"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/studio-inventory.css",
+      "sha256": "49a37804773fd7c0dc58e9c61a3faef209a80819bf178ad879d470e4913fa39f"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/studio-pos.css",
+      "sha256": "9c0b7d53852d4ec48b79daa24b322c7f87cc196210d3f261eea04ec3380a97f4"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/studio-procurement.css",
+      "sha256": "1f2811868cdf6f91350360e5ca6ec17547b9285a85424258c7b531e20d2c79b1"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/studio-sales.css",
+      "sha256": "1647dd2493c5a508a5371b14d4f69dcb835314b480d662c1d03afcec1b96b08e"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/supplier-debt-focus.css",
+      "sha256": "f3ebe2a202a4a9dd10a72a00e4f097e1c46f2855e500c13dd8c1fab198a014ad"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/transactions-focus.css",
+      "sha256": "76ce72e3af1da36878a3a6a3e7452e2958cd97771f346b193cac4061ad4a17ae"
+    },
+    {
+      "path": "commercial_app/frontend/src/pages/users-focus.css",
+      "sha256": "37262b96b27d02194a66ea9d0e6e2721e5af0851f11b9f69add2f155764771f8"
+    },
+    {
+      "path": "commercial_app/frontend/src/services/businessRules.ts",
+      "sha256": "ee83518715838f4c9e8704013a9174f3abb2ac8d785e385094391e6fa219e8b4"
+    },
+    {
+      "path": "commercial_app/frontend/src/store/authStore.ts",
+      "sha256": "51038137df44c0cdb2475a170a80c2830023088d3af66570c653edf9c2a42bf7"
+    },
+    {
+      "path": "commercial_app/frontend/src/utils/commercialReceiptPresentation.ts",
+      "sha256": "ccad9d93bcc7d4c7cc18e59eef3bc48e2ecadea91c903eefa5a25879ff616f49"
+    },
+    {
+      "path": "commercial_app/frontend/src/utils/mediaUrl.ts",
+      "sha256": "37256f47b9637559a20afb653d8abe383ec2ba0e92c0b755c47de9ecde808a30"
+    },
+    {
+      "path": "commercial_app/frontend/src/utils/mutationIdempotency.ts",
+      "sha256": "3303c8c3e3ef018fd644e0b1cb82f525a4bcff3151cc69317058fc0c86359a30"
+    },
+    {
+      "path": "commercial_app/frontend/src/utils/paymentIdempotency.ts",
+      "sha256": "4e7271490ff9070e29268c964defd644af69bf3a0fb14d2756cf988b696f6bd9"
+    },
+    {
+      "path": "commercial_app/frontend/src/utils/saleIdempotency.ts",
+      "sha256": "6839c604882e070ec6b6b4f462b3e2b7e3ba7badd8574c80e08ed8b1fb7ec2f0"
+    },
+    {
+      "path": "commercial_app/frontend/tsconfig.app.json",
+      "sha256": "b1eac9ba6cd1c01d59ebca159805e052c798d9d4ab904680b79ce3e306ea0bbd"
+    },
+    {
+      "path": "commercial_app/frontend/tsconfig.json",
+      "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+    },
+    {
+      "path": "commercial_app/frontend/tsconfig.node.json",
+      "sha256": "825fa6516a332a0b78c1e97c39d9117ba78bea2a11ae4c62f709c34fa5740b89"
+    },
+    {
+      "path": "commercial_app/frontend/vite.config.ts",
+      "sha256": "c93891a3649beada1f75afc0b47ffdb24b393dbe4e293b32e961b6fc59392f4b"
+    },
+    {
+      "path": "commercial_app/tools/runtime-locked.cjs",
+      "sha256": "aa191f2de43d1b1453d511647c9ff9e27013c89dda9bbb7566a866e29ed4f716"
+    }
+  ]
+}

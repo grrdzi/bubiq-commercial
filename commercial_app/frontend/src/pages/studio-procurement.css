@@ -1,0 +1,282 @@
+/* Studio procurement: scoped screen-only presentation. Leave printed receipts and PDF logic unchanged. */
+@media screen {
+.aurora-app[data-studio-accent="emerald"] .studio-procurement,
+:root:not(.dark):has(.aurora-app[data-studio-accent="emerald"]) .studio-procurement-portal {
+  --studio-proc-bg: 242 247 243;
+  --studio-proc-card: 255 255 255;
+  --studio-proc-surface: 255 255 255;
+  --studio-proc-surface-2: 233 243 236;
+  --studio-proc-text: 11 43 38;
+  --studio-proc-text-muted: 46 78 70;
+  --studio-proc-text-soft: 88 117 108;
+  --studio-proc-primary: 35 83 71;
+  --studio-proc-primary-foreground: 218 241 222;
+  --studio-proc-primary-soft: 233 243 236;
+  --studio-proc-primary-border: 35 83 71;
+  --studio-proc-primary-glow: 35 83 71;
+  --studio-proc-border: 88 117 108;
+}
+.dark .aurora-app[data-studio-accent="emerald"] .studio-procurement,
+:root.dark:has(.aurora-app[data-studio-accent="emerald"]) .studio-procurement-portal {
+  --studio-proc-bg: 5 31 32;
+  --studio-proc-card: 11 43 38;
+  --studio-proc-surface: 11 43 38;
+  --studio-proc-surface-2: 22 56 50;
+  --studio-proc-text: 218 241 222;
+  --studio-proc-text-muted: 181 213 190;
+  --studio-proc-text-soft: 142 182 155;
+  --studio-proc-primary: 142 182 155;
+  --studio-proc-primary-foreground: 5 31 32;
+  --studio-proc-primary-soft: 22 56 50;
+  --studio-proc-primary-border: 142 182 155;
+  --studio-proc-primary-glow: 142 182 155;
+  --studio-proc-border: 142 182 155;
+}
+.aurora-app[data-studio-accent="crimson"] .studio-procurement,
+:root:not(.dark):has(.aurora-app[data-studio-accent="crimson"]) .studio-procurement-portal {
+  --studio-proc-bg: 246 244 245;
+  --studio-proc-card: 255 255 255;
+  --studio-proc-surface: 255 255 255;
+  --studio-proc-surface-2: 238 233 235;
+  --studio-proc-text: 44 1 7;
+  --studio-proc-text-muted: 90 66 70;
+  --studio-proc-text-soft: 121 120 120;
+  --studio-proc-primary: 196 39 89;
+  --studio-proc-primary-foreground: 255 255 255;
+  --studio-proc-primary-soft: 238 233 235;
+  --studio-proc-primary-border: 196 39 89;
+  --studio-proc-primary-glow: 196 39 89;
+  --studio-proc-border: 121 120 120;
+}
+.dark .aurora-app[data-studio-accent="crimson"] .studio-procurement,
+:root.dark:has(.aurora-app[data-studio-accent="crimson"]) .studio-procurement-portal {
+  --studio-proc-bg: 23 4 8;
+  --studio-proc-card: 35 7 13;
+  --studio-proc-surface: 35 7 13;
+  --studio-proc-surface-2: 54 8 20;
+  --studio-proc-text: 241 237 238;
+  --studio-proc-text-muted: 216 214 215;
+  --studio-proc-text-soft: 171 171 171;
+  --studio-proc-primary: 224 77 122;
+  --studio-proc-primary-foreground: 30 2 7;
+  --studio-proc-primary-soft: 54 8 20;
+  --studio-proc-primary-border: 224 77 122;
+  --studio-proc-primary-glow: 224 77 122;
+  --studio-proc-border: 171 171 171;
+}
+.aurora-app[data-studio-accent="obsidian"] .studio-procurement,
+:root:not(.dark):has(.aurora-app[data-studio-accent="obsidian"]) .studio-procurement-portal {
+  --studio-proc-bg: 244 244 244;
+  --studio-proc-card: 255 255 255;
+  --studio-proc-surface: 255 255 255;
+  --studio-proc-surface-2: 234 234 234;
+  --studio-proc-text: 11 11 11;
+  --studio-proc-text-muted: 51 51 51;
+  --studio-proc-text-soft: 107 107 107;
+  --studio-proc-primary: 26 26 26;
+  --studio-proc-primary-foreground: 255 255 255;
+  --studio-proc-primary-soft: 234 234 234;
+  --studio-proc-primary-border: 26 26 26;
+  --studio-proc-primary-glow: 26 26 26;
+  --studio-proc-border: 107 107 107;
+}
+.dark .aurora-app[data-studio-accent="obsidian"] .studio-procurement,
+:root.dark:has(.aurora-app[data-studio-accent="obsidian"]) .studio-procurement-portal {
+  --studio-proc-bg: 11 11 11;
+  --studio-proc-card: 20 20 20;
+  --studio-proc-surface: 20 20 20;
+  --studio-proc-surface-2: 31 31 31;
+  --studio-proc-text: 255 255 255;
+  --studio-proc-text-muted: 217 217 217;
+  --studio-proc-text-soft: 154 154 154;
+  --studio-proc-primary: 255 255 255;
+  --studio-proc-primary-foreground: 11 11 11;
+  --studio-proc-primary-soft: 31 31 31;
+  --studio-proc-primary-border: 255 255 255;
+  --studio-proc-primary-glow: 255 255 255;
+  --studio-proc-border: 154 154 154;
+}
+.aurora-app[data-studio-accent="espresso"] .studio-procurement,
+:root:not(.dark):has(.aurora-app[data-studio-accent="espresso"]) .studio-procurement-portal {
+  --studio-proc-bg: 249 242 228;
+  --studio-proc-card: 255 253 248;
+  --studio-proc-surface: 255 253 248;
+  --studio-proc-surface-2: 239 225 205;
+  --studio-proc-text: 74 58 52;
+  --studio-proc-text-muted: 104 79 68;
+  --studio-proc-text-soft: 139 109 94;
+  --studio-proc-primary: 119 87 74;
+  --studio-proc-primary-foreground: 249 242 228;
+  --studio-proc-primary-soft: 239 225 205;
+  --studio-proc-primary-border: 119 87 74;
+  --studio-proc-primary-glow: 119 87 74;
+  --studio-proc-border: 139 109 94;
+}
+.dark .aurora-app[data-studio-accent="espresso"] .studio-procurement,
+:root.dark:has(.aurora-app[data-studio-accent="espresso"]) .studio-procurement-portal {
+  --studio-proc-bg: 26 20 18;
+  --studio-proc-card: 37 29 26;
+  --studio-proc-surface: 37 29 26;
+  --studio-proc-surface-2: 51 40 35;
+  --studio-proc-text: 249 242 228;
+  --studio-proc-text-muted: 235 215 190;
+  --studio-proc-text-soft: 208 174 146;
+  --studio-proc-primary: 208 174 146;
+  --studio-proc-primary-foreground: 35 25 21;
+  --studio-proc-primary-soft: 51 40 35;
+  --studio-proc-primary-border: 208 174 146;
+  --studio-proc-primary-glow: 208 174 146;
+  --studio-proc-border: 208 174 146;
+}
+.aurora-app[data-studio-accent="plum"] .studio-procurement,
+:root:not(.dark):has(.aurora-app[data-studio-accent="plum"]) .studio-procurement-portal {
+  --studio-proc-bg: 248 241 239;
+  --studio-proc-card: 255 253 252;
+  --studio-proc-surface: 255 253 252;
+  --studio-proc-surface-2: 240 228 227;
+  --studio-proc-text: 25 0 25;
+  --studio-proc-text-muted: 82 43 91;
+  --studio-proc-text-soft: 133 79 108;
+  --studio-proc-primary: 82 43 91;
+  --studio-proc-primary-foreground: 251 228 216;
+  --studio-proc-primary-soft: 240 228 227;
+  --studio-proc-primary-border: 82 43 91;
+  --studio-proc-primary-glow: 82 43 91;
+  --studio-proc-border: 133 79 108;
+}
+.dark .aurora-app[data-studio-accent="plum"] .studio-procurement,
+:root.dark:has(.aurora-app[data-studio-accent="plum"]) .studio-procurement-portal {
+  --studio-proc-bg: 20 5 25;
+  --studio-proc-card: 33 14 47;
+  --studio-proc-surface: 33 14 47;
+  --studio-proc-surface-2: 52 29 66;
+  --studio-proc-text: 251 228 216;
+  --studio-proc-text-muted: 223 182 178;
+  --studio-proc-text-soft: 185 142 163;
+  --studio-proc-primary: 223 182 178;
+  --studio-proc-primary-foreground: 25 0 25;
+  --studio-proc-primary-soft: 52 29 66;
+  --studio-proc-primary-border: 223 182 178;
+  --studio-proc-primary-glow: 223 182 178;
+  --studio-proc-border: 185 142 163;
+}
+
+.aurora-app.forma-app .studio-procurement,
+.studio-procurement-portal {
+  --btp-bg:var(--studio-proc-bg);
+  --btp-card:var(--studio-proc-card);
+  --btp-surface:var(--studio-proc-surface);
+  --btp-surface-2:var(--studio-proc-surface-2);
+  --btp-text:var(--studio-proc-text);
+  --btp-text-muted:var(--studio-proc-text-muted);
+  --btp-text-soft:var(--studio-proc-text-soft);
+  --btp-primary:var(--studio-proc-primary);
+  --btp-primary-foreground:var(--studio-proc-primary-foreground);
+  --btp-primary-soft:var(--studio-proc-primary-soft);
+  --btp-primary-border:var(--studio-proc-primary-border);
+  --btp-primary-glow:var(--studio-proc-primary-glow);
+  --btp-border:var(--studio-proc-border);
+  min-width:0;color:var(--b-ink,rgb(var(--btp-text)));font-family:var(--b-font-body,inherit);
+}
+/* Studio procurement: editorial hierarchy, predictable actions and compact data. */
+.aurora-app.forma-app .studio-procurement {
+  color:var(--b-ink)!important;background:transparent!important;min-width:0;
+  --bqfo-paper:var(--b-surface);--bqfo-paper2:var(--b-surface-alt);--bqfo-line:var(--b-border);
+  --bqfo-fg:var(--b-ink);--bqfo-muted:var(--b-ink-muted);--bqfo-focus:var(--b-accent);
+}
+.studio-procurement-nav {display:flex;align-items:center;flex-wrap:wrap;gap:4px;flex-shrink:0;width:max-content;max-width:100%;padding:4px;background:var(--b-surface);border:1px solid var(--b-border);border-radius:var(--b-radius-lg);box-shadow:var(--b-card-shadow);}
+.studio-procurement-nav a {display:flex;align-items:center;min-height:40px;padding:9px 14px;color:var(--b-ink-secondary);font-size:12px;font-weight:650;border-radius:var(--b-radius);text-decoration:none;}
+.studio-procurement .bqf-contact-hero:after {display:none!important;}
+.studio-procurement-nav a:hover,.studio-procurement-nav a[aria-current="page"] {color:var(--b-accent);background:var(--b-accent-soft);}
+.aurora-app.forma-app .studio-procurement :is(.bqfo-proc-hero,.purchase-redesign-header,.bqfp-hero,.bqf-contact-hero,.supplier-return-header-card,.supplier-return-detail-hero) {
+  padding:12px 0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible;min-width:0;
+}
+.aurora-app.forma-app .studio-procurement :is(.bqfo-proc-hero,.purchase-redesign-header,.bqfp-hero,.bqf-contact-hero,.supplier-return-header-card,.supplier-return-detail-hero) h1 {
+  font-family:var(--b-font-display);font-size:clamp(24px,2.4vw,34px)!important;line-height:1.2;font-weight:700;letter-spacing:-.035em!important;color:var(--b-ink)!important;white-space:normal;overflow-wrap:anywhere;
+}
+.aurora-app.forma-app .studio-procurement :is(.bqfo-proc-hero,.purchase-redesign-header,.bqfp-hero,.bqf-contact-hero,.supplier-return-header-card,.supplier-return-detail-hero) p {font-size:12px;color:var(--b-ink-muted)!important;line-height:1.6;white-space:normal;}
+.aurora-app.forma-app .studio-procurement :is(.bqf-transaction-stats,.bqf-contact-stats,.bqfp-financial-stats) {display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))!important;gap:12px;}
+.aurora-app.forma-app .studio-procurement :is(.bqf-transaction-stats>*,.bqf-contact-stats>*,.bqfp-financial-stats>*,.purchase-redesign-filter,.bqf-contact-toolbar,.bqf-contact-table,.bqfp-meta-grid,.bqfp-section,.supplier-return-list-overview,.supplier-return-list-panel,.bqfo-proc-purchase-note,.bqfo-proc-purchase-items,.bqfo-proc-purchase-summary,.supplier-return-editor-section,.supplier-return-summary-card,.supplier-return-detail-main,.supplier-return-detail-aside) {
+  background:var(--b-surface)!important;border:1px solid var(--b-border)!important;border-radius:var(--b-radius-lg)!important;box-shadow:var(--b-card-shadow)!important;min-width:0;color:var(--b-ink);
+}
+.aurora-app.forma-app .studio-procurement :is(.bqf-transaction-stats>*,.bqf-contact-stats>*,.bqfp-financial-stats>*,.bqfp-section,.bqf-contact-toolbar) {padding:14px 16px!important;}
+.aurora-app.forma-app .studio-procurement :is(.bqfo-proc-purchase-note,.bqfo-proc-purchase-items,.bqfo-proc-purchase-summary) {padding:clamp(14px,1.5vw,22px)!important;}
+.aurora-app.forma-app .studio-procurement :is(.bqfo-proc-purchase-summary,.supplier-return-summary-card,.supplier-return-detail-aside) {
+  background:var(--b-surface-alt)!important;border-color:var(--b-border)!important;scroll-margin-top:18px;
+}
+.aurora-app.forma-app .studio-procurement :is(.bqfo-proc-purchase-summary,.supplier-return-summary-card) .number-display {white-space:normal;overflow-wrap:anywhere;}
+.studio-procurement .studio-proc-type-field {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;}
+.studio-proc-type-field>span {font-size:12px;font-weight:650;color:var(--b-ink-secondary);}
+.aurora-app.forma-app .studio-procurement .studio-proc-payment-type {background:var(--b-surface-alt)!important;border:1px solid var(--b-border)!important;border-radius:var(--b-radius)!important;}
+.aurora-app.forma-app .studio-procurement .studio-proc-payment-type button {min-height:40px;font-size:12px;min-width:96px;color:var(--b-ink-secondary)!important;}
+.aurora-app.forma-app .studio-procurement .studio-proc-payment-type button[aria-pressed="true"] {color:var(--b-accent-ink)!important;background:var(--b-accent)!important;}
+.studio-proc-add-row {margin-top:14px;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px;}
+.studio-proc-summary-link {display:none;min-height:42px;padding:8px 12px;align-items:center;justify-content:center;color:var(--b-accent);border:1px solid var(--b-border);border-radius:var(--b-radius);font-size:12px;font-weight:650;background:var(--b-surface);cursor:pointer;}
+.aurora-app.forma-app .studio-procurement .studio-proc-add-row button:not(.studio-proc-summary-link) {min-height:42px;border-radius:var(--b-radius);border-color:var(--b-accent);color:var(--b-accent);background:var(--b-accent-soft);}
+.aurora-app.forma-app .studio-procurement :is(.purchase-item-table,.supplier-return-item-card,.supplier-return-detail-item,.supplier-return-action-card) {border-radius:var(--b-radius)!important;box-shadow:none!important;border-color:var(--b-border)!important;}
+.aurora-app.forma-app .studio-procurement :is(.purchase-list-table,.bqf-contact-table,.bqfp-section) th {background:var(--b-surface-alt)!important;color:var(--b-ink-muted)!important;border-color:var(--b-border)!important;text-transform:none;font-size:11px;font-weight:600;letter-spacing:0;}
+.aurora-app.forma-app .studio-procurement :is(.purchase-list-table,.bqf-contact-table,.bqfp-section) td {border-color:var(--b-border)!important;}
+.aurora-app.forma-app .studio-procurement :is(.purchase-list-table,.bqf-contact-table) tbody tr:hover {background:var(--b-accent-soft)!important;}
+.aurora-app.forma-app .studio-procurement :is(.input-dark,.bqf-contact-search) {min-height:42px;border-radius:var(--b-radius)!important;background:var(--b-surface-alt)!important;border:1px solid var(--b-border)!important;color:var(--b-ink)!important;}
+.aurora-app.forma-app .studio-procurement :is(.bqfo-proc-primary,.studio-procurement-nav a[aria-current="page"]) {box-shadow:none!important;}
+.aurora-app.forma-app .studio-procurement :is(.bqfo-proc-primary) {background:var(--b-accent)!important;color:var(--b-accent-ink)!important;min-height:44px;font-size:13px;}
+.studio-procurement :is(button,a,input,select,textarea):focus-visible,.studio-procurement-portal :is(button,input,textarea,select):focus-visible {outline:2px solid rgb(var(--btp-primary));outline-offset:2px;}
+.studio-procurement-portal :is(.supplier-action-portal-menu,.supplier-detail-drawer-enter,.supplier-modal-enter,.purchase-modal-panel,.supplier-return-modal-panel),
+.studio-procurement-portal.supplier-action-portal-menu {background:rgb(var(--btp-card))!important;border:1px solid rgb(var(--btp-border)/.35)!important;border-radius:18px!important;color:rgb(var(--btp-text))!important;box-shadow:0 20px 66px rgb(0 0 0 / .22)!important;}
+.studio-procurement-portal :is(.supplier-modal-enter,.purchase-modal-panel,.supplier-return-modal-panel) {max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;}
+.studio-procurement-portal :is(.supplier-modal-enter,.purchase-modal-panel,.supplier-return-modal-panel) :is(h2,h3) {font-size:18px;font-weight:700;letter-spacing:-.02em;}
+.studio-procurement-portal .supplier-detail-drawer-enter {max-width:min(590px,calc(100vw - 24px));}
+.studio-procurement-portal :is(.input-dark,input:not([type="checkbox"]):not([type="radio"]),textarea) {min-height:42px;}
+@container proc-purchase (max-width:1119px) {.studio-procurement .studio-proc-summary-link {display:inline-flex;}}
+@container proc-items (max-width:759px) {
+ .aurora-app.forma-app .studio-procurement .bqfo-proc-item-row {padding:14px;gap:10px;}
+ .aurora-app.forma-app .studio-procurement .bqfo-proc-item-row > [data-field]:nth-child(n+2):nth-child(-n+5)::before {content:attr(data-field);font-size:11px;font-weight:650;letter-spacing:0;}
+}
+@media(max-width:1199px) {
+ .studio-procurement .supplier-return-workspace>.studio-proc-summary-link {display:inline-flex;flex:1 0 100%;}
+}
+@media(max-width:640px) {
+ .studio-procurement-nav {width:100%;gap:3px;}
+ .studio-procurement-nav a {flex:1 1 auto;justify-content:center;padding:8px 9px;}
+ .studio-procurement .studio-proc-type-field {align-items:stretch;flex-direction:column;}
+ .studio-procurement .studio-proc-payment-type {width:100%;}
+ .studio-proc-add-row>* {flex:1 1 160px;}
+ .studio-procurement .supplier-return-header-card p {max-width:100%;overflow-wrap:anywhere;}
+ .studio-procurement-portal .supplier-detail-drawer-enter {inset:6px;width:calc(100% - 12px);max-width:none;}
+}
+@media(prefers-reduced-motion:reduce) {.studio-procurement,.studio-procurement-portal{animation:none!important;}}
+}
+
+/* Live 6 workspace: screen-only, existing token system. */
+@media screen {
+.studio-procurement-nav a {gap:8px;}
+.studio-procurement-nav a svg {flex-shrink:0;}
+.aurora-app.forma-app .studio-procurement .live6-search-first {display:flex;flex-direction:column;gap:10px;}
+.aurora-app.forma-app .studio-procurement .live6-search-first > div {margin:0;min-width:0;}
+.aurora-app.forma-app .studio-procurement .live6-search-first .live6-status-filters {border:0;flex-wrap:wrap;gap:6px;}
+.aurora-app.forma-app .studio-procurement .live6-status-filters button {padding:7px 12px;border-radius:999px;border:1px solid var(--b-border);min-height:36px;color:var(--b-ink-secondary);font-size:12px;}
+.aurora-app.forma-app .studio-procurement .live6-status-filters button[aria-pressed="true"] {background:var(--b-accent-soft);color:var(--b-accent);border-color:transparent;}
+.aurora-app.forma-app .studio-procurement .live6-status-filters button > span {display:none;}
+.live6-purchase-actions,.live6-purchase-breakdown {min-width:0;}
+.live6-purchase-actions summary,.live6-purchase-breakdown summary {display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:10px 12px;border:1px solid var(--b-border);border-radius:var(--b-radius);background:var(--b-surface-alt);color:var(--b-ink);font-size:12px;font-weight:650;cursor:pointer;list-style:none;}
+.live6-purchase-actions summary::-webkit-details-marker,.live6-purchase-breakdown summary::-webkit-details-marker {display:none;}
+.live6-purchase-actions summary:focus-visible,.live6-purchase-breakdown summary:focus-visible {outline:2px solid var(--b-accent);outline-offset:2px;}
+.live6-purchase-action-list {display:grid;gap:6px;margin-top:6px;}
+.live6-purchase-action-list button {justify-content:flex-start;}
+.live6-purchase-breakdown {margin-top:14px;}
+.live6-purchase-meta .truncate {white-space:normal;overflow-wrap:anywhere;}
+.live6-purchase-summary,.live6-return-summary {min-width:0;scroll-margin-top:12px;}
+.aurora-app.forma-app .studio-procurement .live6-purchase-layout .live6-purchase-summary {position:static;}
+.aurora-app.forma-app .studio-procurement .live6-return-overview {align-items:stretch;}
+.live6-return-overview > * {min-width:0;}
+.studio-procurement-portal:has(.live6-contact-editor) {justify-items:end;padding:12px!important;}
+.studio-procurement-portal .live6-contact-editor {width:min(620px,100%)!important;max-width:none!important;height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)!important;overflow:hidden!important;}
+.studio-procurement-portal .live6-contact-editor footer {flex-shrink:0;background:rgb(var(--btp-card));}
+@media(max-width:640px){
+ .live6-purchase-actions {flex:1 1 100%;}
+ .live6-return-overview .supplier-return-status-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+ .live6-return-overview .supplier-return-status-grid button {min-width:0;overflow-wrap:anywhere;}
+ .studio-procurement-portal:has(.live6-contact-editor) {padding:6px!important;}
+ .studio-procurement-portal .live6-contact-editor {height:calc(100dvh - 12px);max-height:calc(100dvh - 12px)!important;}
+}
+}

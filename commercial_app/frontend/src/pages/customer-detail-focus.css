@@ -1,0 +1,73 @@
+/* M3E16 Customer Detail Focus. Presentation-only, scoped to this page. */
+.bqfo-customer-detail {
+  min-width: 0;
+  --bqfo-detail-border: rgb(var(--btp-border));
+  --bqfo-detail-debt-color: rgb(var(--btp-danger));
+}
+:root[data-theme="light"] .bqfo-customer-detail { --bqfo-detail-debt-color: #be123c; }
+.bqfo-customer-detail .bqfo-detail-hero {
+  padding: clamp(16px, 2.2vw, 24px);
+  border-color: var(--bqfo-detail-border);
+  border-radius: 18px;
+  background: linear-gradient(125deg, rgb(var(--btp-card)), rgb(var(--btp-surface-2)));
+  box-shadow: inset 0 1px rgb(255 255 255 / .035), 0 10px 28px rgb(0 0 0 / .06);
+}
+.bqfo-customer-detail .bqfo-detail-hero h1 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: -.035em; overflow-wrap: anywhere;
+}
+.bqfo-customer-detail .bqfo-detail-metrics { gap: 10px; min-width: 0; }
+.bqfo-customer-detail .bqfo-detail-metric {
+  position: relative; min-width: 0; padding: 14px; border-radius: 15px;
+  background: rgb(var(--btp-card)); border-color: var(--bqfo-detail-border);
+  box-shadow: inset 0 1px rgb(255 255 255 / .025);
+}
+.bqfo-customer-detail .bqfo-detail-metric > div { gap: 10px; align-items: flex-start; }
+.bqfo-customer-detail .bqfo-detail-metric > div > div { min-width: 0; }
+.bqfo-customer-detail .bqfo-detail-metric p {
+  color: rgb(var(--btp-text-muted)) !important; letter-spacing: .06em; font-size: 11px;
+}
+.bqfo-customer-detail .bqfo-detail-metric h2 {
+  color: var(--bqfo-detail-accent) !important;
+  font-size: clamp(1rem, 1.6vw, 1.28rem); line-height: 1.3;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere; letter-spacing: -.028em;
+}
+.bqfo-customer-detail .bqfo-detail-metric svg {
+  width: 19px; height: 19px; flex-shrink: 0; color: var(--bqfo-detail-accent) !important;
+}
+.bqfo-customer-detail .bqfo-detail-sales { --bqfo-detail-accent: rgb(var(--btp-primary)); }
+.bqfo-customer-detail .bqfo-detail-debt { --bqfo-detail-accent: var(--bqfo-detail-debt-color); }
+.bqfo-customer-detail .bqfo-detail-thr { --bqfo-detail-accent: rgb(var(--btp-warning-readable)); }
+.bqfo-customer-detail .bqfo-detail-eligible { --bqfo-detail-accent: rgb(var(--btp-success-readable)); }
+.bqfo-customer-detail .bqfo-detail-info > div,
+.bqfo-customer-detail .bqfo-detail-history { min-width: 0; border-radius: 17px; }
+.bqfo-customer-detail .bqfo-detail-info h2,
+.bqfo-customer-detail .bqfo-detail-history h2 {
+  font-size: 1.05rem; letter-spacing: -.018em; font-weight: 700; color: rgb(var(--btp-text));
+}
+.bqfo-customer-detail .bqfo-detail-info p { overflow-wrap: anywhere; }
+.bqfo-customer-detail .bqfo-detail-invoice-list { display: grid; gap: 8px; align-content: start; }
+.bqfo-customer-detail .bqfo-detail-invoice {
+  border-radius: 12px; gap: 12px; min-width: 0; padding: 12px;
+  color: rgb(var(--btp-text));
+}
+.bqfo-customer-detail .bqfo-detail-invoice > div { min-width: 0; }
+.bqfo-customer-detail .bqfo-detail-invoice > p { color: var(--bqfo-detail-debt-color) !important; font-variant-numeric: tabular-nums; }
+.bqfo-customer-detail .bqfo-detail-invoice:hover { border-color: rgb(var(--btp-primary-border)); background: rgb(var(--btp-surface-2)); }
+.bqfo-customer-detail .bqfo-detail-history input { background: rgb(var(--btp-surface)); color: rgb(var(--btp-text)); border-color: var(--bqfo-detail-border); border-radius: 11px; }
+.bqfo-customer-detail .bqfo-detail-history .overflow-x-auto {
+  border: 1px solid var(--bqfo-detail-border); border-radius: 12px;
+  max-width: 100%; scrollbar-width: thin;
+  scrollbar-color: rgb(var(--btp-primary) / .36) transparent;
+}
+.bqfo-customer-detail .bqfo-detail-history table { font-variant-numeric: tabular-nums; }
+.bqfo-customer-detail .bqfo-detail-history th { background: rgb(var(--btp-surface-2)); }
+.bqfo-customer-detail .bqfo-detail-history tr { border-color: var(--bqfo-detail-border); }
+.bqfo-customer-detail .bqfo-detail-history tbody tr:hover { background: rgb(var(--btp-primary-soft)); }
+.bqfo-customer-detail :is(button, input, a):focus-visible { outline: 2px solid rgb(var(--btp-primary)); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .bqfo-customer-detail .bqfo-detail-hero { border-radius: 14px; padding: 14px; }
+  .bqfo-customer-detail .bqfo-detail-metric { padding: 12px; border-radius: 13px; }
+  .bqfo-customer-detail .bqfo-detail-info > div,
+  .bqfo-customer-detail .bqfo-detail-history { padding: 12px; border-radius: 14px; }
+  .bqfo-customer-detail .bqfo-detail-invoice { flex-wrap: wrap; }
+}

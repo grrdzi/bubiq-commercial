@@ -1,0 +1,55 @@
+/* Settings master layout: scoped to the existing OWNER pages, no global overrides. */
+@media screen {
+  .aurora-app .live-settings {width:100%;min-width:0;}
+  .live-settings-title {margin:0 0 20px;}
+  .live-settings-title h1 {font-size:clamp(24px,3vw,30px);font-weight:700;line-height:1.2;letter-spacing:-.035em;color:var(--b-ink);}
+  .live-settings-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;min-width:0;}
+  .live-settings-nav {display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:3px 3px 9px;scrollbar-width:thin;}
+  .live-settings-group {display:flex;gap:6px;flex:none;}
+  .live-settings-group h2 {display:none;}
+  .live-settings-nav a {display:flex;flex:none;align-items:center;gap:8px;padding:9px 13px;min-height:40px;border-radius:999px;text-decoration:none;white-space:nowrap;font-size:12.5px;font-weight:500;background:var(--b-surface);color:var(--b-ink-secondary);box-shadow:var(--b-card-shadow);}
+  .live-settings-nav a[aria-current=page] {background:var(--b-accent);color:var(--b-accent-ink);font-weight:600;box-shadow:none;}
+  .live-settings-nav a:not([aria-current]):hover {background:var(--b-accent-soft);color:var(--b-accent);}
+  .live-settings-body {min-width:0;display:flex;flex-direction:column;gap:16px;}
+  .live-settings-body > .setting-panel-enter {min-width:0;}
+  .live-settings-section-head {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:4px 0;}
+  .live-settings-section-head h2 {font-size:clamp(20px,2.5vw,25px);font-weight:700;letter-spacing:-.025em;color:var(--b-ink);}
+  .live-settings-section-head p {font-size:13px;color:var(--b-ink-muted);margin-top:4px;}
+  .live-settings-body .live-settings-advanced {padding:14px 18px;min-width:0;background:var(--b-surface);border:1px solid var(--b-border);border-radius:var(--b-radius-lg);}
+  .live-settings-advanced summary {font-size:13px;font-weight:600;cursor:pointer;}
+  .live-settings-advanced[open] summary {margin-bottom:14px;}
+  .live-settings-advanced > div + div {margin-top:12px;}
+  .live-settings-body :is(.bqfo-users-hero,.bqfo-health-hero,.bqf-audit-header) {margin:0;}
+  .live-settings-body :is(.bqfo-users-board,.bqf-audit-toolbar,.bqfo-health-issues) {min-width:0;}
+  .live-settings-body :is(.bqfo-users-summary,.bqf-audit-stat-grid,.bqfo-health-kpis) {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .bqfo-settings .live-settings-body .bqfo-settings-printer {grid-template-columns:minmax(0,1fr);}
+  .bqfo-settings .live-settings-body .bqfo-settings-printer > div:last-child {grid-column:auto;}
+  .bqfo-settings .live-settings-body .bqfo-settings-identity {grid-template-columns:minmax(0,1fr);}
+  @container (min-width: 720px) and (max-width: 999px) {
+    .bqfo-settings .live-settings-body .bqfo-settings-printer {grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);}
+    .bqfo-settings .live-settings-body .bqfo-settings-printer > div:last-child {grid-column:1/-1;}
+    .bqfo-settings .live-settings-body .bqfo-settings-identity {grid-template-columns:minmax(140px,190px) minmax(0,1fr);}
+  }
+  @container (min-width: 1000px) {
+    .live-settings-layout {grid-template-columns:minmax(205px,232px) minmax(0,1fr);gap:22px;}
+    .live-settings-nav {display:flex;flex-direction:column;gap:18px;padding:16px 12px;overflow:visible;background:var(--b-surface);border:1px solid var(--b-border);border-radius:var(--b-radius-lg);box-shadow:var(--b-card-shadow);}
+    .live-settings-group {display:flex;flex-direction:column;gap:4px;}
+    .live-settings-group h2 {display:block;font-size:10.5px;letter-spacing:.06em;font-weight:600;color:var(--b-ink-muted);padding:6px 10px;}
+    .live-settings-nav a {background:transparent;box-shadow:none;border-radius:var(--b-radius);white-space:normal;}
+    .live-settings-nav a svg {flex:none;}
+  }
+  @container (min-width: 1120px) {
+    .bqfo-settings .live-settings-body .bqfo-settings-printer {grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);}
+    .bqfo-settings .live-settings-body .bqfo-settings-printer > div:last-child {grid-column:1/-1;}
+    .bqfo-settings .live-settings-body .bqfo-settings-identity {grid-template-columns:minmax(140px,190px) minmax(0,1fr);}
+  }
+  @container (min-width: 1320px) {
+    .live-settings-body :is(.bqfo-users-summary,.bqf-audit-stat-grid,.bqfo-health-kpis) {grid-template-columns:repeat(4,minmax(0,1fr));}
+  }
+  /* Existing portal behavior and handlers retained; drawer instead of centered box. */
+  .studio-final-portal.live-admin-drawer {justify-content:flex-end!important;align-items:stretch!important;padding:0!important;}
+  .studio-final-portal.live-admin-drawer :is(.bqfo-users-modal,.bqfo-health-repair) {width:min(100%,640px)!important;max-width:100%!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border-radius:18px 0 0 18px!important;box-shadow:-16px 0 48px #0004!important;}
+  @media (max-width:600px) {
+    .studio-final-portal.live-admin-drawer :is(.bqfo-users-modal,.bqfo-health-repair) {border-radius:0!important;}
+  }
+}

@@ -1,0 +1,41 @@
+/* Bubiq Commercial M3E7 — Focus Inventory Operations.
+   Visual-only wrapper for existing ProductPage and StockAdjustmentPage.
+   No modifications to API, stock/FIFO, modal handlers, permissions or payments. */
+.bqfo-product,.bqfo-adjustment{--bqfo-paper:#172c30;--bqfo-paper2:#203b3e;--bqfo-line:#33585a;--bqfo-fg:#e8f6f1;--bqfo-muted:#a9c7c2;--bqfo-teal:#73dec9;--bqfo-focus:#a2f5df;min-width:0}
+.bqfo-product .bqfo-product-hero,.bqfo-adjustment .bqfo-adjustment-hero{position:relative;background:linear-gradient(114deg,#1f3c3e,#162b32 72%,#14262e)!important;border:1px solid var(--bqfo-line)!important;border-radius:18px!important;box-shadow:0 14px 35px #00000018;padding:19px!important;color:var(--bqfo-fg)}
+.bqfo-product .bqfo-product-hero h1,.bqfo-adjustment .bqfo-adjustment-hero h1{color:var(--bqfo-fg)!important;letter-spacing:-.035em;font-size:clamp(19px,1.8vw,27px)}
+.bqfo-product .bqfo-product-hero p,.bqfo-adjustment .bqfo-adjustment-hero p{color:var(--bqfo-muted)!important}
+.bqfo-product .bqfo-product-hero>div:first-of-type,.bqfo-adjustment .bqfo-adjustment-hero>div{min-width:0}
+.bqfo-product .bqfo-product-stats{gap:12px}
+.bqfo-product .bqfo-product-stats>div{min-width:0;border:1px solid var(--bqfo-line)!important;border-radius:15px!important;background:linear-gradient(115deg,#1b3437,#1b3035)!important;box-shadow:0 9px 24px #00000013}
+.bqfo-product .bqfo-product-stats .number-display{font-variant-numeric:tabular-nums}
+.bqfo-product .bqfo-product-list{border:1px solid var(--bqfo-line)!important;background:var(--bqfo-paper)!important;border-radius:17px!important;box-shadow:0 10px 32px #00000016}
+.bqfo-product .bqfo-product-filters{border-color:var(--bqfo-line)!important;background:linear-gradient(180deg,#203b3f,#192f34)!important;border-radius:17px 17px 0 0}
+.bqfo-product .bqfo-product-filters>div:first-child{border-color:#456965!important;background:#132d31!important}
+.bqfo-product .bqfo-product-filters input{min-width:0;color:var(--bqfo-fg)!important}
+.bqfo-product .bqfo-product-list table{font-variant-numeric:tabular-nums}
+.bqfo-product .bqfo-product-list thead{background:#254347!important;color:#cae6df}
+.bqfo-product .bqfo-product-list thead th{border-color:var(--bqfo-line)!important}
+.bqfo-product .bqfo-product-list tbody tr:hover{background:#2a4b4d30!important}
+.bqfo-adjustment .bqfo-adjustment-hero{border-bottom:1px solid var(--bqfo-line)!important}
+.bqfo-adjustment .bqfo-adjustment-hero button{border-radius:11px;color:#d0ede6}
+.bqfo-adjustment .bqfo-adjustment-metrics{border:1px solid var(--bqfo-line)!important;background:linear-gradient(110deg,#1d393d,#152f35)!important;border-radius:16px!important}
+.bqfo-adjustment .bqfo-adjustment-metrics>div{border-color:var(--bqfo-line)!important;padding:13px 15px!important}
+.bqfo-adjustment .bqfo-adjustment-metrics .number-display{font-variant-numeric:tabular-nums;font-size:17px}
+.bqfo-adjustment .bqfo-adjustment-selector,.bqfo-adjustment .bqfo-adjustment-editor{background:var(--bqfo-paper)!important;border:1px solid var(--bqfo-line)!important;border-radius:16px!important;box-shadow:0 10px 30px #0000001b;min-width:0}
+.bqfo-adjustment .bqfo-adjustment-selector>div:first-child,.bqfo-adjustment .bqfo-adjustment-editor>div:first-child{border-color:var(--bqfo-line)!important}
+.bqfo-adjustment .bqfo-adjustment-selector input,.bqfo-adjustment .bqfo-adjustment-editor input,.bqfo-adjustment .bqfo-adjustment-editor textarea{accent-color:#53ccb0}
+.bqfo-product :is(button,input,select,a):focus-visible,.bqfo-adjustment :is(button,input,select,textarea,a):focus-visible{outline:2px solid var(--bqfo-focus)!important;outline-offset:2px}
+.bqfo-product button,.bqfo-adjustment button{touch-action:manipulation}
+@media(max-width:767px){.bqfo-product .bqfo-product-hero,.bqfo-adjustment .bqfo-adjustment-hero{padding:15px!important}.bqfo-product .bqfo-product-filters{padding:12px!important}.bqfo-adjustment .bqfo-adjustment-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.bqfo-adjustment .bqfo-adjustment-selector,.bqfo-adjustment .bqfo-adjustment-editor{border-radius:14px!important}}
+@media(max-width:480px){.bqfo-adjustment .bqfo-adjustment-metrics{grid-template-columns:1fr}.bqfo-adjustment .bqfo-adjustment-metrics>div{border-right:0!important}}
+/* Existing theme signals: improve light readability without changing dialogs or business controls. */
+:root[data-theme="light"] .bqfo-product,:root[data-theme="light"] .bqfo-adjustment,.light .bqfo-product,.light .bqfo-adjustment{--bqfo-paper:#f7fbf8;--bqfo-paper2:#e9f4ee;--bqfo-line:#c7ddd4;--bqfo-fg:#183a35;--bqfo-muted:#4e7065;--bqfo-focus:#167f6c}
+:root[data-theme="light"] .bqfo-product .bqfo-product-hero,:root[data-theme="light"] .bqfo-adjustment .bqfo-adjustment-hero,.light .bqfo-product .bqfo-product-hero,.light .bqfo-adjustment .bqfo-adjustment-hero{background:linear-gradient(115deg,#e6f5ed,#dbefe7)!important}
+:root[data-theme="light"] .bqfo-product .bqfo-product-stats>div,:root[data-theme="light"] .bqfo-product .bqfo-product-filters,:root[data-theme="light"] .bqfo-adjustment .bqfo-adjustment-metrics,.light .bqfo-product .bqfo-product-stats>div,.light .bqfo-product .bqfo-product-filters,.light .bqfo-adjustment .bqfo-adjustment-metrics{background:#eef8f2!important}
+:root[data-theme="light"] .bqfo-product .bqfo-product-filters>div:first-child,.light .bqfo-product .bqfo-product-filters>div:first-child{background:#fff!important}
+:root[data-theme="light"] .bqfo-product .bqfo-product-list thead,.light .bqfo-product .bqfo-product-list thead{background:#e4f2eb!important;color:#27564c}
+:root[data-theme="light"] .bqfo-adjustment .bqfo-adjustment-selector,:root[data-theme="light"] .bqfo-adjustment .bqfo-adjustment-editor,.light .bqfo-adjustment .bqfo-adjustment-selector,.light .bqfo-adjustment .bqfo-adjustment-editor{background:#f7fbf8!important}
+:root[data-theme="light"] .bqfo-adjustment :is(.text-slate-100,.text-slate-200,.text-slate-300),.light .bqfo-adjustment :is(.text-slate-100,.text-slate-200,.text-slate-300){color:#24423c!important}
+:root[data-theme="light"] .bqfo-adjustment :is(.text-slate-500,.text-slate-600,.text-slate-700),.light .bqfo-adjustment :is(.text-slate-500,.text-slate-600,.text-slate-700){color:#617d72!important}
+@media(prefers-reduced-motion:reduce){.bqfo-product *,.bqfo-adjustment *{transition-duration:.01ms!important;animation-duration:.01ms!important}}

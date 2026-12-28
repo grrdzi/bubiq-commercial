@@ -1,0 +1,40 @@
+/* M3E4 — Focus Sales + Purchases. Visual-only. No changes to payments, APIs, filters, pagination, export or database. */
+.bqf-transactions { --bqtx-border:#31504c;--bqtx-teal:#72e4cf;--bqtx-soft:#93b4ae;min-width:0;}
+.bqf-transactions .bqf-transaction-hero{position:relative;isolation:isolate;display:flex;align-items:center;gap:22px;justify-content:space-between;border:1px solid #31514c!important;border-radius:18px!important;padding:24px 28px!important;min-height:134px;background:radial-gradient(ellipse at 82% -32%,#27675c70,transparent 55%),linear-gradient(116deg,#162a2d,#111f25)!important}
+.bqf-transactions .bqf-transaction-hero:before{content:"";position:absolute;z-index:-1;pointer-events:none;right:10%;top:-35px;width:140px;height:140px;border-radius:50%;border:1px solid #66dfcc24;box-shadow:0 0 0 28px #62dcc612,0 0 0 59px #62dcc60a}
+.bqf-transactions .bqf-transaction-hero h1{color:#f1fbf8!important;letter-spacing:-.04em;font-size:clamp(23px,2.5vw,34px);font-weight:750}
+.bqf-transactions .bqf-transaction-hero p,.bqf-transactions .bqf-transaction-hero .btp-subtitle{color:#9db6b3!important;font-size:12px;line-height:1.65}
+.bqf-transactions .bqf-transaction-hero .btp-btn{border:1px solid #4e6b66;background:#1b3737!important;color:#e9f7f3!important;min-height:40px}
+.bqf-transactions .bqf-transaction-hero .btp-btn:hover{background:#244a44!important}
+.bqf-transactions .bqf-transaction-hero .bqfd-btn{flex-shrink:0;white-space:nowrap}
+.bqf-transactions .bqf-transaction-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important}
+.bqf-transactions .bqf-transaction-stats .bqfd-stat{min-height:124px;background:linear-gradient(150deg,#182c30,#13242a);border:1px solid #294c48}
+.bqf-transactions .bqf-transaction-stats .bqfd-stat-value{font-size:clamp(17px,1.55vw,24px);font-variant-numeric:tabular-nums}
+.bqf-transactions .bqf-transaction-top{border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+.bqf-transactions .bqf-transaction-top>.border-t{border-top:0!important;padding:14px 0!important}
+.bqf-transactions .bqf-transaction-list,.bqf-transactions .bqf-transaction-filter-panel{background:linear-gradient(125deg,#182b30,#14252b)!important;border:1px solid #2a4845!important;border-radius:16px!important;overflow:hidden}
+.bqf-transactions .bqf-transaction-filter-panel{padding:16px!important}
+.bqf-transactions .bqf-transaction-list .border-b{border-color:#2b4a45!important}
+.bqf-transactions .bqf-transaction-filters{gap:5px}
+.bqf-transactions .bqf-transaction-filters button{border-radius:9px;white-space:nowrap}
+.bqf-transactions .bqf-transaction-search{background:#102127!important;border:1px solid #38574f!important;border-radius:10px!important;color:#eaf9f5!important;min-height:42px}
+.bqf-transactions .bqf-transaction-search::placeholder{color:#8ea9a5!important}
+.bqf-transactions .bqf-transaction-search:focus{border-color:#72dfc9!important;box-shadow:0 0 0 3px #61dfbf20;outline:0}
+.bqf-transactions .bqf-transaction-table thead{background:#213637!important}
+.bqf-transactions .bqf-transaction-table th{color:#b1c6c2!important;border-color:#304d48!important;letter-spacing:.055em}
+.bqf-transactions .bqf-transaction-table td{border-color:#294642!important}
+.bqf-transactions .bqf-transaction-table tr:hover td{background:#203b39!important}
+.bqf-transactions button:focus-visible,.bqf-transactions input:focus-visible{outline:2px solid #69e6cf;outline-offset:2px}
+@media(max-width:1120px){.bqf-transactions .bqf-transaction-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){.bqf-transactions .bqf-transaction-hero{flex-direction:column!important;align-items:stretch!important;gap:13px!important;padding:19px!important;min-height:0}.bqf-transactions .bqf-transaction-hero .bqfd-btn{width:100%;justify-content:center}.bqf-transactions .bqf-transaction-stats{gap:8px!important}.bqf-transactions .bqf-transaction-stats .bqfd-stat{padding:12px!important;min-height:116px}.bqf-transactions .bqf-transaction-filter-panel{padding:12px!important}.bqf-transactions .bqf-transaction-filters{overflow:auto}}
+/* Light theme. Scope to actual app light selectors. */
+:root[data-theme="light"] .bqf-transactions .bqf-transaction-hero,.light .bqf-transactions .bqf-transaction-hero{background:linear-gradient(120deg,#e5f5ec,#d8ece8)!important;border-color:#b5d5ca!important}
+:root[data-theme="light"] .bqf-transactions .bqf-transaction-hero h1,.light .bqf-transactions .bqf-transaction-hero h1{color:#193a34!important}
+:root[data-theme="light"] .bqf-transactions .bqf-transaction-hero p,.light .bqf-transactions .bqf-transaction-hero p{color:#476a62!important}
+:root[data-theme="light"] .bqf-transactions .bqf-transaction-stats .bqfd-stat,.light .bqf-transactions .bqf-transaction-stats .bqfd-stat{background:#f5fbf8;border-color:#c6ded4}
+:root[data-theme="light"] .bqf-transactions .bqf-transaction-list,:root[data-theme="light"] .bqf-transactions .bqf-transaction-filter-panel,.light .bqf-transactions .bqf-transaction-list,.light .bqf-transactions .bqf-transaction-filter-panel{background:#f9fdfa!important;border-color:#c5dbd3!important}
+:root[data-theme="light"] .bqf-transactions .bqf-transaction-search,.light .bqf-transactions .bqf-transaction-search{background:#fff!important;color:#173b31!important;border-color:#bed7ce!important}
+:root[data-theme="light"] .bqf-transactions .bqf-transaction-table thead,.light .bqf-transactions .bqf-transaction-table thead{background:#e9f4f0!important}
+:root[data-theme="light"] .bqf-transactions .bqf-transaction-table th,.light .bqf-transactions .bqf-transaction-table th{color:#3b6257!important;border-color:#c6ddd4!important}
+:root[data-theme="light"] .bqf-transactions .bqf-transaction-table tr:hover td,.light .bqf-transactions .bqf-transaction-table tr:hover td{background:#eaf6f0!important}
+@media(prefers-reduced-motion:reduce){.bqf-transactions,.bqf-transactions *{animation-duration:.01ms!important;transition-duration:.01ms!important}}

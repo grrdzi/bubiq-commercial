@@ -1,0 +1,77 @@
+/* M3E18 Focus System Health Check — page and its portal only.
+   Existing semantic colors, actions and repair guards remain unchanged. */
+.bqfo-health { min-width: 0; }
+.bqfo-health .bqfo-health-hero {
+  min-width: 0; padding: clamp(14px, 1.8vw, 22px); border-radius: 18px;
+  background: linear-gradient(125deg, rgb(var(--btp-card)), rgb(var(--btp-surface-2)));
+  box-shadow: inset 0 1px rgb(255 255 255 / .035);
+}
+.bqfo-health .bqfo-health-hero h1 { font-size: clamp(1.25rem, 1.8vw, 1.65rem); letter-spacing: -.035em; }
+.bqfo-health .bqfo-health-hero button { flex-shrink: 0; }
+.bqfo-health .bqfo-health-status { min-width: 0; border-radius: 16px; font-variant-numeric: tabular-nums; }
+.bqfo-health .bqfo-health-kpis {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px;
+}
+.bqfo-health .bqfo-health-kpi {
+  min-width: 0; border-radius: 15px; padding: 14px;
+  box-shadow: inset 0 1px rgb(255 255 255 / .035);
+}
+.bqfo-health .bqfo-health-kpi > div { gap: 10px; }
+.bqfo-health .bqfo-health-kpi > div > div { min-width: 0; overflow-wrap: anywhere; }
+.bqfo-health .bqfo-health-kpi .number-display {
+  font-size: clamp(1.35rem, 2vw, 1.75rem); letter-spacing: -.035em; font-variant-numeric: tabular-nums;
+}
+.bqfo-health .bqfo-health-areas, .bqfo-health .bqfo-health-issues { min-width: 0; border-radius: 16px; }
+.bqfo-health .bqfo-health-areas { padding: 10px; }
+.bqfo-health .bqfo-health-areas > div {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px;
+}
+.bqfo-health .bqfo-health-area { min-width: 0; gap: 8px; border-radius: 12px; }
+.bqfo-health .bqfo-health-area .truncate { white-space: normal; overflow-wrap: anywhere; }
+.bqfo-health .bqfo-health-toolbar {
+  min-width: 0; gap: 12px; border-radius: 16px 16px 0 0;
+  background: rgb(var(--btp-surface));
+}
+.bqfo-health .bqfo-health-toolbar h2 { font-size: .95rem; letter-spacing: -.015em; }
+.bqfo-health .bqfo-health-filters { min-width: 0; flex-wrap: wrap; }
+.bqfo-health .bqfo-health-filters > * { max-width: 100%; }
+.bqfo-health .bqfo-health-issue { min-width: 0; padding: 14px; overflow-wrap: anywhere; }
+.bqfo-health .bqfo-health-issue h3 { letter-spacing: -.015em; }
+.bqfo-health .bqfo-health-issue-values { font-variant-numeric: tabular-nums; gap: 8px 14px; }
+.bqfo-health .bqfo-health-issue-values > span {
+  max-width: 100%; border: 1px solid rgb(var(--btp-border)); border-radius: 8px;
+  background: rgb(var(--btp-card)); padding: 5px 8px;
+}
+.bqfo-health .bqfo-health-actions { max-width: 100%; }
+.bqfo-health .bqfo-health-actions button { min-height: 36px; }
+.bqfo-health .bqfo-health-issue:last-child { border-radius: 0 0 16px 16px; }
+.bqfo-health-repair {
+  border-radius: 20px; max-height: min(90vh, 90dvh); overscroll-behavior: contain;
+}
+.bqfo-health-repair > div:first-child { background: rgb(var(--btp-surface)); }
+.bqfo-health-repair h2 { letter-spacing: -.025em; overflow-wrap: anywhere; }
+.bqfo-health-repair .bqfo-health-change-table {
+  min-width: 0; border-radius: 12px; font-variant-numeric: tabular-nums;
+}
+.bqfo-health-repair .bqfo-health-change-table .grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, .8fr);
+}
+.bqfo-health-repair .bqfo-health-change-table .grid > span { min-width: 0; overflow-wrap: anywhere; }
+.bqfo-health :is(button, input, select, a):focus-visible,
+.bqfo-health-repair :is(button, input, select, a):focus-visible {
+  outline: 2px solid rgb(var(--btp-primary)); outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .bqfo-health .bqfo-health-hero, .bqfo-health .bqfo-health-status { padding: 12px; border-radius: 14px; }
+  .bqfo-health .bqfo-health-kpi { padding: 12px; border-radius: 13px; }
+  .bqfo-health .bqfo-health-areas, .bqfo-health .bqfo-health-issues { border-radius: 14px; }
+  .bqfo-health .bqfo-health-toolbar { padding: 12px; border-radius: 14px 14px 0 0; }
+  .bqfo-health .bqfo-health-issue { padding: 12px; }
+  .bqfo-health .bqfo-health-actions button { flex: 1 1 auto; min-height: 40px; }
+  .bqfo-health-repair { border-radius: 14px; }
+  .bqfo-health-repair > div { padding: 12px; }
+  .bqfo-health-repair .bqfo-health-change-table .grid { gap: 6px; padding: 10px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bqfo-health .bqfo-health-issue, .bqfo-health .bqfo-health-area { transition: none; }
+}

@@ -1,0 +1,92 @@
+/* M3E25 Focus Quarantine & Legacy Operations. Screen-only presentation. */
+@media screen {
+  .bqfo-ql { min-width:0; }
+  .bqfo-ql .bqfo-ql-hero {
+    min-width:0; padding:clamp(14px,1.8vw,22px); border:1px solid rgb(var(--btp-border));
+    border-radius:18px; background:linear-gradient(125deg,rgb(var(--btp-card)),rgb(var(--btp-surface-2))) !important;
+    box-shadow:inset 0 1px rgb(255 255 255 / .035);
+  }
+  .bqfo-ql .bqfo-ql-hero h1 { font-size:clamp(1.25rem,1.8vw,1.6rem); letter-spacing:-.035em; overflow-wrap:anywhere; }
+  .bqfo-ql .bqfo-ql-hero > div, .bqfo-ql .bqfo-ql-hero button { min-width:0; }
+  .bqfo-ql .bqfo-ql-hero button { min-height:36px; height:auto; padding-block:8px; }
+  .bqfo-ql .bqfo-ql-hero button svg { flex-shrink:0; }
+  .bqfo-ql :is(.bqfo-ql-panel,.bqfo-ql-inventory-card,.exchange-solid-section) {
+    min-width:0; border-radius:16px; background:rgb(var(--btp-card)) !important; box-shadow:none !important;
+    border:1px solid rgb(var(--btp-border)) !important;
+  }
+  .bqfo-ql :is(button,input,select,textarea,a):focus-visible { outline:2px solid rgb(var(--btp-primary)); outline-offset:2px; }
+  .bqfo-ql :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]) { min-width:0; max-width:100%; }
+  .bqfo-ql .number-display { font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .bqfo-ql .bqfo-ql-metrics { grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); gap:9px; }
+  .bqfo-ql .bqfo-ql-metrics > div {
+    min-width:0; border-radius:13px; padding:12px; background:rgb(var(--btp-surface-2)) !important; box-shadow:none;
+  }
+  .bqfo-ql .bqfo-ql-metrics p { overflow-wrap:anywhere; }
+  .bqfo-ql .bqfo-ql-metrics > div > div > div:first-child { min-width:0; }
+  .bqfo-ql .bqfo-ql-metrics > div > div > div:last-child { flex-shrink:0; }
+  /* Stock quarantine: summary, status filters, product cards and action groups. */
+  .bqfo-ql-quarantine .bqfo-ql-filters { display:flex; flex-wrap:wrap; gap:9px; }
+  .bqfo-ql-quarantine .bqfo-ql-filters > div { flex:2 1 260px; min-width:0; }
+  .bqfo-ql-quarantine .bqfo-ql-filters > select { flex:1 1 165px; min-width:0; }
+  .bqfo-ql-quarantine .bqfo-ql-inventory-card > div:first-child { padding:clamp(12px,1.5vw,18px); }
+  .bqfo-ql-quarantine .bqfo-ql-inventory-card h2 { overflow-wrap:anywhere; }
+  .bqfo-ql-quarantine .bqfo-ql-inventory-card > div:first-child > div:first-child > div { min-width:0; }
+  .bqfo-ql-quarantine .bqfo-ql-info-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); gap:8px; }
+  .bqfo-ql-quarantine .bqfo-ql-info-grid > div { min-width:0; background:rgb(var(--btp-surface-2)) !important; border-radius:11px; padding:10px; }
+  .bqfo-ql-quarantine .bqfo-ql-info-grid p { overflow-wrap:anywhere; }
+  .bqfo-ql .bqfo-ql-actions { gap:7px; }
+  .bqfo-ql .bqfo-ql-actions button { min-height:36px; height:auto; padding-block:8px; border-radius:10px; }
+  .bqfo-ql .bqfo-ql-actions button svg { flex-shrink:0; }
+  .bqfo-ql-quarantine .bqfo-ql-movement-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+  .bqfo-ql-quarantine .bqfo-ql-movement-grid > div { min-width:0; overflow-wrap:anywhere; }
+  /* Dialogs use existing scroll and mutation flow; no z-index change for modern quarantine. */
+  .bqfo-ql .bqfo-ql-dialog { min-width:0; max-height:calc(100dvh - 2rem); overflow-y:auto; overscroll-behavior:contain; border-radius:16px; background:rgb(var(--btp-card)) !important; }
+  .bqfo-ql .bqfo-ql-dialog > div:first-child > div:first-child { min-width:0; }
+  .bqfo-ql .bqfo-ql-dialog > div:first-child > button { flex-shrink:0; }
+  .bqfo-ql .bqfo-ql-dialog h2,.bqfo-ql .bqfo-ql-dialog h3 { overflow-wrap:anywhere; }
+  .bqfo-ql .bqfo-ql-dialog-actions { grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); }
+  .bqfo-ql .bqfo-ql-dialog-actions button { height:auto; min-height:40px; padding:9px; }
+  .bqfo-ql .bqfo-ql-field-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:10px; }
+  .bqfo-ql .bqfo-ql-field-grid > * { min-width:0; }
+  /* Legacy exchange: avoid the previous fixed-width input columns on tablets. */
+  .bqfo-ql-legacy-exchange .bqfo-ql-hero > div:first-child > button { flex-shrink:0; }
+  .bqfo-ql-legacy-exchange .bqfo-ql-section-title { flex-wrap:wrap; align-items:flex-start; }
+  .bqfo-ql-legacy-exchange .bqfo-ql-section-title > div { min-width:0; }
+  .bqfo-ql-legacy-exchange :is(.bqfo-ql-old-row,.bqfo-ql-new-row) { display:flex; flex-wrap:wrap; align-items:flex-end; gap:9px; min-width:0; }
+  .bqfo-ql-legacy-exchange :is(.bqfo-ql-old-row,.bqfo-ql-new-row) > * { min-width:0; }
+  .bqfo-ql-legacy-exchange .bqfo-ql-old-row > label { flex:1 1 145px; }
+  .bqfo-ql-legacy-exchange .bqfo-ql-old-row > label:nth-child(-n+2) { flex:2 1 170px; }
+  .bqfo-ql-legacy-exchange .bqfo-ql-old-row > label:nth-child(3) { flex:1 1 80px; }
+  .bqfo-ql-legacy-exchange .bqfo-ql-new-row > div:first-child { flex:2 1 170px; overflow-wrap:anywhere; align-self:center; }
+  .bqfo-ql-legacy-exchange .bqfo-ql-new-row > label { flex:1 1 145px; }
+  .bqfo-ql-legacy-exchange .bqfo-ql-new-row > label:nth-child(3) { flex:1 1 80px; }
+  .bqfo-ql-legacy-exchange .bqfo-ql-new-row > div:nth-child(5) { flex:1 1 140px; overflow-wrap:anywhere; }
+  .bqfo-ql-legacy-exchange :is(.bqfo-ql-old-row,.bqfo-ql-new-row) > div:last-child { flex:0 0 40px; }
+  .bqfo-ql-legacy-exchange .bqfo-ql-settlement { grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); align-items:start; gap:12px; }
+  .bqfo-ql-legacy-exchange .bqfo-ql-primary { background:rgb(var(--btp-primary)) !important; color:rgb(var(--btp-primary-foreground)) !important; border-radius:11px; box-shadow:none; }
+  .bqfo-ql-legacy-exchange .bqfo-ql-primary:not(:disabled):hover { filter:brightness(1.08); }
+  /* Legacy quarantine: readable financial snapshots and action rows without clipping. */
+  .bqfo-ql-legacy-quarantine .bqfo-ql-hero { border:0; border-bottom:1px solid rgb(var(--btp-border)); border-radius:0; }
+  .bqfo-ql-legacy-quarantine .bqfo-ql-legacy-filters { flex-wrap:wrap; min-width:0; }
+  .bqfo-ql-legacy-quarantine .bqfo-ql-legacy-filters > div:first-child { min-width:0; max-width:100%; }
+  .bqfo-ql-legacy-quarantine .bqfo-ql-legacy-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+  .bqfo-ql-legacy-quarantine .bqfo-ql-legacy-row > div { min-width:0; overflow-wrap:anywhere; }
+  .bqfo-ql-legacy-quarantine .bqfo-ql-legacy-row > div:first-child { flex:2 1 220px; }
+  .bqfo-ql-legacy-quarantine .bqfo-ql-legacy-row > div:nth-child(2),
+  .bqfo-ql-legacy-quarantine .bqfo-ql-legacy-row > div:nth-child(3) { flex:1 1 160px; }
+  .bqfo-ql-legacy-quarantine .bqfo-ql-legacy-row > div:last-child { flex:1 1 255px; max-width:none; }
+  .bqfo-ql-legacy-quarantine .bqfo-ql-legacy-row h2.truncate { white-space:normal; overflow-wrap:anywhere; }
+  .bqfo-ql-legacy-quarantine .bqfo-ql-legacy-overlay { z-index:2147483000; overflow-y:auto; }
+  .bqfo-ql-legacy-quarantine .bqfo-ql-dialog { margin-block:auto; }
+  .bqfo-ql-legacy-quarantine .bqfo-ql-dialog-footer { flex-wrap:wrap; }
+  @media(max-width:640px) {
+    .bqfo-ql .bqfo-ql-hero { padding:12px; border-radius:14px; }
+    .bqfo-ql-legacy-quarantine .bqfo-ql-hero { border-radius:0; }
+    .bqfo-ql-quarantine .bqfo-ql-inventory-card > div:first-child > div:first-child > div:last-child { text-align:left; }
+    .bqfo-ql .bqfo-ql-dialog { padding:12px; }
+    .bqfo-ql-legacy-quarantine .bqfo-ql-dialog { padding:0; }
+    .bqfo-ql-legacy-quarantine .bqfo-ql-dialog > div { padding:12px; }
+    .bqfo-ql-legacy-quarantine .bqfo-ql-legacy-row > div:last-child { justify-content:flex-start; text-align:left; }
+    .bqfo-ql-legacy-exchange .bqfo-ql-primary { width:100%; }
+  }
+}

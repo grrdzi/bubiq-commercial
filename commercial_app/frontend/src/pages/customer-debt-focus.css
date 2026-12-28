@@ -1,0 +1,63 @@
+/* M3E15 — visual-only, page and portal scopes. No layout or behavior outside Customer Debt. */
+.bqfo-customer-debt {
+  min-width: 0;
+  --bqfo-debt-border: rgb(var(--btp-border));
+}
+.bqfo-customer-debt > header {
+  padding: clamp(14px, 1.6vw, 20px);
+  border: 1px solid var(--bqfo-debt-border);
+  border-radius: 18px;
+  background: linear-gradient(120deg, rgb(var(--btp-card)), rgb(var(--btp-surface-2)));
+}
+.bqfo-customer-debt > header h1 { font-size: clamp(1.2rem, 1.6vw, 1.55rem); letter-spacing: -.03em; line-height: 1.3; }
+.bqfo-customer-debt .customer-debt-summary {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  gap: 10px;
+}
+.bqfo-customer-debt .customer-debt-summary > div {
+  min-width: 0;
+  align-items: flex-start;
+  padding: 14px;
+  border: 1px solid var(--bqfo-debt-border);
+  border-radius: 15px;
+  background: rgb(var(--btp-card));
+  box-shadow: inset 0 1px rgb(255 255 255 / .035);
+}
+.bqfo-customer-debt .customer-debt-summary > div > span { flex-shrink: 0; }
+.bqfo-customer-debt .customer-debt-summary > div > div { min-width: 0; }
+.bqfo-customer-debt .customer-debt-summary .number-display {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  letter-spacing: -.025em;
+}
+.bqfo-customer-debt .customer-debt-data-board {
+  min-width: 0;
+  border-radius: 17px;
+  border-color: var(--bqfo-debt-border);
+  background: rgb(var(--btp-card));
+}
+.bqfo-customer-debt .customer-debt-data-board > div:first-child {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--btp-primary) / .36) transparent;
+}
+.bqfo-customer-debt .customer-debt-soft-panel { border-radius: 12px; }
+.bqfo-customer-debt table { font-variant-numeric: tabular-nums; }
+.bqfo-customer-debt thead { background: rgb(var(--btp-surface-2)); }
+.bqfo-customer-debt tbody tr:hover { background-color: rgb(var(--btp-primary) / .035); }
+.bqfo-customer-debt-dialog {
+  border-radius: 18px;
+}
+.bqfo-customer-debt-dialog > header { background: rgb(var(--btp-surface-2)); }
+.bqfo-customer-debt :is(button, a, input, select, textarea):focus-visible,
+.bqfo-customer-debt-dialog :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid rgb(var(--btp-primary));
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .bqfo-customer-debt > header { border-radius: 14px; padding: 13px; }
+  .bqfo-customer-debt .customer-debt-summary > div { padding: 12px; border-radius: 13px; }
+  .bqfo-customer-debt .customer-debt-data-board { padding: 12px; border-radius: 14px; }
+  .bqfo-customer-debt-dialog { border-radius: 14px; }
+}

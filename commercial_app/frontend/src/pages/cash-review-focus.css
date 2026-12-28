@@ -1,0 +1,12 @@
+/* M3E9 Focus Cash Review — CSS-only visual treatment, scoped to this page. */
+.bqfo-cash-review { min-width: 0; isolation: isolate; }
+.bqfo-cash-review > header { padding: clamp(14px,2vw,22px); border: 1px solid rgb(var(--btp-border) / .8); border-radius: 18px; background: linear-gradient(125deg,rgb(var(--btp-card) / .98),rgb(var(--btp-surface-2) / .75)); box-shadow: inset 0 1px rgb(255 255 255 / .04); }
+.bqfo-cash-review > header h1 { letter-spacing: -.035em; }
+.bqfo-cash-review > section { min-width: 0; border-radius: 18px; background: rgb(var(--btp-card) / .9); box-shadow: inset 0 1px rgb(255 255 255 / .035),0 10px 28px rgb(0 0 0 / .05); }
+.bqfo-cash-review button, .bqfo-cash-review textarea { transition: border-color .16s ease, box-shadow .16s ease; }
+.bqfo-cash-review button:focus-visible, .bqfo-cash-review textarea:focus-visible, .bqfo-cash-review a:focus-visible { outline: 2px solid rgb(var(--btp-primary)); outline-offset: 2px; }
+.bqfo-cash-review button:not(:disabled) { cursor: pointer; }
+.bqfo-cash-review button:disabled { cursor: not-allowed; }
+.bqfo-cash-review textarea { resize: vertical; min-height: 88px; }
+@media(max-width: 640px) { .bqfo-cash-review { padding: 12px; } .bqfo-cash-review > header { padding: 14px; border-radius: 14px; } .bqfo-cash-review > section { border-radius: 14px; } .bqfo-cash-review > header button { min-height: 38px; } }
+@media(prefers-reduced-motion: reduce) { .bqfo-cash-review button, .bqfo-cash-review textarea { transition: none; } }

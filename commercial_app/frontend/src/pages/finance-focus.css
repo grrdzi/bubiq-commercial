@@ -1,0 +1,16 @@
+/* M3E13 Focus Finance: scoped presentation layer only. No business logic changes. */
+.bqfo-finance { min-width: 0; isolation: isolate; --bqfo-finance-border: rgb(var(--btp-border) / .78); }
+.bqfo-finance .finance-panel-surface { border-radius: 18px; border-color: var(--bqfo-finance-border); box-shadow: inset 0 1px rgb(255 255 255 / .035), 0 10px 26px rgb(0 0 0 / .055); }
+.bqfo-finance .finance-soft-panel { border-radius: 14px; border-color: rgb(var(--btp-border) / .7); }
+.bqfo-finance :is(button, a, input, select, textarea):focus-visible { outline: 2px solid rgb(var(--btp-primary)); outline-offset: 2px; }
+.bqfo-finance :is(button, input, select, textarea) { min-width: 0; }
+.bqfo-finance button { transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease; }
+.bqfo-finance .finance-panel-surface :is(h1, h2, h3) { letter-spacing: -.025em; }
+.bqfo-finance [class*="overflow-x-auto"] { scrollbar-width: thin; scrollbar-color: rgb(var(--btp-primary) / .36) transparent; }
+@media (max-width: 640px) {
+ .bqfo-finance { min-width: 0; }
+ .bqfo-finance .finance-panel-surface { border-radius: 15px; }
+ .bqfo-finance .finance-soft-panel { border-radius: 12px; }
+ .bqfo-finance [class*="grid-cols-"] { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bqfo-finance button { transition: none; } }

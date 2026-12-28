@@ -1,0 +1,82 @@
+/* M3E21 Focus Payroll — presentation only. Existing payroll logic and modals remain. */
+.bqfo-payroll { min-width: 0; }
+.bqfo-payroll .bqfo-payroll-hero {
+  min-width: 0; padding: clamp(14px, 1.8vw, 22px); border: 1px solid rgb(var(--btp-border));
+  border-radius: 18px; background: linear-gradient(125deg, rgb(var(--btp-card)), rgb(var(--btp-surface-2)));
+  box-shadow: inset 0 1px rgb(255 255 255 / .035);
+}
+.bqfo-payroll .bqfo-payroll-hero h1 { font-size: clamp(1.25rem, 1.8vw, 1.6rem); letter-spacing: -.035em; }
+.bqfo-payroll .bqfo-payroll-hero > div > div { min-width: 0; }
+.bqfo-payroll .bqfo-payroll-summary { grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 10px; }
+.bqfo-payroll .bqfo-payroll-metric, .bqfo-payroll .bqfo-payroll-mini {
+  min-width: 0; background: rgb(var(--btp-card)); font-variant-numeric: tabular-nums;
+}
+.bqfo-payroll .bqfo-payroll-metric { padding: 13px; border-radius: 14px; }
+.bqfo-payroll .bqfo-payroll-metric > div { gap: 8px; align-items: flex-start; }
+.bqfo-payroll .bqfo-payroll-metric > div > div:first-child { min-width: 0; }
+.bqfo-payroll .bqfo-payroll-metric > div > div:last-child { flex-shrink: 0; color: rgb(var(--btp-primary)); }
+.bqfo-payroll .bqfo-payroll-metric p, .bqfo-payroll .bqfo-payroll-mini p { overflow-wrap: anywhere; }
+.bqfo-payroll .bqfo-payroll-metric p:last-child { font-size: clamp(1rem, 1.35vw, 1.2rem); letter-spacing: -.025em; }
+.bqfo-payroll .bqfo-payroll-tabs { min-width: 0; background: rgb(var(--btp-card)); border-radius: 13px; padding: 5px; }
+.bqfo-payroll .bqfo-payroll-tab { min-height: 40px; border-radius: 9px; }
+.bqfo-payroll .bqfo-payroll-tab-active { background: rgb(var(--btp-primary)) !important; color: rgb(var(--btp-primary-foreground)) !important; }
+.bqfo-payroll .bqfo-payroll-panel {
+  min-width: 0; background: rgb(var(--btp-card)); border-radius: 16px; padding: clamp(12px, 1.5vw, 18px);
+}
+.bqfo-payroll .bqfo-payroll-panel h2, .bqfo-payroll .bqfo-payroll-dialog h2 { letter-spacing: -.02em; }
+.bqfo-payroll .bqfo-payroll-attendance-controls { grid-template-columns: minmax(0,1fr); }
+.bqfo-payroll .bqfo-payroll-attendance-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.bqfo-payroll .bqfo-payroll-attendance-row > div { min-width: 0; }
+.bqfo-payroll .bqfo-payroll-attendance-row > div:first-child { flex: 1 1 165px; }
+.bqfo-payroll .bqfo-payroll-attendance-options {
+  flex: 2 1 370px; grid-template-columns: repeat(auto-fit,minmax(min(100%, 82px),1fr)); gap: 6px;
+}
+.bqfo-payroll .bqfo-payroll-attendance-options button { min-width: 0; padding: 10px 8px; overflow-wrap: anywhere; }
+.bqfo-payroll .bqfo-payroll-attendance-row > div:last-child { flex: 1 1 180px; }
+.bqfo-payroll .bqfo-payroll-employee-card { min-width: 0; border-radius: 14px; padding: 12px; }
+.bqfo-payroll .bqfo-payroll-two-panels {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 390px),1fr)); align-items: start;
+}
+.bqfo-payroll .bqfo-payroll-employees {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 380px),1fr));
+}
+.bqfo-payroll .bqfo-payroll-mini-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%, 125px),1fr)); gap: 8px; }
+.bqfo-payroll .bqfo-payroll-mini { padding: 10px; }
+.bqfo-payroll .bqfo-payroll-mini p:first-child { line-height: 1.4; }
+.bqfo-payroll .bqfo-payroll-draft { grid-template-columns: repeat(auto-fit,minmax(min(100%, 160px),1fr)); }
+.bqfo-payroll .bqfo-payroll-draft-wide { grid-column: 1 / -1; }
+.bqfo-payroll .bqfo-payroll-splits { grid-template-columns: repeat(auto-fit,minmax(min(100%, 185px),1fr)); }
+.bqfo-payroll .bqfo-payroll-field { min-width: 0; }
+.bqfo-payroll .bqfo-payroll-field > span:first-child { line-height:1.4; }
+.bqfo-payroll .bqfo-payroll-field :is(input,select,textarea):not([type="checkbox"]) { min-width: 0; max-width: 100%; }
+.bqfo-payroll :is(button,input,select,textarea,a):focus-visible { outline: 2px solid rgb(var(--btp-primary)); outline-offset: 2px; }
+.bqfo-payroll .bqfo-payroll-dialog {
+  display: flex; flex-direction: column; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem);
+  min-width: 0; background: rgb(var(--btp-card)); border-radius: 18px;
+}
+.bqfo-payroll .bqfo-payroll-dialog > :not(.bqfo-payroll-dialog-body) { flex-shrink: 0; }
+.bqfo-payroll .bqfo-payroll-dialog-body { min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; }
+.bqfo-payroll .bqfo-payroll-dialog > div:first-child > button { flex-shrink: 0; }
+.bqfo-payroll .bqfo-payroll-dialog > div:last-child > div { flex-wrap: wrap; }
+.bqfo-payroll .bqfo-payroll-candidate .truncate { white-space: normal; overflow-wrap: anywhere; }
+@media(min-width: 900px) {
+  .bqfo-payroll .bqfo-payroll-attendance-controls { grid-template-columns: minmax(140px, .65fr) minmax(0, 1.35fr) auto; align-items:end; }
+}
+@media(max-width: 640px) {
+  .bqfo-payroll .bqfo-payroll-hero, .bqfo-payroll .bqfo-payroll-panel { padding: 12px; border-radius: 14px; }
+  .bqfo-payroll .bqfo-payroll-tab { flex: 1 1 auto; padding-inline: 10px; }
+  .bqfo-payroll .bqfo-payroll-summary { grid-template-columns: repeat(auto-fit,minmax(min(100%, 135px),1fr)); }
+  .bqfo-payroll .bqfo-payroll-metric { padding: 10px; }
+  .bqfo-payroll .bqfo-payroll-dialog { display: block; overflow-y: auto; overscroll-behavior: contain; border-radius: 14px; }
+  .bqfo-payroll .bqfo-payroll-dialog-body { max-height: none; overflow: visible; }
+  .bqfo-payroll .bqfo-payroll-dialog > div { padding: 12px; }
+  .bqfo-payroll .bqfo-payroll-dialog > div:last-child { flex-wrap: wrap; }
+  .bqfo-payroll .bqfo-payroll-panel > div:first-child { flex-wrap:wrap; }
+}
+@media(max-height: 560px) {
+  .bqfo-payroll .bqfo-payroll-dialog { display:block; overflow-y:auto; }
+  .bqfo-payroll .bqfo-payroll-dialog-body { max-height:none; overflow:visible; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .bqfo-payroll .bqfo-payroll-tab, .bqfo-payroll .bqfo-payroll-attendance-options button { transition:none; }
+}

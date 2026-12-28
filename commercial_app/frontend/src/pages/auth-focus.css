@@ -1,0 +1,58 @@
+/* M3E22 Focus Auth — shared dark pre-login appearance, no authentication logic changes. */
+.bqfo-auth { --bqfa-bg: #0c1115; --bqfa-card: #121b21; --bqfa-surface: #18242b; --bqfa-accent: #5eead4; --bqfa-text: #edf5f4; }
+.bqfo-auth .bqfo-auth-background {
+  background: radial-gradient(ellipse at 15% 5%, rgba(22,150,145,.14), transparent 42%),
+    radial-gradient(ellipse at 90% 95%, rgba(37,100,113,.15), transparent 48%), var(--bqfa-bg) !important;
+}
+.bqfo-auth .bubiq-login-grid, .bqfo-auth .bubiq-grid { opacity:.12; animation:none; }
+.bqfo-auth .bubiq-login-glow, .bqfo-auth .bubiq-glow-drift,
+.bqfo-auth .bubiq-float, .bqfo-auth .bubiq-login-orbit, .bqfo-auth .bubiq-pulse { opacity:.1; animation:none; }
+.bqfo-auth-login .bqfo-auth-static-status { display:none !important; } /* Decorative, not a live system status. */
+.bqfo-auth-login .bubiq-login-card-sweep::after { animation:none; opacity:0; }
+.bqfo-auth .bqfo-auth-login-card, .bqfo-auth .bqfo-auth-panel {
+  min-width:0; max-width:100%; border-radius:22px; background: var(--bqfa-card) !important;
+  border-color:#293b40 !important; box-shadow:0 20px 65px rgba(0,0,0,.32);
+}
+.bqfo-auth .bqfo-auth-login-card { padding: clamp(18px, 3vw, 26px); }
+.bqfo-auth-login .bqfo-auth-highlights > div { min-width:0; background:var(--bqfa-surface) !important; border-color:#293b40 !important; border-radius:12px; padding:10px 6px; }
+.bqfo-auth-login .bqfo-auth-highlights .truncate { white-space:normal; overflow-wrap:anywhere; }
+.bqfo-auth .bqfo-auth-field {
+  min-width:0; border:1px solid #31434a !important; border-radius:12px !important;
+  background:var(--bqfa-surface) !important; color:var(--bqfa-text) !important;
+}
+.bqfo-auth .bqfo-auth-field :is(input,button) { min-width:0; }
+.bqfo-auth .bqfo-auth-field input { color:var(--bqfa-text) !important; background:transparent !important; }
+.bqfo-auth .bqfo-auth-field :is(svg,button) { flex-shrink:0; }
+.bqfo-auth .bqfo-auth-field:focus, .bqfo-auth .bqfo-auth-field:focus-within { border-color:var(--bqfa-accent) !important; }
+.bqfo-auth .bqfo-auth-primary {
+  background:var(--bqfa-accent) !important; color:#09221f !important;
+  border-radius:12px; box-shadow:none; transform:none;
+}
+.bqfo-auth .bqfo-auth-primary:not(:disabled):hover { background:#8af3e3 !important; }
+.bqfo-auth .bqfo-auth-dot.w-8 { background:var(--bqfa-accent); box-shadow:none; }
+.bqfo-auth :is(button,input,a):focus-visible { outline:2px solid var(--bqfa-accent); outline-offset:3px; }
+/* Both auth pages were explicitly dark before login. Maintain contrast if a saved light-mode theme exists. */
+:root[data-theme] .bqfo-auth :is(.text-white,.text-slate-100,.text-slate-200) { color:#edf5f4 !important; }
+:root[data-theme] .bqfo-auth :is(.text-slate-300,.text-slate-400,.text-slate-500,.text-slate-600,.text-slate-700) { color:#a7b9bf !important; }
+:root[data-theme] .bqfo-auth .bqfo-auth-primary { color:#09221f !important; }
+:root[data-theme] .bqfo-auth .bqfo-auth-field::placeholder,
+:root[data-theme] .bqfo-auth .bqfo-auth-field input::placeholder { color:#82959c !important; }
+.bqfo-auth-setup .bqfo-auth-slide { min-width:0; max-width:1240px; }
+.bqfo-auth-setup .bqfo-auth-slide-grid > div { min-width:0; max-width:100%; }
+.bqfo-auth-setup .bqfo-auth-slide :is(h1,h2) { font-size:clamp(1.8rem,4.3vw,3.55rem); letter-spacing:-.045em; }
+.bqfo-auth-setup .bqfo-auth-slide-grid > div > p { line-height:1.6; }
+.bqfo-auth-setup .bqfo-auth-panel .bubiq-stagger > * { min-width:0; }
+@media(max-width: 640px) {
+  .bqfo-auth-login .bqfo-auth-login-card { border-radius:18px; padding:16px; }
+  .bqfo-auth-setup .bqfo-auth-slide { padding:16px; min-height:calc(100dvh - 5.25rem); }
+  .bqfo-auth-setup .bqfo-auth-slide-grid { gap:20px; }
+  .bqfo-auth-setup .bqfo-auth-panel { border-radius:16px; padding:12px; }
+  .bqfo-auth-setup .bqfo-auth-welcome-grid { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .bqfo-auth-setup .bqfo-auth-welcome-grid > div:first-child { display:none; } /* Noninteractive illustration sidebar. */
+  .bqfo-auth-setup .bqfo-auth-cash-row { grid-template-columns:minmax(0,42px) minmax(0,1fr); gap:8px; padding:10px; }
+  .bqfo-auth-setup .bqfo-auth-cash-row > div:last-child { grid-column:2; }
+  .bqfo-auth-setup .bqfo-auth-cash-row > span { max-width:42px; height:42px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .bqfo-auth-setup .bubiq-page-track { transition:none !important; }
+}

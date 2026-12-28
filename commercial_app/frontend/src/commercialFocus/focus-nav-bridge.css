@@ -1,0 +1,32 @@
+/* M3C - Focus navigation bridge only. All styles scoped; legacy routes untouched. */
+.bqf-navigation-toggle{min-height:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgb(var(--btp-border));border-radius:11px;background:rgb(var(--btp-surface-2)/.44);color:rgb(var(--btp-text-muted));font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.bqf-navigation-toggle:hover{border-color:#3c9f91;color:#a5f0dd;background:#17332f}
+.bqf-navigation-toggle-on{border-color:#287a70;background:#1b4039;color:#86e4cc}
+.bqf-navigation-active > aside{background:#0c161a!important;border-right:1px solid #25383a!important;color:#b6ceca}
+.bqf-navigation-active > aside>div>div:first-child{border-bottom-color:#293d3e}
+.bqf-navigation-active .bqf-focus-nav{color:#b6ceca;min-width:0;display:flex;flex-direction:column;gap:10px}
+.bqf-focus-nav-intro{margin:0 2px 12px;padding:14px;border:1px solid #25433e;background:linear-gradient(145deg,#17332e,#101f23);border-radius:13px;display:flex;flex-direction:column;gap:6px}
+.bqf-focus-nav-eyebrow{font-size:9px;letter-spacing:.18em;color:#5fd4bc;font-weight:800}
+.bqf-focus-nav-intro strong{font-size:14px;letter-spacing:-.035em;font-weight:630;color:#e7fcf5}
+.bqf-focus-nav-intro small{font-size:10px;color:#8ba7a2;line-height:1.4}
+.bqf-focus-nav-groups{display:flex;flex-direction:column;gap:4px}
+.bqf-focus-nav-group{min-width:0}
+.bqf-focus-nav-group-button{width:100%;min-height:39px;border:1px solid transparent;border-radius:9px;display:flex;align-items:center;gap:11px;padding:9px 11px;text-align:left;color:#9db7b1;background:transparent;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.bqf-focus-nav-group-button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600}
+.bqf-focus-nav-group-button svg{flex-shrink:0}
+.bqf-focus-nav-group-button:hover{background:#192b2c;color:#d8ece5}
+.bqf-focus-nav-group-button.bqf-current{background:#1b3935;border-color:#315d55;color:#76e2c5}
+.bqf-focus-nav-group-button .bqf-chevron-open{transform:rotate(180deg)}
+.bqf-focus-nav-children{display:flex;flex-direction:column;padding:4px 0 7px 14px;margin:2px 0 5px 19px;border-left:1px solid #284540;gap:2px}
+.bqf-focus-nav-route{width:100%;min-height:33px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;border:0;border-radius:7px;background:transparent;text-align:left;color:#91ada6;font-size:11px;font-weight:500;cursor:pointer}
+.bqf-focus-nav-route span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bqf-focus-nav-route svg{opacity:0;flex-shrink:0;color:#75cfb8}
+.bqf-focus-nav-route:hover{background:#1a342f;color:#dcf5e9}
+.bqf-focus-nav-route:hover svg{opacity:1}
+.bqf-focus-nav-route.bqf-route-current{background:#20433c;color:#9af2d9}
+.bqf-focus-nav-active-dot{height:5px;width:5px;flex-shrink:0;border-radius:50%;background:#5fe1bf}
+.bqf-focus-nav-info{margin:17px 2px 5px;padding:11px;display:flex;gap:8px;align-items:flex-start;border:1px solid #29413c;border-radius:9px;background:#152725;color:#839f98;font-size:10px;line-height:1.5}
+.bqf-focus-nav-info svg{flex-shrink:0;color:#5cbfa8;margin-top:1px}
+.bqf-focus-nav-condensed .bqf-focus-nav-group-button{justify-content:center;padding:10px 0}
+.bqf-focus-nav-condensed .bqf-focus-nav-group-button svg{width:19px;height:19px}
+@media (max-width:640px){.bqf-navigation-toggle{min-height:35px;padding:0 9px}.bqf-focus-nav-intro{margin-bottom:5px}}

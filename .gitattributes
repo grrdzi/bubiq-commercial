@@ -1,0 +1,2 @@
+# Keep the verified source snapshot bytes (including CRLF/LF) unchanged.
+* -text

@@ -1,0 +1,31 @@
+/* M3E14 Focus Supplier Debt: scoped presentation only; no workflow or accounting changes. */
+.bqfo-supplier-debt { min-width:0; isolation:isolate; --bqfo-line:rgb(var(--btp-border) / .75); }
+.bqfo-supplier-debt > div { min-width:0; }
+.bqfo-supplier-debt .supplier-debt-soft-panel,
+.bqfo-supplier-debt .supplier-debt-panel {
+  border-color:var(--bqfo-line);
+  box-shadow:inset 0 1px rgb(255 255 255 / .035),0 10px 30px rgb(0 0 0 / .045);
+}
+.bqfo-supplier-debt .supplier-debt-soft-panel {
+  border-radius:16px;
+}
+.bqfo-supplier-debt .supplier-debt-panel { border-radius:17px; }
+.bqfo-supplier-debt h1, .bqfo-supplier-debt h2 { letter-spacing:-.025em; text-wrap:balance; }
+.bqfo-supplier-debt button, .bqfo-supplier-debt a { -webkit-tap-highlight-color:transparent; }
+.bqfo-supplier-debt button:focus-visible,
+.bqfo-supplier-debt a:focus-visible,
+.bqfo-supplier-debt input:focus-visible,
+.bqfo-supplier-debt select:focus-visible {
+  outline:2px solid rgb(var(--btp-primary)); outline-offset:2px;
+}
+.bqfo-supplier-debt table { font-variant-numeric:tabular-nums; }
+@media (max-width:640px) {
+  .bqfo-supplier-debt { min-width:0; }
+  .bqfo-supplier-debt .supplier-debt-soft-panel { border-radius:13px; }
+  .bqfo-supplier-debt .supplier-debt-panel { border-radius:14px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .bqfo-supplier-debt *, .bqfo-supplier-debt *::before, .bqfo-supplier-debt *::after {
+    scroll-behavior:auto;
+  }
+}

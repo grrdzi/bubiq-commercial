@@ -1,0 +1,30 @@
+/* Scoped design system from master prototype (2); no global overrides or remote fonts. */
+@media screen {
+  .aurora-app .bubiq-live {container-type:inline-size;min-width:0;color:var(--b-ink);font-family:var(--b-font-body);}
+  .aurora-app .bubiq-live .bl-card {min-width:0;color:var(--b-ink);background:var(--b-surface);border:1px solid var(--b-border);border-radius:var(--b-radius-lg);box-shadow:var(--b-card-shadow);}
+  .bubiq-live .bl-segment {display:inline-flex;align-items:center;gap:3px;padding:4px;border-radius:999px;background:var(--b-surface);box-shadow:var(--b-card-shadow);max-width:100%;flex-wrap:wrap;}
+  .bubiq-live .bl-segment button {color:var(--b-ink-muted);font-size:12px;font-weight:500;padding:7px 12px;border-radius:999px;cursor:pointer;}
+  .bubiq-live .bl-segment button[aria-pressed=true] {color:var(--b-accent);background:var(--b-accent-soft);font-weight:600;}
+  .bubiq-live .bl-primary,.bubiq-live .bl-secondary {display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;min-height:36px;font-size:13px;font-weight:600;border-radius:var(--b-radius);cursor:pointer;}
+  .bubiq-live .bl-primary {background:var(--b-accent);color:var(--b-accent-ink);}
+  .bubiq-live .bl-secondary {background:var(--b-surface-alt);color:var(--b-ink);}
+  .bubiq-live .bl-link {display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--b-accent);cursor:pointer;}
+  .bubiq-live .bl-link:hover {text-decoration:underline;}
+  .bubiq-live button:disabled {opacity:.45;cursor:not-allowed;}
+  .bubiq-live button:focus-visible,.bubiq-live input:focus-visible,.bubiq-live select:focus-visible,.bubiq-live a:focus-visible {outline:2px solid var(--b-accent);outline-offset:2px;}
+  .bubiq-live .bl-state {padding:18px;color:var(--b-ink-muted);font-size:13px;}
+  .bubiq-live .bl-state[role=alert] {color:var(--b-danger);}
+  .bubiq-live .bl-input {background:var(--b-surface-alt);border:1px solid var(--b-border);border-radius:var(--b-radius);color:var(--b-ink);min-height:38px;padding:8px 10px;max-width:100%;font-size:13px;}
+  .bubiq-live .bl-table-scroll {overflow-x:auto;max-width:100%;}
+  .bubiq-live .bl-table {width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap;}
+  .bubiq-live .bl-table th {padding:12px 16px;border-bottom:1px solid var(--b-border);font-size:11.5px;text-align:left;color:var(--b-ink-muted);font-weight:500;}
+  .bubiq-live .bl-table td {padding:14px 16px;border-bottom:1px solid var(--b-border);}
+  .bubiq-live .bl-table th.text-right,.bubiq-live .bl-table td.text-right {text-align:right;}
+  .bubiq-live .bl-table tbody tr:last-child td {border-bottom:0;}
+  .bubiq-live .bl-table tbody tr:hover {background:var(--b-accent-soft);}
+  .bubiq-live .bl-chip {border:1px solid var(--b-border);border-radius:999px;padding:5px 11px;font-size:11.5px;color:var(--b-ink-secondary);cursor:pointer;}
+  .bubiq-live .bl-chip[aria-pressed=true] {border-color:var(--b-accent);background:var(--b-accent-soft);color:var(--b-accent);}
+  .bubiq-live .bl-drawer {margin:0 0 0 auto;max-width:min(100%,540px);width:100%;height:100%;max-height:100%;padding:0;color:var(--b-ink);background:var(--b-surface);border:0;border-left:1px solid var(--b-border);box-shadow:-16px 0 48px -12px #0005;}
+  .bubiq-live .bl-drawer:not([open]) {display:none;}
+  .bubiq-live .bl-drawer::backdrop {background:#0007;backdrop-filter:blur(2px);}
+}

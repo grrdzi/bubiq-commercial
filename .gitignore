@@ -1,0 +1,27 @@
+# Runtime data, secrets and development artifacts
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.private.*
+*.private
+*.log
+*.dump
+*.backup
+*.db
+*.sqlite
+*.sqlite3
+pgdata/
+uploads/
+backups/
+dist/
+build/
+coverage/
+.vite/
+.cache/
+.DS_Store
+Thumbs.db

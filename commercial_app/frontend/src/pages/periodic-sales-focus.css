@@ -1,0 +1,15 @@
+/* M3E11: presentation-only focus bridge for Periodic Sales. No business logic changed. */
+.bqfo-periodic-sales { --bqfo-line: rgb(var(--btp-border) / .7); min-width:0; isolation:isolate; }
+.bqfo-periodic-sales > div:first-child { padding: clamp(15px, 2vw, 24px); border:1px solid var(--bqfo-line); border-radius:19px; background:linear-gradient(125deg,rgb(var(--btp-card) / .96),rgb(var(--btp-surface-2) / .55)); box-shadow:0 12px 30px rgb(0 0 0 / .06); }
+.bqfo-periodic-sales > div:first-child h1 { font-size:clamp(1.2rem,2vw,1.7rem); letter-spacing:-.035em; }
+.bqfo-periodic-sales > .rounded-2xl { border-radius:19px; border-color:var(--bqfo-line); background:rgb(var(--btp-card) / .85); box-shadow:inset 0 1px rgb(255 255 255 / .035),0 10px 30px rgb(0 0 0 / .05); }
+.bqfo-periodic-sales input, .bqfo-periodic-sales select { min-width:0; max-width:100%; }
+.bqfo-periodic-sales input:focus-visible, .bqfo-periodic-sales select:focus-visible, .bqfo-periodic-sales button:focus-visible { outline:2px solid rgb(var(--btp-primary)); outline-offset:2px; }
+.bqfo-periodic-sales .overflow-x-auto { max-width:100%; scrollbar-width:thin; scrollbar-color:rgb(var(--btp-primary) / .45) transparent; }
+.bqfo-periodic-sales table { font-variant-numeric:tabular-nums; }
+.bqfo-periodic-sales th { letter-spacing:.045em; }
+.bqfo-periodic-sales td { vertical-align:middle; }
+.bqfo-periodic-sales button { transition:filter .15s ease, border-color .15s ease; }
+.bqfo-periodic-sales button:hover:not(:disabled) { border-color:rgb(var(--btp-primary) / .45); }
+@media(max-width:640px) { .bqfo-periodic-sales { padding:12px; } .bqfo-periodic-sales > div:first-child { border-radius:15px; } .bqfo-periodic-sales > .rounded-2xl { padding:12px; border-radius:15px; } .bqfo-periodic-sales .overflow-x-auto { overflow-x:auto; } }
+@media(prefers-reduced-motion:reduce) { .bqfo-periodic-sales button { transition:none; } }

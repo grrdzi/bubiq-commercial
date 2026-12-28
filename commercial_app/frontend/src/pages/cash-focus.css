@@ -1,0 +1,18 @@
+/* M3E12 Focus Cash — scoped presentation layer only. No calculation, permission, or cash-session changes. */
+.bqfo-cash { --cash-focus-line: rgb(var(--btp-border) / .72); --cash-focus-glow: rgb(var(--btp-primary) / .09); min-width: 0; isolation: isolate; }
+.bqfo-cash :is(section, article) { min-width: 0; }
+.bqfo-cash :is(section, article).rounded-xl { border-radius: 17px; }
+.bqfo-cash :is(section, article)[class*="border-"] { box-shadow: inset 0 1px rgb(255 255 255 / .025); }
+.bqfo-cash :is(h1, h2, h3) { letter-spacing: -.025em; }
+.bqfo-cash :is(input, select, textarea) { min-width: 0; }
+.bqfo-cash :is(button, a):focus-visible { outline: 2px solid rgb(var(--btp-primary)); outline-offset: 2px; }
+.bqfo-cash .cash-panel-scroll { scrollbar-width: thin; scrollbar-color: rgb(var(--btp-primary) / .36) transparent; }
+.bqfo-cash .cash-panel-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+.bqfo-cash .cash-panel-scroll::-webkit-scrollbar-thumb { border-radius: 8px; background: rgb(var(--btp-primary) / .28); }
+.bqfo-cash :is(.cash-card, .cash-panel) { min-width: 0; }
+@media (max-width: 767px) {
+  .bqfo-cash { min-width: 0; }
+  .bqfo-cash :is(section, article).rounded-xl { border-radius: 14px; }
+  .bqfo-cash :is(button, input, select, textarea) { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .bqfo-cash.cash-page-enter { animation: none !important; } }

@@ -1,0 +1,312 @@
+/* Studio debts: scoped screen-only presentation. Leave printed receipts and PDF logic unchanged. */
+@media screen {
+.aurora-app[data-studio-accent="emerald"] .studio-debts,
+:root:not(.dark):has(.aurora-app[data-studio-accent="emerald"]) .studio-debts-portal {
+  --studio-debt-bg: 242 247 243;
+  --studio-debt-card: 255 255 255;
+  --studio-debt-surface: 255 255 255;
+  --studio-debt-surface-2: 233 243 236;
+  --studio-debt-text: 11 43 38;
+  --studio-debt-text-muted: 46 78 70;
+  --studio-debt-text-soft: 88 117 108;
+  --studio-debt-primary: 35 83 71;
+  --studio-debt-primary-foreground: 218 241 222;
+  --studio-debt-primary-soft: 233 243 236;
+  --studio-debt-primary-border: 35 83 71;
+  --studio-debt-primary-glow: 35 83 71;
+  --studio-debt-border: 88 117 108;
+}
+.dark .aurora-app[data-studio-accent="emerald"] .studio-debts,
+:root.dark:has(.aurora-app[data-studio-accent="emerald"]) .studio-debts-portal {
+  --studio-debt-bg: 5 31 32;
+  --studio-debt-card: 11 43 38;
+  --studio-debt-surface: 11 43 38;
+  --studio-debt-surface-2: 22 56 50;
+  --studio-debt-text: 218 241 222;
+  --studio-debt-text-muted: 181 213 190;
+  --studio-debt-text-soft: 142 182 155;
+  --studio-debt-primary: 142 182 155;
+  --studio-debt-primary-foreground: 5 31 32;
+  --studio-debt-primary-soft: 22 56 50;
+  --studio-debt-primary-border: 142 182 155;
+  --studio-debt-primary-glow: 142 182 155;
+  --studio-debt-border: 142 182 155;
+}
+.aurora-app[data-studio-accent="crimson"] .studio-debts,
+:root:not(.dark):has(.aurora-app[data-studio-accent="crimson"]) .studio-debts-portal {
+  --studio-debt-bg: 246 244 245;
+  --studio-debt-card: 255 255 255;
+  --studio-debt-surface: 255 255 255;
+  --studio-debt-surface-2: 238 233 235;
+  --studio-debt-text: 44 1 7;
+  --studio-debt-text-muted: 90 66 70;
+  --studio-debt-text-soft: 121 120 120;
+  --studio-debt-primary: 196 39 89;
+  --studio-debt-primary-foreground: 255 255 255;
+  --studio-debt-primary-soft: 238 233 235;
+  --studio-debt-primary-border: 196 39 89;
+  --studio-debt-primary-glow: 196 39 89;
+  --studio-debt-border: 121 120 120;
+}
+.dark .aurora-app[data-studio-accent="crimson"] .studio-debts,
+:root.dark:has(.aurora-app[data-studio-accent="crimson"]) .studio-debts-portal {
+  --studio-debt-bg: 23 4 8;
+  --studio-debt-card: 35 7 13;
+  --studio-debt-surface: 35 7 13;
+  --studio-debt-surface-2: 54 8 20;
+  --studio-debt-text: 241 237 238;
+  --studio-debt-text-muted: 216 214 215;
+  --studio-debt-text-soft: 171 171 171;
+  --studio-debt-primary: 224 77 122;
+  --studio-debt-primary-foreground: 30 2 7;
+  --studio-debt-primary-soft: 54 8 20;
+  --studio-debt-primary-border: 224 77 122;
+  --studio-debt-primary-glow: 224 77 122;
+  --studio-debt-border: 171 171 171;
+}
+.aurora-app[data-studio-accent="obsidian"] .studio-debts,
+:root:not(.dark):has(.aurora-app[data-studio-accent="obsidian"]) .studio-debts-portal {
+  --studio-debt-bg: 244 244 244;
+  --studio-debt-card: 255 255 255;
+  --studio-debt-surface: 255 255 255;
+  --studio-debt-surface-2: 234 234 234;
+  --studio-debt-text: 11 11 11;
+  --studio-debt-text-muted: 51 51 51;
+  --studio-debt-text-soft: 107 107 107;
+  --studio-debt-primary: 26 26 26;
+  --studio-debt-primary-foreground: 255 255 255;
+  --studio-debt-primary-soft: 234 234 234;
+  --studio-debt-primary-border: 26 26 26;
+  --studio-debt-primary-glow: 26 26 26;
+  --studio-debt-border: 107 107 107;
+}
+.dark .aurora-app[data-studio-accent="obsidian"] .studio-debts,
+:root.dark:has(.aurora-app[data-studio-accent="obsidian"]) .studio-debts-portal {
+  --studio-debt-bg: 11 11 11;
+  --studio-debt-card: 20 20 20;
+  --studio-debt-surface: 20 20 20;
+  --studio-debt-surface-2: 31 31 31;
+  --studio-debt-text: 255 255 255;
+  --studio-debt-text-muted: 217 217 217;
+  --studio-debt-text-soft: 154 154 154;
+  --studio-debt-primary: 255 255 255;
+  --studio-debt-primary-foreground: 11 11 11;
+  --studio-debt-primary-soft: 31 31 31;
+  --studio-debt-primary-border: 255 255 255;
+  --studio-debt-primary-glow: 255 255 255;
+  --studio-debt-border: 154 154 154;
+}
+.aurora-app[data-studio-accent="espresso"] .studio-debts,
+:root:not(.dark):has(.aurora-app[data-studio-accent="espresso"]) .studio-debts-portal {
+  --studio-debt-bg: 249 242 228;
+  --studio-debt-card: 255 253 248;
+  --studio-debt-surface: 255 253 248;
+  --studio-debt-surface-2: 239 225 205;
+  --studio-debt-text: 74 58 52;
+  --studio-debt-text-muted: 104 79 68;
+  --studio-debt-text-soft: 139 109 94;
+  --studio-debt-primary: 119 87 74;
+  --studio-debt-primary-foreground: 249 242 228;
+  --studio-debt-primary-soft: 239 225 205;
+  --studio-debt-primary-border: 119 87 74;
+  --studio-debt-primary-glow: 119 87 74;
+  --studio-debt-border: 139 109 94;
+}
+.dark .aurora-app[data-studio-accent="espresso"] .studio-debts,
+:root.dark:has(.aurora-app[data-studio-accent="espresso"]) .studio-debts-portal {
+  --studio-debt-bg: 26 20 18;
+  --studio-debt-card: 37 29 26;
+  --studio-debt-surface: 37 29 26;
+  --studio-debt-surface-2: 51 40 35;
+  --studio-debt-text: 249 242 228;
+  --studio-debt-text-muted: 235 215 190;
+  --studio-debt-text-soft: 208 174 146;
+  --studio-debt-primary: 208 174 146;
+  --studio-debt-primary-foreground: 35 25 21;
+  --studio-debt-primary-soft: 51 40 35;
+  --studio-debt-primary-border: 208 174 146;
+  --studio-debt-primary-glow: 208 174 146;
+  --studio-debt-border: 208 174 146;
+}
+.aurora-app[data-studio-accent="plum"] .studio-debts,
+:root:not(.dark):has(.aurora-app[data-studio-accent="plum"]) .studio-debts-portal {
+  --studio-debt-bg: 248 241 239;
+  --studio-debt-card: 255 253 252;
+  --studio-debt-surface: 255 253 252;
+  --studio-debt-surface-2: 240 228 227;
+  --studio-debt-text: 25 0 25;
+  --studio-debt-text-muted: 82 43 91;
+  --studio-debt-text-soft: 133 79 108;
+  --studio-debt-primary: 82 43 91;
+  --studio-debt-primary-foreground: 251 228 216;
+  --studio-debt-primary-soft: 240 228 227;
+  --studio-debt-primary-border: 82 43 91;
+  --studio-debt-primary-glow: 82 43 91;
+  --studio-debt-border: 133 79 108;
+}
+.dark .aurora-app[data-studio-accent="plum"] .studio-debts,
+:root.dark:has(.aurora-app[data-studio-accent="plum"]) .studio-debts-portal {
+  --studio-debt-bg: 20 5 25;
+  --studio-debt-card: 33 14 47;
+  --studio-debt-surface: 33 14 47;
+  --studio-debt-surface-2: 52 29 66;
+  --studio-debt-text: 251 228 216;
+  --studio-debt-text-muted: 223 182 178;
+  --studio-debt-text-soft: 185 142 163;
+  --studio-debt-primary: 223 182 178;
+  --studio-debt-primary-foreground: 25 0 25;
+  --studio-debt-primary-soft: 52 29 66;
+  --studio-debt-primary-border: 223 182 178;
+  --studio-debt-primary-glow: 223 182 178;
+  --studio-debt-border: 185 142 163;
+}
+
+.aurora-app.forma-app .studio-debts,
+.studio-debts-portal {
+  --btp-bg:var(--studio-debt-bg);
+  --btp-card:var(--studio-debt-card);
+  --btp-surface:var(--studio-debt-surface);
+  --btp-surface-2:var(--studio-debt-surface-2);
+  --btp-text:var(--studio-debt-text);
+  --btp-text-muted:var(--studio-debt-text-muted);
+  --btp-text-soft:var(--studio-debt-text-soft);
+  --btp-primary:var(--studio-debt-primary);
+  --btp-primary-foreground:var(--studio-debt-primary-foreground);
+  --btp-primary-soft:var(--studio-debt-primary-soft);
+  --btp-primary-border:var(--studio-debt-primary-border);
+  --btp-primary-glow:var(--studio-debt-primary-glow);
+  --btp-border:var(--studio-debt-border);
+  min-width:0;color:var(--b-ink,rgb(var(--btp-text)));font-family:var(--b-font-body,inherit);
+}
+/* Studio customer directory, receivables/payables, and payment dialogs. Screen only. */
+.aurora-app.forma-app .studio-debts {
+  background:transparent!important;color:var(--b-ink)!important;min-width:0;
+}
+.studio-debt-nav,.studio-debt-jumps {
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px;width:max-content;max-width:100%;padding:4px;
+  border:1px solid var(--b-border);border-radius:var(--b-radius-lg);background:var(--b-surface);box-shadow:var(--b-card-shadow);
+}
+.studio-debt-nav a,.studio-debt-jumps button {
+  display:flex;align-items:center;min-height:42px;padding:8px 14px;border:0;border-radius:var(--b-radius);
+  font-size:12px;font-weight:650;color:var(--b-ink-secondary);background:transparent;text-decoration:none;cursor:pointer;
+}
+.studio-debt-nav a[aria-current="page"],.studio-debt-nav a:hover,.studio-debt-jumps button:hover {background:var(--b-accent-soft);color:var(--b-accent);}
+.aurora-app.forma-app .studio-debts :is(.bqf-contact-hero,.bqfo-detail-hero,.studio-debt-heading) {
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 0!important;min-width:0;min-height:0;overflow:visible;
+}
+.studio-debts .bqf-contact-hero:after,.studio-debts .bqfo-detail-hero>.pointer-events-none {display:none!important;}
+.aurora-app.forma-app .studio-debts :is(.bqf-contact-hero,.bqfo-detail-hero,.studio-debt-heading) h1 {
+  font-family:var(--b-font-display);font-size:clamp(24px,2.4vw,34px)!important;font-weight:700;line-height:1.2;letter-spacing:-.035em!important;color:var(--b-ink)!important;overflow-wrap:anywhere;
+}
+.aurora-app.forma-app .studio-debts :is(.bqf-contact-hero,.bqfo-detail-hero,.studio-debt-heading) p {font-size:12px;color:var(--b-ink-muted)!important;line-height:1.6;}
+.aurora-app.forma-app .studio-debts :is(.bqf-contact-stats,.bqfo-detail-metrics,.customer-debt-summary,.supplier-debt-summary) {
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))!important;gap:12px!important;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;
+}
+.aurora-app.forma-app .studio-debts :is(.bqf-contact-stats>*,.bqfo-detail-metric,.customer-debt-summary>div,.supplier-debt-summary>div,.bqf-contact-toolbar,.bqf-contact-table,.bqfo-detail-info>div,.bqfo-detail-history,.customer-debt-data-board,.supplier-debt-data-board,.studio-debt-priority) {
+  background:var(--b-surface)!important;border:1px solid var(--b-border)!important;border-radius:var(--b-radius-lg)!important;box-shadow:var(--b-card-shadow)!important;min-width:0;color:var(--b-ink)!important;
+}
+.aurora-app.forma-app .studio-debts :is(.bqf-contact-stats>*,.customer-debt-summary>div,.supplier-debt-summary>div,.bqfo-detail-metric) {padding:16px!important;min-height:100px;align-items:center;}
+.aurora-app.forma-app .studio-debts :is(.customer-debt-summary,.supplier-debt-summary) .number-display {font-size:clamp(17px,1.8vw,24px)!important;line-height:1.2;white-space:normal;overflow-wrap:anywhere;}
+.aurora-app.forma-app .studio-debts :is(.bqf-contact-toolbar,.customer-debt-data-board,.supplier-debt-data-board) {padding:14px 16px!important;}
+.aurora-app.forma-app .studio-debts .studio-debt-priority {padding:0!important;overflow:hidden;}
+.aurora-app.forma-app .studio-debts .studio-debt-priority.grid {padding:12px!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important;}
+.aurora-app.forma-app .studio-debts :is(.bqf-contact-search,.btp-redesign-input) {background:var(--b-surface-alt)!important;border:1px solid var(--b-border)!important;color:var(--b-ink)!important;border-radius:var(--b-radius)!important;min-height:44px;}
+.aurora-app.forma-app .studio-debts :is(.forma-contact-filters, .customer-debt-data-board>div:first-child,.supplier-debt-data-board>div:first-child) {border:0!important;gap:6px;}
+.aurora-app.forma-app .studio-debts button[aria-pressed="true"] {color:var(--b-accent)!important;background:var(--b-accent-soft)!important;border-radius:var(--b-radius);}
+.aurora-app.forma-app .studio-debts :is(.studio-contact-table,.studio-debt-table,.bqfo-detail-history) thead {background:var(--b-surface-alt)!important;}
+.aurora-app.forma-app .studio-debts :is(.studio-contact-table,.studio-debt-table,.bqfo-detail-history) th {font-size:11px;letter-spacing:0;text-transform:none;font-weight:650;background:var(--b-surface-alt)!important;color:var(--b-ink-muted)!important;border-color:var(--b-border)!important;}
+.aurora-app.forma-app .studio-debts :is(.studio-contact-table,.studio-debt-table,.bqfo-detail-history) td {border-color:var(--b-border)!important;}
+.aurora-app.forma-app .studio-debts :is(.studio-contact-table,.studio-debt-table) tr:hover {background:var(--b-accent-soft)!important;}
+.studio-contact-name {max-width:100%;text-align:left;font-size:13px;font-weight:700;color:var(--b-ink);overflow-wrap:anywhere;cursor:pointer;}
+.studio-contact-name:hover {color:var(--b-accent);text-decoration:underline;}
+.studio-debt-actions {display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;max-width:100%;}
+.aurora-app.forma-app .studio-debts .studio-debt-pay {display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;padding:6px 8px;font-size:11px;font-weight:700;background:var(--b-accent)!important;color:var(--b-accent-ink)!important;border-radius:var(--b-radius)!important;cursor:pointer;}
+.studio-debt-pay-icon {width:13px;height:13px;flex-shrink:0;}
+.studio-debt-workspace {container:studio-debt / inline-size;}
+.studio-debt-cards article {border:1px solid var(--b-border);border-radius:var(--b-radius-lg);padding:14px;background:var(--b-surface);margin-bottom:10px;}
+.studio-debt-cards article:last-child {margin-bottom:0;}
+.studio-customer-directory {container:studio-contact / inline-size;}
+.studio-customer-detail section[id] {scroll-margin-top:18px;}
+.aurora-app.forma-app .studio-debts .bqfo-detail-info h2,.aurora-app.forma-app .studio-debts .bqfo-detail-history h2 {font-size:17px!important;font-weight:700;letter-spacing:-.02em;color:var(--b-ink)!important;}
+.aurora-app.forma-app .studio-debts .bqfo-detail-invoice {background:var(--b-surface-alt)!important;border-color:var(--b-border)!important;gap:12px;}
+.studio-debts :is(button,a,input,select,textarea):focus-visible,.studio-debts-portal :is(button,a,input,select,textarea):focus-visible {outline:2px solid rgb(var(--btp-primary));outline-offset:2px;}
+/* Portals use independent, scope-local color tokens; no change to global modal z-index. */
+.studio-debts-portal :is(.customer-modal-enter,.customer-drawer-enter,.customer-debt-solid-modal-panel,.supplier-debt-solid-modal-panel),
+.studio-debts-portal.customer-action-portal-menu {background:rgb(var(--btp-card))!important;color:rgb(var(--btp-text))!important;border:1px solid rgb(var(--btp-border)/.4)!important;border-radius:18px!important;box-shadow:0 24px 70px rgb(0 0 0 / .24)!important;}
+.studio-debts-portal :is(.customer-modal-enter,.customer-debt-solid-modal-panel,.supplier-debt-solid-modal-panel) {max-height:calc(100dvh - 28px); }
+.studio-debts-portal :is(.customer-modal-enter,.customer-debt-solid-modal-panel,.supplier-debt-solid-modal-panel,.customer-drawer-enter) header {padding:16px 18px!important;background:rgb(var(--btp-card))!important;}
+.studio-debts-portal :is(.customer-modal-enter,.customer-debt-solid-modal-panel,.supplier-debt-solid-modal-panel,.customer-drawer-enter) header h2 {font-size:18px!important;line-height:1.25;font-weight:700;letter-spacing:-.025em;white-space:normal;}
+.studio-debts-portal :is(.customer-modal-enter,.customer-debt-solid-modal-panel,.supplier-debt-solid-modal-panel,.customer-drawer-enter) footer {background:rgb(var(--btp-card))!important;}
+.studio-debts-portal footer button {min-height:44px;font-size:12px;}
+.studio-payment-progress {display:flex;flex-shrink:0;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 18px;border-bottom:1px solid rgb(var(--btp-border)/.35);font-size:12px;font-weight:600;color:rgb(var(--btp-text-muted));}
+.studio-payment-progress span[aria-current="step"] {color:rgb(var(--btp-primary));background:rgb(var(--btp-primary-soft));border-radius:9px;padding:6px 10px;font-weight:750;}
+.studio-payment-amounts {background:rgb(var(--btp-surface-2));border:1px solid rgb(var(--btp-border)/.35)!important;border-radius:12px;padding:12px!important;}
+.studio-payment-amounts .number-display {font-size:15px;overflow-wrap:anywhere;white-space:normal;}
+.studio-payment-fields>label {min-width:0;}
+.studio-payment-fields :is(input:not([type="file"]),textarea) {min-width:0;max-width:100%;}
+.studio-payment-fields input[type="text"] {font-size:20px;}
+.studio-thr-funding {grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))!important;}
+.studio-thr-funding button {min-height:86px!important;border-radius:12px!important;}
+.studio-thr-funding button[aria-pressed="true"] {border-color:rgb(var(--btp-primary))!important;box-shadow:inset 0 0 0 1px rgb(var(--btp-primary));}
+@container studio-debt (max-width:1159px) {
+ .studio-debt-workspace .studio-debt-table {display:none!important;}
+ .studio-debt-workspace .studio-debt-cards {display:block!important;}
+}
+@container studio-debt (min-width:1160px) {
+ .studio-debt-workspace .studio-debt-table {display:block!important;}
+ .studio-debt-workspace .studio-debt-cards {display:none!important;}
+}
+@container studio-contact (max-width:1000px) {
+ .studio-customer-directory .studio-contact-table {display:block;min-width:0!important;}
+ .studio-customer-directory .studio-contact-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+ .studio-customer-directory .studio-contact-table tbody {display:grid;gap:10px;padding:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));}
+ .studio-customer-directory .studio-contact-table tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px;border:1px solid var(--b-border)!important;border-radius:var(--b-radius-lg);background:var(--b-surface)!important;align-content:start;}
+ .studio-customer-directory .studio-contact-table td {display:block;min-width:0;text-align:left!important;padding:0!important;overflow-wrap:anywhere;}
+ .studio-customer-directory .studio-contact-table td:first-child,.studio-customer-directory .studio-contact-table td:nth-child(2) {grid-column:1/-1;}
+ .studio-customer-directory .studio-contact-table td:not(:first-child)::before {display:block;font-size:10px;color:var(--b-ink-muted);font-weight:600;margin-bottom:4px;}
+ .studio-customer-directory .studio-contact-table td:nth-child(2)::before {content:"Kontak";}
+ .studio-customer-directory[data-contact-role="staff"] .studio-contact-table td:nth-child(3)::before {content:"Nota piutang aktif";}
+ .studio-customer-directory[data-contact-role="owner"] .studio-contact-table td:nth-child(3)::before {content:"Piutang";}
+ .studio-customer-directory[data-contact-role="owner"] .studio-contact-table td:nth-child(4)::before {content:"Saldo THR";}
+ .studio-customer-directory[data-contact-role="owner"] .studio-contact-table td:nth-child(5)::before {content:"Total belanja";}
+ .studio-customer-directory[data-contact-role="owner"] .studio-contact-table td:nth-child(6)::before {content:"Status";}
+ .studio-customer-directory[data-contact-role="owner"] .studio-contact-table td:nth-child(7) {grid-column:1/-1;justify-self:end;}
+ .studio-customer-directory .studio-contact-table td p {white-space:normal;overflow-wrap:anywhere;}
+}
+@media(max-width:640px) {
+ .studio-debt-nav,.studio-debt-jumps {width:100%;}.studio-debt-nav a,.studio-debt-jumps button {flex:1 1 auto;justify-content:center;padding:8px;}
+ .studio-debts-portal :is(.customer-modal-enter,.customer-debt-solid-modal-panel,.supplier-debt-solid-modal-panel) {max-height:calc(100dvh - 16px)!important;}
+ .studio-debts-portal .customer-drawer-enter {inset:6px;width:calc(100% - 12px);max-width:none;}
+ .studio-payment-amounts {grid-template-columns:1fr!important;gap:8px;}
+ .studio-payment-amounts>div {padding:6px 0!important;border:0!important;}
+ .studio-payment-amounts>div:not(:last-child) {border-bottom:1px solid rgb(var(--btp-border)/.3)!important;}
+}
+@media(prefers-reduced-motion:reduce) {.studio-debts,.studio-debts-portal{animation:none!important;}}
+}
+
+/* Live 6: search-first debt workspaces and contact editor drawers. */
+@media screen {
+.studio-debt-nav a {display:inline-flex;align-items:center;gap:8px;min-height:42px;}
+.studio-debt-nav a svg {flex-shrink:0;}
+.aurora-app.forma-app .studio-debts .live6-search-first {display:flex;flex-direction:column;gap:12px;}
+.aurora-app.forma-app .studio-debts .live6-search-first > div {margin:0;min-width:0;}
+.aurora-app.forma-app .studio-debts .live6-search-first .live6-status-filters {flex-wrap:wrap;border:0;gap:6px;}
+.aurora-app.forma-app .studio-debts .live6-status-filters button {min-height:36px;padding:7px 12px;border-radius:999px;border:1px solid var(--b-border);color:var(--b-ink-secondary);font-size:12px;}
+.aurora-app.forma-app .studio-debts .live6-status-filters button[aria-pressed="true"] {background:var(--b-accent-soft);color:var(--b-accent);border-color:transparent;}
+.aurora-app.forma-app .studio-debts .live6-status-filters button > span {display:none;}
+.live6-contact-toolbar .forma-contact-actions > * {min-width:0;}
+.live6-customer-section-nav {width:100%;}
+.live6-customer-section-nav button {flex:1 1 auto;min-height:42px;}
+.studio-customer-detail [id^="studio-customer-"] {scroll-margin-top:16px;}
+.studio-debts-portal:has(.live6-contact-editor) {justify-items:end;padding:12px!important;}
+.studio-debts-portal .live6-contact-editor {width:min(620px,100%)!important;max-width:none!important;height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)!important;overflow:hidden!important;}
+.studio-debts-portal .live6-contact-editor footer {flex-shrink:0;}
+.studio-debts-portal .live6-thr-preview {overflow-wrap:anywhere;}
+.studio-debts-portal .studio-thr-funding button {min-height:82px;}
+@media(max-width:640px){
+ .studio-debts-portal:has(.live6-contact-editor) {padding:6px!important;}
+ .studio-debts-portal .live6-contact-editor {height:calc(100dvh - 12px);max-height:calc(100dvh - 12px)!important;}
+ .studio-debts-portal .live6-debt-payment {max-height:calc(100dvh - 16px)!important;}
+ .studio-debts-portal .studio-thr-funding {grid-template-columns:1fr;}
+}
+}

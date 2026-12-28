@@ -1,0 +1,1840 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model categories {
+  id         Int        @id @default(autoincrement())
+  name       String     @unique @db.VarChar(100)
+  created_at DateTime?  @default(now()) @db.Timestamp(6)
+  products                products[]
+  product_classifications product_classifications[]
+}
+
+
+model product_classifications {
+  id          Int       @id @default(autoincrement())
+  category_id Int?
+  code        String    @unique @db.VarChar(100)
+  name        String    @db.VarChar(150)
+  description String?
+
+  // Reward default yang diwariskan oleh produk dengan reward_mode=INHERIT.
+  reward_enabled Boolean @default(false)
+  reward_amount  Decimal @default(0) @db.Decimal(12, 2)
+
+  is_active  Boolean  @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(6)
+  updated_at DateTime @updatedAt @db.Timestamp(6)
+
+  categories categories? @relation(fields: [category_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  products   products[]
+  component_rules product_classification_components[]
+
+  @@index([category_id, is_active])
+  @@index([name])
+}
+
+model product_units {
+  id         Int    @id @default(autoincrement())
+  product_id Int
+  unit_name  String @db.VarChar(50)
+
+  // Berapa satuan dasar yang dipotong ketika 1 satuan ini dijual.
+  // Contoh:
+  // METER = 1
+  // ROLL  = 50
+  // BTG   = 4
+  conversion_qty Decimal @db.Decimal(18, 6)
+
+  // Harga konsumen umum untuk satuan ini.
+  selling_price Decimal? @default(0) @db.Decimal(12, 2)
+
+  // Harga langganan/tukang untuk satuan ini.
+  // Nilai 0 berarti mengikuti selling_price.
+  customer_price Decimal? @default(0) @db.Decimal(12, 2)
+
+  // Apakah satuan ini boleh dipilih pada POS.
+  // Semua satuan lama otomatis true; khusus pipa METER dapat dinonaktifkan.
+  is_sellable Boolean @default(true)
+
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+
+  products products @relation(fields: [product_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  sale_items                 sale_items[]
+  sale_debt_adjustment_items sale_debt_adjustment_items[]
+  exchange_new_items         exchange_new_items[]
+  sale_print_items           sale_print_items[]
+  customer_product_prices customer_product_prices[]
+
+  @@index([product_id])
+}
+
+model products {
+  id          Int    @id @default(autoincrement())
+  category_id Int?
+  sku         String @unique @db.VarChar(100)
+  name        String @db.VarChar(255)
+
+  // STOCK = barang fisik yang memakai stok/FIFO.
+  // SERVICE = jasa/non-stok seperti ongkos kirim.
+  // Default STOCK menjaga seluruh produk lama tetap tidak berubah.
+  item_type         String  @default("STOCK") @db.VarChar(20)
+  track_stock       Boolean @default(true)
+  allow_custom_price Boolean @default(false)
+
+  // Cara produk dihitung dan dijual. Tidak bergantung pada nama kategori.
+  // UNIT = per item; MEASURED = ukuran/curah; PACKAGED = kemasan + eceran;
+  // SERVICE = jasa/non-stok.
+  product_profile String @default("UNIT") @db.VarChar(20)
+
+  // Hanya digunakan oleh product_profile=MEASURED.
+  // LENGTH, WEIGHT, VOLUME, atau TIME.
+  measurement_type String? @db.VarChar(20)
+
+  // Identitas unik untuk produk komponen internal seperti control box.
+  // Null untuk produk biasa; contoh: CB:JUNHE:0.5-HP:1-PHASE:STANDARD.
+  component_key String? @unique @db.VarChar(180)
+
+  // Satuan penyimpanan stok sebenarnya.
+  // Kabel, tambang, dan pipa selalu menggunakan METER.
+  base_unit String @db.VarChar(50)
+
+  // Satuan yang dipilih owner saat input dan menjadi urutan tampilan stok.
+  // Contoh: METER, ROLL, atau BTG.
+  stock_display_unit String? @db.VarChar(50)
+
+  stock               Decimal?              @default(0) @db.Decimal(12, 2)
+  cost_price          Decimal?              @default(0) @db.Decimal(12, 2)
+  selling_price       Decimal?              @default(0) @db.Decimal(12, 2)
+  min_stock           Decimal?              @default(0) @db.Decimal(12, 2)
+  is_active           Boolean?              @default(true)
+  created_at          DateTime?             @default(now()) @db.Timestamp(6)
+  product_units       product_units[]
+  categories          categories?           @relation(fields: [category_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  purchase_items      purchase_items[]
+  sale_items          sale_items[]
+  stock_movements     stock_movements[]
+  return_item_batches return_item_batches[]
+  stock_batches       stock_batches[]
+  sale_item_batches   sale_item_batches[]
+
+  product_stock_policies product_stock_policies?
+  stock_adjustments stock_adjustments[]
+  stock_opname_items stock_opname_items[]
+
+  // Field legacy tetap dipertahankan agar data dan build lama aman.
+  // Nilainya disinkronkan dari effective reward baru.
+  is_thr_eligible Boolean @default(false)
+
+  // Klasifikasi dinamis tenant dan override reward per produk.
+  classification_id      Int?
+  reward_mode            String   @default("INHERIT") @db.VarChar(20)
+  reward_amount_override Decimal? @db.Decimal(12, 2)
+
+  product_classification product_classifications? @relation(fields: [classification_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  batch_strategy String @default("FIFO") @db.VarChar(50)
+
+  pump_type      String?
+  customer_price Decimal? @default(0) @db.Decimal(12, 2)
+  retail_price   Decimal? @default(0) @db.Decimal(12, 2)
+
+  exchange_return_item_batches exchange_return_item_batches[]
+  exchange_return_items        exchange_return_items[]
+  exchange_new_items           exchange_new_items[]
+  exchange_new_item_batches    exchange_new_item_batches[]
+  supplier_return_items        supplier_return_items[]
+  supplier_return_batches      supplier_return_batches[]
+  sale_debt_adjustment_items   sale_debt_adjustment_items[]
+  product_cost_references      product_cost_references[]
+  sale_print_items             sale_print_items[]
+  legacy_exchange_return_items legacy_exchange_return_items[]
+  customer_product_prices customer_product_prices[]
+  quarantine_items             quarantine_items[]
+  quarantine_batch_allocations quarantine_batch_allocations[]
+
+  // Relasi produk utama (pompa/motor) dengan komponen fisik seperti control box.
+  parent_components product_components[] @relation("ParentProductComponents")
+  child_components  product_components[] @relation("ChildProductComponents")
+  classification_component_rules product_classification_components[] @relation("ClassificationComponentProduct")
+
+  @@index([classification_id])
+  @@index([item_type, is_active])
+  @@index([track_stock, is_active])
+  @@index([product_profile, is_active])
+}
+
+
+model product_cost_references {
+  id             Int      @id @default(autoincrement())
+  product_id     Int
+  supplier_id    Int?
+  cost_amount    Decimal  @db.Decimal(14, 2)
+  source         String   @default("MANUAL_SUPPLIER_UPDATE") @db.VarChar(40)
+  effective_date DateTime @default(now()) @db.Timestamp(6)
+  notes          String?
+  is_active      Boolean  @default(true)
+  created_by     Int?
+  created_at     DateTime @default(now()) @db.Timestamp(6)
+
+  products  products   @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  suppliers suppliers? @relation(fields: [supplier_id], references: [id], onDelete: SetNull)
+  users     users?     @relation(fields: [created_by], references: [id], onDelete: SetNull)
+
+  @@index([product_id, effective_date])
+  @@index([supplier_id])
+  @@index([is_active])
+}
+
+model product_components {
+  id                   Int @id @default(autoincrement())
+  parent_product_id    Int
+  component_product_id Int
+
+  // Jumlah komponen untuk setiap 1 produk utama.
+  quantity Decimal @default(1) @db.Decimal(12, 2)
+
+  // Apakah komponen ikut diterima saat produk utama dibeli dari supplier.
+  included_on_purchase Boolean @default(false)
+
+  // Field legacy dipertahankan agar data lama tetap kompatibel.
+  // Resolver baru memakai sale_mode bila terisi, lalu fallback ke kedua field ini.
+  default_on_sale Boolean @default(false)
+  optional_on_sale Boolean @default(true)
+
+  // REQUIRED / DEFAULT_SELECTED / OPTIONAL / INACTIVE.
+  // Nullable agar seluruh relasi lama tetap memakai perilaku legacy tanpa backfill.
+  sale_mode String? @db.VarChar(30)
+
+  // INCLUDED / ADD_COMPONENT_PRICE / CUSTOM_PRICE.
+  price_mode String @default("INCLUDED") @db.VarChar(30)
+
+  // APPEND_TO_PARENT / SEPARATE_LINE / HIDDEN.
+  print_mode  String  @default("APPEND_TO_PARENT") @db.VarChar(30)
+  print_label String? @db.VarChar(120)
+  sort_order  Int     @default(0)
+
+  // Nilai default alokasi modal komponen.
+  default_cost_amount Decimal? @db.Decimal(12, 2)
+
+  is_active  Boolean   @default(true)
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+  updated_at DateTime  @updatedAt @db.Timestamp(6)
+
+  parent_product    products @relation("ParentProductComponents", fields: [parent_product_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  component_product products @relation("ChildProductComponents", fields: [component_product_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  purchase_items        purchase_items[]
+  stock_batches         stock_batches[]
+  sale_items            sale_items[]
+  exchange_new_items    exchange_new_items[]
+  supplier_return_items supplier_return_items[]
+
+  @@unique([parent_product_id, component_product_id])
+  @@index([component_product_id])
+}
+
+// Rule komponen pada level klasifikasi. Rule produk dengan component_product_id
+// yang sama akan menjadi override, sehingga perubahan ini tidak menyentuh data lama.
+model product_classification_components {
+  id                   Int @id @default(autoincrement())
+  classification_id    Int
+  component_product_id Int
+
+  quantity             Decimal @default(1) @db.Decimal(12, 2)
+  included_on_purchase Boolean @default(false)
+  sale_mode            String  @default("OPTIONAL") @db.VarChar(30)
+  price_mode           String  @default("INCLUDED") @db.VarChar(30)
+  print_mode           String  @default("APPEND_TO_PARENT") @db.VarChar(30)
+  print_label          String? @db.VarChar(120)
+  default_cost_amount  Decimal? @db.Decimal(12, 2)
+  is_active            Boolean @default(true)
+  sort_order           Int @default(0)
+  created_at           DateTime @default(now()) @db.Timestamp(6)
+  updated_at           DateTime @updatedAt @db.Timestamp(6)
+
+  classification    product_classifications @relation(fields: [classification_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  component_product products @relation("ClassificationComponentProduct", fields: [component_product_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  sale_items         sale_items[]
+  exchange_new_items exchange_new_items[]
+
+  @@unique([classification_id, component_product_id])
+  @@index([component_product_id])
+  @@index([classification_id, is_active, sort_order])
+}
+
+model return_items {
+  id                  Int                   @id @default(autoincrement())
+  return_id           Int
+  sale_item_id        Int
+  qty                 Decimal               @db.Decimal(12, 2)
+  total               Decimal               @db.Decimal(12, 2)
+  return_item_batches return_item_batches[]
+  returns             returns               @relation(fields: [return_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sale_items          sale_items            @relation(fields: [sale_item_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model return_item_batches {
+  id                 Int  @id @default(autoincrement())
+  return_item_id     Int
+  sale_item_batch_id Int?
+  stock_batch_id     Int
+  product_id         Int
+
+  qty        Decimal @db.Decimal(12, 2)
+  cost_price Decimal @db.Decimal(12, 2)
+  total_cost Decimal @db.Decimal(12, 2)
+
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+
+  return_items      return_items       @relation(fields: [return_item_id], references: [id], onDelete: Cascade)
+  sale_item_batches sale_item_batches? @relation(fields: [sale_item_batch_id], references: [id])
+  stock_batches     stock_batches      @relation(fields: [stock_batch_id], references: [id])
+  products          products           @relation(fields: [product_id], references: [id])
+}
+
+model returns {
+  id           Int            @id @default(autoincrement())
+  sale_id      Int
+  user_id      Int?
+  total_return Decimal?       @default(0) @db.Decimal(12, 2)
+  notes        String?
+  created_at   DateTime?      @default(now()) @db.Timestamp(6)
+  return_items return_items[]
+  sales        sales          @relation(fields: [sale_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users        users?         @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model sale_items {
+  id                    Int      @id @default(autoincrement())
+  sale_id               Int
+  product_id            Int
+  product_unit_id       Int?
+  qty                   Decimal  @db.Decimal(12, 2)
+  unit_price            Decimal  @db.Decimal(12, 2)
+  discount              Decimal? @default(0) @db.Decimal(12, 2)
+  total_price           Decimal  @db.Decimal(12, 2)
+  converted_qty         Decimal  @db.Decimal(12, 2)
+
+  // Snapshot reward saat transaksi dibuat. Nullable agar transaksi lama
+  // yang belum dapat dibuktikan nominal historisnya tidak ditebak.
+  reward_amount_per_unit Decimal? @db.Decimal(12, 2)
+  reward_source          String?  @db.VarChar(40)
+
+  // Hubungan item utama dengan komponen pada transaksi penjualan.
+  parent_sale_item_id              Int?
+  product_component_id             Int?
+  classification_component_rule_id Int?
+  item_role                        String @default("MAIN") @db.VarChar(20)
+
+  // Snapshot rule agar transaksi lama tidak berubah ketika rule produk diedit.
+  component_sale_mode_snapshot  String? @db.VarChar(30)
+  component_price_mode_snapshot String? @db.VarChar(30)
+  component_print_mode_snapshot String? @db.VarChar(30)
+  component_name_snapshot       String? @db.VarChar(255)
+
+  created_at                 DateTime?                    @default(now()) @db.Timestamp(6)
+  return_items               return_items[]
+  group_name                 String?                      @db.VarChar(255)
+  sale_item_batches          sale_item_batches[]
+  products                   products                     @relation(fields: [product_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  product_units              product_units?               @relation(fields: [product_unit_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  sales                      sales                        @relation(fields: [sale_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  exchange_return_items      exchange_return_items[]
+  sale_debt_adjustment_items sale_debt_adjustment_items[]
+  sale_print_items          sale_print_items[]
+
+  parent_sale_item     sale_items?         @relation("SaleItemComponents", fields: [parent_sale_item_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  component_sale_items sale_items[]        @relation("SaleItemComponents")
+  product_component              product_components? @relation(fields: [product_component_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  classification_component_rule product_classification_components? @relation(fields: [classification_component_rule_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([parent_sale_item_id])
+  @@index([product_component_id])
+  @@index([classification_component_rule_id])
+}
+
+model sale_print_items {
+  id                  Int      @id @default(autoincrement())
+  sale_id             Int
+  source_sale_item_id Int?
+  product_id          Int?
+  product_unit_id     Int?
+  name_snapshot       String   @db.VarChar(255)
+  unit_name_snapshot  String?  @db.VarChar(50)
+  qty                 Decimal  @db.Decimal(12, 2)
+  unit_price          Decimal  @db.Decimal(12, 2)
+  total_price         Decimal  @db.Decimal(12, 2)
+
+  // PRODUCT = barang dari katalog, SERVICE = jasa khusus nota,
+  // MANUAL = baris manual. show_qty=false membuat nota tidak menampilkan "1 x".
+  item_type_snapshot  String   @default("PRODUCT") @db.VarChar(20)
+  show_qty            Boolean  @default(true)
+
+  sort_order          Int      @default(0)
+  source_type         String   @default("CUSTOM_PRINT") @db.VarChar(30)
+
+  // ACTUAL = representasi item transaksi asli.
+  // DISPLAY_ONLY = hanya memengaruhi tampilan nota.
+  // PASS_THROUGH = ikut total tagihan/piutang tetapi bukan omzet/profit toko.
+  charge_mode         String   @default("DISPLAY_ONLY") @db.VarChar(30)
+  is_active           Boolean  @default(true)
+  cancelled_at        DateTime? @db.Timestamp(6)
+  cancelled_by        Int?
+  cancel_reason       String?
+
+  created_at          DateTime @default(now()) @db.Timestamp(6)
+
+  sales           sales         @relation(fields: [sale_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  third_party_service_obligations third_party_service_obligations?
+  source_sale_item sale_items?   @relation(fields: [source_sale_item_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  products        products?      @relation(fields: [product_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  product_units   product_units? @relation(fields: [product_unit_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([sale_id, sort_order])
+  @@index([source_sale_item_id])
+  @@index([product_id])
+  @@index([product_unit_id])
+}
+
+model print_services {
+  id            Int      @id @default(autoincrement())
+  code          String   @unique @db.VarChar(60)
+  name          String   @db.VarChar(150)
+  default_price Decimal  @default(0) @db.Decimal(12, 2)
+  is_active     Boolean  @default(true)
+  sort_order    Int      @default(0)
+  created_at    DateTime @default(now()) @db.Timestamp(6)
+  updated_at    DateTime @updatedAt @db.Timestamp(6)
+
+  @@index([is_active, sort_order])
+}
+
+model sales {
+  id               Int       @id @default(autoincrement())
+  invoice_number   String    @unique @db.VarChar(100)
+  user_id          Int?
+  customer_name    String?   @db.VarChar(255)
+  subtotal         Decimal?  @default(0) @db.Decimal(12, 2)
+  discount         Decimal?  @default(0) @db.Decimal(12, 2)
+  grand_total      Decimal?  @default(0) @db.Decimal(12, 2)
+  payment_method   String?   @db.VarChar(50)
+  paid_amount      Decimal?  @default(0) @db.Decimal(12, 2)
+  change_amount    Decimal?  @default(0) @db.Decimal(12, 2)
+  created_at       DateTime? @default(now()) @db.Timestamp(6)
+  customer_id      Int?
+  payment_status   String?   @default("PAID") @db.VarChar(50)
+  remaining_amount Decimal?  @default(0) @db.Decimal(12, 2)
+  terms_days       Int?
+  transaction_type String?   @default("PAID") @db.VarChar(50)
+
+
+  actual_payment_target  Decimal? @default(0) @db.Decimal(12, 2)
+
+  // Jasa titipan/non-omzet yang ikut total tagihan dan piutang.
+  // Nilai ini tidak masuk grand_total, omzet, HPP, atau profit.
+  pass_through_total Decimal @default(0) @db.Decimal(12, 2)
+
+
+  // Fondasi COD. Existing sale tetap IMMEDIATE / NOT_REQUIRED.
+  payment_term    String @default("IMMEDIATE") @db.VarChar(30)
+  delivery_status String @default("NOT_REQUIRED") @db.VarChar(30)
+
+  // Beban THR yang sudah benar-benar EARNED dari transaksi ini.
+  // Nilai disinkronkan oleh trigger database dari ledger customer_thr_transactions.
+  // PENDING dan THR_PAYOUT tidak dihitung agar profit tidak terpotong ganda.
+  thr_expense_total Decimal @default(0) @db.Decimal(12, 2)
+
+  // OWNER dapat membatalkan THR produk per transaksi tanpa memutus customer/piutang.
+  product_thr_disabled       Boolean @default(false)
+  product_thr_disable_reason String?
+
+  due_date                  DateTime?                   @db.Timestamp(6)
+  cancelled_at              DateTime?                   @db.Timestamp(6)
+  cancel_reason             String?
+  customer_payments         customer_payments[]
+  returns                   returns[]
+  sale_items                sale_items[]
+  sale_print_items          sale_print_items[]
+  third_party_service_obligations third_party_service_obligations[]
+  settled_at                DateTime?                   @db.Timestamp(6)
+
+  // Khusus piutang lama / import tanpa detail item.
+  // Dipakai agar HPP dan gross profit tidak jatuh 0 saat invoice legacy dilunasi.
+  manual_hpp_amount Decimal? @default(0) @db.Decimal(12, 2)
+  manual_hpp_note   String?
+  is_legacy_debt    Boolean  @default(false)
+
+  users                     users?                      @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  exchange_transactions     exchange_transactions[]
+  customer_thr_transactions customer_thr_transactions[]
+  customers                 customers?                  @relation(fields: [customer_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+
+  sale_debt_adjustments sale_debt_adjustments[]
+  quarantine_items       quarantine_items[]
+
+  // Penjualan pengganti untuk exchange pembelian sebelum Bubiq.
+  legacy_exchange_transaction legacy_exchange_transactions?
+}
+
+model sale_debt_adjustments {
+  id              Int      @id @default(autoincrement())
+  sale_id         Int
+  customer_id     Int?
+  adjustment_type String   @db.VarChar(30)
+  total_amount    Decimal  @default(0) @db.Decimal(12, 2)
+  notes           String?
+  created_by      Int?
+  created_at      DateTime @default(now()) @db.Timestamp(6)
+
+  sales     sales      @relation(fields: [sale_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  customers customers? @relation(fields: [customer_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  users     users?     @relation(fields: [created_by], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  sale_debt_adjustment_items sale_debt_adjustment_items[]
+
+  @@index([sale_id])
+  @@index([customer_id])
+  @@index([created_at])
+}
+
+model sale_debt_adjustment_items {
+  id              Int      @id @default(autoincrement())
+  adjustment_id   Int
+  sale_item_id    Int?
+  product_id      Int
+  product_unit_id Int?
+  direction       String   @db.VarChar(10)
+  qty             Decimal  @db.Decimal(12, 2)
+  converted_qty   Decimal  @db.Decimal(12, 2)
+  unit_price      Decimal  @default(0) @db.Decimal(12, 2)
+  discount        Decimal  @default(0) @db.Decimal(12, 2)
+  total_amount    Decimal  @default(0) @db.Decimal(12, 2)
+  notes           String?
+  created_at      DateTime @default(now()) @db.Timestamp(6)
+
+  sale_debt_adjustments sale_debt_adjustments @relation(fields: [adjustment_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  sale_items            sale_items?           @relation(fields: [sale_item_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  products              products              @relation(fields: [product_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  product_units         product_units?        @relation(fields: [product_unit_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([adjustment_id])
+  @@index([sale_item_id])
+  @@index([product_id])
+}
+
+model suppliers {
+  id               Int                @id @default(autoincrement())
+  supplier_name    String             @db.VarChar(255)
+  // Kode unik stabil untuk nota otomatis supplier (tidak berubah saat nama diedit).
+  invoice_code     String?            @unique @db.VarChar(40)
+  phone            String?            @db.VarChar(50)
+  address          String?
+  notes            String?
+  is_active        Boolean            @default(true)
+  created_at       DateTime?          @default(now()) @db.Timestamp(6)
+  purchases        purchases[]
+  stock_batches    stock_batches[]
+  supplier_returns supplier_returns[]
+  supplier_invoice_counters supplier_invoice_counters[]
+  product_cost_references product_cost_references[]
+  quarantine_items quarantine_items[]
+}
+
+model supplier_returns {
+  id                      Int                       @id @default(autoincrement())
+  supplier_id             Int
+  return_number           String?                   @unique
+  total_return            Decimal                   @default(0) @db.Decimal(12, 2)
+  resolution_type         String?
+  /**
+   * REPLACEMENT
+   * CREDIT_NOTE
+   */
+  status                  String                    @default("PENDING")
+  /**
+   * PENDING
+   * RESOLVED
+   * CANCELLED
+   */
+  notes                   String?
+  created_by              Int?
+  resolved_at             DateTime?                 @db.Timestamp(6)
+  created_at              DateTime?                 @default(now()) @db.Timestamp(6)
+  suppliers               suppliers                 @relation(fields: [supplier_id], references: [id])
+  users                   users?                    @relation(fields: [created_by], references: [id])
+  supplier_return_items   supplier_return_items[]
+  supplier_return_credits supplier_return_credits[]
+}
+
+model supplier_return_items {
+  id                 Int     @id @default(autoincrement())
+  supplier_return_id Int
+  product_id         Int
+  quarantine_item_id Int?
+  qty                Decimal @db.Decimal(12, 2)
+  total              Decimal @db.Decimal(12, 2)
+  reason             String?
+
+  // Mempertahankan grup pompa/motor dan control box saat retur supplier.
+  parent_supplier_return_item_id Int?
+  product_component_id           Int?
+  item_role                      String @default("MAIN") @db.VarChar(20)
+
+  created_at              DateTime?                 @default(now()) @db.Timestamp(6)
+  supplier_returns        supplier_returns          @relation(fields: [supplier_return_id], references: [id], onDelete: Cascade)
+  products                products                  @relation(fields: [product_id], references: [id])
+  quarantine_item         quarantine_items?          @relation(fields: [quarantine_item_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  supplier_return_batches supplier_return_batches[]
+
+  parent_supplier_return_item     supplier_return_items?  @relation("SupplierReturnItemComponents", fields: [parent_supplier_return_item_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  component_supplier_return_items supplier_return_items[] @relation("SupplierReturnItemComponents")
+  product_component               product_components?     @relation(fields: [product_component_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([parent_supplier_return_item_id])
+  @@index([product_component_id])
+  @@index([quarantine_item_id])
+}
+
+model supplier_return_batches {
+  id                      Int                   @id @default(autoincrement())
+  supplier_return_item_id          Int
+  stock_batch_id                  Int?
+  purchase_item_id                Int?
+  quarantine_batch_allocation_id  Int?
+  product_id                      Int
+  qty                     Decimal               @db.Decimal(12, 2)
+  cost_price              Decimal               @db.Decimal(12, 2)
+  total_cost              Decimal               @db.Decimal(12, 2)
+  created_at              DateTime?             @default(now()) @db.Timestamp(6)
+  supplier_return_items   supplier_return_items @relation(fields: [supplier_return_item_id], references: [id], onDelete: Cascade)
+  stock_batches           stock_batches?        @relation(fields: [stock_batch_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  purchase_items          purchase_items?       @relation(fields: [purchase_item_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  quarantine_batch_allocation quarantine_batch_allocations? @relation(fields: [quarantine_batch_allocation_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  products                products              @relation(fields: [product_id], references: [id])
+
+  @@index([quarantine_batch_allocation_id])
+}
+
+model supplier_return_credits {
+  id                 Int              @id @default(autoincrement())
+  supplier_return_id Int
+  purchase_id        Int
+  amount             Decimal          @db.Decimal(12, 2)
+  created_at         DateTime?        @default(now()) @db.Timestamp(6)
+  supplier_returns   supplier_returns @relation(fields: [supplier_return_id], references: [id], onDelete: Cascade)
+  purchases          purchases        @relation(fields: [purchase_id], references: [id])
+}
+
+model customers {
+  id                        Int                         @id @default(autoincrement())
+  customer_name             String                      @db.VarChar(255)
+  phone                     String?                     @db.VarChar(50)
+  address                   String?
+  notes                     String?
+  is_active                 Boolean?                    @default(true)
+  created_at                DateTime?                   @default(now()) @db.Timestamp(6)
+  sales                     sales[]
+  exchange_transactions     exchange_transactions[]
+  customer_thr_transactions customer_thr_transactions[]
+  sale_debt_adjustments     sale_debt_adjustments[]
+  legacy_exchange_transactions legacy_exchange_transactions[]
+  quarantine_items             quarantine_items[]
+
+  customer_product_prices customer_product_prices[]
+}
+
+model customer_product_prices {
+  id                  Int       @id @default(autoincrement())
+  customer_id         Int
+  product_id          Int
+  product_unit_id     Int
+  unit_price          Decimal   @db.Decimal(14, 2)
+  reference_fifo_hpp  Decimal?  @db.Decimal(14, 2)
+  updated_by          Int?
+  created_at          DateTime  @default(now()) @db.Timestamp(6)
+  updated_at          DateTime  @updatedAt @db.Timestamp(6)
+
+  customers           customers      @relation(fields: [customer_id], references: [id], onDelete: Restrict)
+  products            products       @relation(fields: [product_id], references: [id], onDelete: Restrict)
+  product_units       product_units  @relation(fields: [product_unit_id], references: [id], onDelete: Restrict)
+
+  @@unique([customer_id, product_unit_id])
+  @@index([customer_id, product_id])
+}
+
+model purchases {
+  id                      Int                       @id @default(autoincrement())
+  supplier_id             Int
+  supplier_invoice        String?                   @db.VarChar(100)
+  // MANUAL untuk seluruh nota lama; AUTO hanya untuk nomor hasil sistem.
+  invoice_origin          String                    @default("MANUAL") @db.VarChar(10)
+  subtotal                Decimal                   @db.Decimal(14, 2)
+  discount                Decimal?                  @default(0) @db.Decimal(14, 2)
+
+  // Pajak supplier. NONE / EXCLUSIVE / INCLUSIVE / MANUAL.
+  tax_mode                String                    @default("NONE") @db.VarChar(20)
+  tax_base_amount         Decimal                   @default(0) @db.Decimal(14, 2)
+  tax_rate                Decimal                   @default(0) @db.Decimal(8, 4)
+  tax_amount              Decimal                   @default(0) @db.Decimal(14, 2)
+  rounding_adjustment     Decimal                   @default(0) @db.Decimal(14, 2)
+
+  // EXCLUDE_FROM_HPP / CAPITALIZE_TO_HPP.
+  tax_cost_mode           String                    @default("EXCLUDE_FROM_HPP") @db.VarChar(30)
+
+  grand_total             Decimal                   @db.Decimal(14, 2)
+  paid_amount             Decimal?                  @default(0) @db.Decimal(14, 2)
+  remaining_amount        Decimal                   @db.Decimal(14, 2)
+  payment_status          String                    @default("UNPAID") @db.VarChar(50)
+  due_date                DateTime?
+  notes                   String?
+  created_at              DateTime?                 @default(now()) @db.Timestamp(6)
+  terms_days              Int?
+  stock_batches           stock_batches[]
+  purchase_items          purchase_items[]
+  supplier_return_credits supplier_return_credits[]
+  purchase_payments       purchase_payments[]
+  suppliers               suppliers                 @relation(fields: [supplier_id], references: [id])
+}
+
+model purchase_items {
+  id          Int     @id @default(autoincrement())
+  purchase_id Int
+  product_id  Int
+  qty         Decimal @db.Decimal(12, 2)
+
+  // cost_price/total_price adalah nilai inventory/HPP setelah perlakuan PPN.
+  cost_price  Decimal @db.Decimal(14, 2)
+  total_price Decimal @db.Decimal(14, 2)
+
+  // Snapshot nominal asli pada nota supplier sebelum kapitalisasi PPN.
+  invoice_unit_cost Decimal? @db.Decimal(14, 2)
+  invoice_total     Decimal? @db.Decimal(14, 2)
+
+  // Item komponen dibuat sebagai baris pembelian nyata agar modal dan batch terpisah.
+  parent_purchase_item_id Int?
+  product_component_id    Int?
+  item_role               String @default("MAIN") @db.VarChar(20)
+
+  created_at              DateTime?                 @default(now()) @db.Timestamp(6)
+  stock_batches           stock_batches[]
+  supplier_return_batches supplier_return_batches[]
+  products                products                  @relation(fields: [product_id], references: [id])
+  purchases               purchases                 @relation(fields: [purchase_id], references: [id], onDelete: Cascade)
+
+  parent_purchase_item     purchase_items?     @relation("PurchaseItemComponents", fields: [parent_purchase_item_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  component_purchase_items purchase_items[]    @relation("PurchaseItemComponents")
+  product_component        product_components? @relation(fields: [product_component_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([parent_purchase_item_id])
+  @@index([product_component_id])
+}
+
+model purchase_payments {
+  id             Int       @id @default(autoincrement())
+  purchase_id    Int
+  payment_amount Decimal   @db.Decimal(12, 2)
+  payment_date   DateTime? @default(now()) @db.Timestamp(6)
+  payment_method String?
+  proof_image    String?
+  created_by     Int?
+  notes          String?
+  purchases      purchases @relation(fields: [purchase_id], references: [id], onDelete: Cascade)
+}
+
+model stock_movements {
+  id             Int       @id @default(autoincrement())
+  product_id     Int
+  user_id        Int?
+  reference_type String    @db.VarChar(50)
+  reference_id   Int?
+  movement_type  String    @db.VarChar(20)
+  qty            Decimal   @db.Decimal(12, 2)
+  before_stock   Decimal?  @db.Decimal(12, 2)
+  after_stock    Decimal?  @db.Decimal(12, 2)
+  notes          String?
+  created_at     DateTime? @default(now()) @db.Timestamp(6)
+  products       products  @relation(fields: [product_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users          users?    @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model users {
+  id         Int       @id @default(autoincrement())
+  name       String    @db.VarChar(100)
+  username   String    @unique @db.VarChar(100)
+  password   String
+  role       String    @db.VarChar(20)
+  is_active  Boolean?  @default(true)
+  avatar_url String?
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+
+  exchange_transactions exchange_transactions[]
+  returns               returns[]
+  sales                 sales[]
+  stock_movements       stock_movements[]
+
+  stock_adjustments stock_adjustments[]
+  stock_opname_sessions stock_opname_sessions[]
+
+  opened_cash_sessions   cash_sessions[] @relation("cash_session_opened_by")
+  closed_cash_sessions   cash_sessions[] @relation("cash_session_closed_by")
+  reopened_cash_sessions cash_sessions[] @relation("cash_session_reopened_by")
+  cash_entries           cash_entries[]
+
+  supplier_returns supplier_returns[]
+
+  activity_logs activity_logs[]
+
+  financial_entries          financial_entries[]
+  third_party_created_obligations third_party_service_obligations[]
+  third_party_created_events third_party_liability_events[]
+  sale_debt_adjustments      sale_debt_adjustments[]
+  product_cost_references    product_cost_references[]
+  legacy_exchange_transactions legacy_exchange_transactions[]
+
+  created_employees              employees[]                @relation("employee_created_by")
+  created_employee_attendances   employee_attendances[]     @relation("attendance_created_by")
+  created_employee_meal_payouts  employee_meal_payouts[]    @relation("meal_payout_created_by")
+  created_employee_advance_rows  employee_advance_ledger[]   @relation("advance_created_by")
+  created_payroll_periods        payroll_periods[]           @relation("payroll_period_created_by")
+  finalized_payroll_periods      payroll_periods[]           @relation("payroll_period_finalized_by")
+  created_employee_payrolls      employee_payrolls[]         @relation("employee_payroll_created_by")
+  finalized_employee_payrolls    employee_payrolls[]         @relation("employee_payroll_finalized_by")
+  paid_employee_payrolls         employee_payrolls[]         @relation("employee_payroll_paid_by")
+}
+
+model customer_payments {
+  id             Int       @id @default(autoincrement())
+  sale_id        Int
+  payment_amount Decimal   @db.Decimal(12, 2)
+  payment_date   DateTime? @default(now()) @db.Timestamp(6)
+  payment_method String?   @db.VarChar(50)
+  proof_image    String?
+  notes          String?
+  created_by     Int?
+
+  sales sales @relation(fields: [sale_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  third_party_liability_events third_party_liability_events[]
+
+  @@index([sale_id])
+}
+
+model cash_sessions {
+  id            Int      @id @default(autoincrement())
+  session_date  DateTime @db.Date
+  opening_cash  Decimal  @db.Decimal(12, 2)
+  closing_cash  Decimal? @db.Decimal(12, 2)
+  expected_cash Decimal? @db.Decimal(12, 2)
+  difference    Decimal? @db.Decimal(12, 2)
+
+  // Uang yang benar-benar diambil owner ketika sesi ditutup.
+  cash_withdrawn Decimal @default(0) @db.Decimal(12, 2)
+
+  // Uang fisik yang tetap ditinggalkan di laci untuk rekomendasi kas awal esok hari.
+  carry_forward_cash Decimal @default(0) @db.Decimal(12, 2)
+
+
+  // Bagian uang yang diambil dari laci saat tutup kas dan dipindahkan
+  // ke penyimpanan fisik THR, bukan ke Kas Simpanan.
+  thr_reserve_cash Decimal @default(0) @db.Decimal(12, 2)
+
+  // Snapshot final saat sesi ditutup. Semua field nullable agar data sesi lama
+  // tetap aman dan tidak dipaksa dihitung ulang setelah terjadi koreksi transaksi.
+  turnover_snapshot                Decimal? @db.Decimal(14, 2)
+  gross_profit_before_thr_snapshot Decimal? @db.Decimal(14, 2)
+  thr_amount_snapshot              Decimal? @db.Decimal(14, 2)
+  gross_profit_after_thr_snapshot  Decimal? @db.Decimal(14, 2)
+  daily_expense_snapshot           Decimal? @db.Decimal(14, 2)
+  net_profit_snapshot              Decimal? @db.Decimal(14, 2)
+  owner_deposit_snapshot           Decimal? @db.Decimal(14, 2)
+  physical_closing_cash_snapshot   Decimal? @db.Decimal(14, 2)
+  closing_cash_snapshot            Decimal? @db.Decimal(14, 2)
+  cash_difference_snapshot         Decimal? @db.Decimal(14, 2)
+  cashier_name_snapshot            String?  @db.VarChar(150)
+  whatsapp_sent_at                 DateTime? @db.Timestamp(6)
+
+  status    String @default("OPEN") @db.VarChar(20)
+  opened_by Int?
+  closed_by Int?
+
+  // Audit pembukaan kembali sesi kas pada tanggal yang sama.
+  reopen_count       Int       @default(0)
+  last_reopened_at   DateTime? @db.Timestamp(6)
+  last_reopened_by   Int?
+  last_reopen_reason String?
+
+  notes      String?
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+  closed_at  DateTime? @db.Timestamp(6)
+
+  difference_status String? @default("PENDING")
+  difference_note   String?
+
+  cash_entries cash_entries[]
+  opener       users?         @relation("cash_session_opened_by", fields: [opened_by], references: [id])
+  closer       users?         @relation("cash_session_closed_by", fields: [closed_by], references: [id])
+  reopener     users?         @relation("cash_session_reopened_by", fields: [last_reopened_by], references: [id], onDelete: SetNull)
+
+  employee_meal_payouts      employee_meal_payouts[]
+  employee_advance_ledger    employee_advance_ledger[]
+  employee_payrolls          employee_payrolls[]
+
+  @@unique([session_date])
+}
+
+model cash_entries {
+  id              Int       @id @default(autoincrement())
+  cash_session_id Int
+  entry_type      String    @db.VarChar(10)
+  category        String    @db.VarChar(50)
+  amount          Decimal   @db.Decimal(12, 2)
+  affect_profit   Boolean   @default(false)
+  affect_cash     Boolean   @default(true)
+  payment_method  String?   @default("CASH") @db.VarChar(50)
+  description     String?
+  reference_type  String?   @db.VarChar(50)
+  reference_id    Int?
+  created_by      Int?
+  created_at      DateTime? @default(now()) @db.Timestamp(6)
+
+  cash_sessions cash_sessions @relation(fields: [cash_session_id], references: [id], onDelete: Cascade)
+  users         users?        @relation(fields: [created_by], references: [id])
+
+  employee_meal_payouts employee_meal_payouts[]
+  employee_advance_rows employee_advance_ledger[]
+  employee_payrolls     employee_payrolls[]
+}
+
+model activity_logs {
+  id             Int       @id @default(autoincrement())
+  user_id        Int?
+  action         String    @db.VarChar(100)
+  description    String?
+  reference_type String?
+  reference_id   Int?
+  created_at     DateTime? @default(now()) @db.Timestamp(6)
+
+  users users? @relation(fields: [user_id], references: [id], onDelete: SetNull)
+}
+
+model stock_adjustments {
+  id Int @id @default(autoincrement())
+
+  product_id Int
+  user_id    Int?
+
+  system_stock   Decimal @db.Decimal(12, 2)
+  physical_stock Decimal @db.Decimal(12, 2)
+  difference     Decimal @db.Decimal(12, 2)
+
+  direction String @db.VarChar(10)
+  reason    String @db.VarChar(50)
+
+  total_cost  Decimal @default(0) @db.Decimal(14, 2)
+  impact_type String  @db.VarChar(30)
+
+  notes      String?
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+
+  products products                   @relation(fields: [product_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users    users?                     @relation(fields: [user_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  batches  stock_adjustment_batches[]
+
+  @@index([product_id])
+  @@index([user_id])
+  @@index([created_at])
+}
+
+model stock_adjustment_batches {
+  id Int @id @default(autoincrement())
+
+  stock_adjustment_id Int
+  stock_batch_id      Int
+
+  qty        Decimal @db.Decimal(12, 2)
+  cost_price Decimal @db.Decimal(12, 2)
+  total_cost Decimal @db.Decimal(14, 2)
+  direction  String  @db.VarChar(10)
+
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+
+  adjustment  stock_adjustments @relation(fields: [stock_adjustment_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  stock_batch stock_batches     @relation(fields: [stock_batch_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([stock_adjustment_id])
+  @@index([stock_batch_id])
+}
+
+model stock_batches {
+  id Int @id @default(autoincrement())
+
+  product_id       Int
+  supplier_id      Int?
+  purchase_id      Int?
+  purchase_item_id Int?
+
+  // Batch komponen menunjuk batch produk utama asalnya.
+  parent_stock_batch_id Int?
+  product_component_id  Int?
+  item_role             String @default("MAIN") @db.VarChar(20)
+
+  qty_in                       Decimal                        @db.Decimal(12, 2)
+  qty_remaining                Decimal                        @db.Decimal(12, 2)
+  cost_price                   Decimal                        @db.Decimal(12, 2)
+  created_at                   DateTime?                      @default(now()) @db.Timestamp(6)
+  sale_item_batches            sale_item_batches[]
+  return_item_batches          return_item_batches[]
+  supplier_return_batches      supplier_return_batches[]
+  exchange_return_item_batches exchange_return_item_batches[]
+  exchange_new_item_batches    exchange_new_item_batches[]
+  stock_adjustment_batches     stock_adjustment_batches[]
+  quarantine_batch_allocations quarantine_batch_allocations[]
+  products                     products                       @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  suppliers                    suppliers?                     @relation(fields: [supplier_id], references: [id])
+  purchases                    purchases?                     @relation(fields: [purchase_id], references: [id])
+  purchase_items               purchase_items?                @relation(fields: [purchase_item_id], references: [id])
+
+  parent_stock_batch      stock_batches?      @relation("StockBatchComponents", fields: [parent_stock_batch_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  component_stock_batches stock_batches[]     @relation("StockBatchComponents")
+  product_component       product_components? @relation(fields: [product_component_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([parent_stock_batch_id])
+  @@index([product_component_id])
+}
+
+model sale_item_batches {
+  id             Int @id @default(autoincrement())
+  sale_item_id   Int
+  stock_batch_id Int
+  product_id     Int
+
+  qty        Decimal @db.Decimal(12, 2)
+  cost_price Decimal @db.Decimal(12, 2)
+  total_cost Decimal @db.Decimal(12, 2)
+
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+
+  exchange_return_item_batches exchange_return_item_batches[]
+  return_item_batches          return_item_batches[]
+  quarantine_batch_allocations quarantine_batch_allocations[]
+  sale_items                   sale_items                     @relation(fields: [sale_item_id], references: [id], onDelete: Cascade)
+  stock_batches                stock_batches                  @relation(fields: [stock_batch_id], references: [id])
+  products                     products                       @relation(fields: [product_id], references: [id])
+}
+
+
+model legacy_exchange_transactions {
+  id                       Int       @id @default(autoincrement())
+  exchange_number          String    @unique @db.VarChar(100)
+  replacement_sale_id      Int       @unique
+  customer_id              Int?
+  legacy_purchase_date     DateTime? @db.Date
+  legacy_invoice_reference String?   @db.VarChar(150)
+
+  trade_in_credit   Decimal @db.Decimal(12, 2)
+  replacement_total Decimal @db.Decimal(12, 2)
+  difference_amount Decimal @db.Decimal(12, 2)
+  settlement_type   String  @db.VarChar(30)
+  payment_method    String? @db.VarChar(30)
+  refund_method     String? @db.VarChar(30)
+  cash_source       String? @db.VarChar(30)
+
+  quarantine_status String   @default("QUARANTINE") @db.VarChar(30)
+  notes             String?
+  created_by        Int?
+  created_at        DateTime @default(now()) @db.Timestamp(6)
+
+  replacement_sale sales     @relation(fields: [replacement_sale_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  customer         customers? @relation(fields: [customer_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  creator          users?     @relation(fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  return_items     legacy_exchange_return_items[]
+
+  @@index([customer_id, created_at])
+  @@index([quarantine_status, created_at])
+}
+
+model legacy_exchange_return_items {
+  id                 Int       @id @default(autoincrement())
+  legacy_exchange_id Int
+  product_id         Int?
+  product_name       String    @db.VarChar(255)
+  qty                Decimal   @default(1) @db.Decimal(12, 2)
+  original_price     Decimal   @default(0) @db.Decimal(12, 2)
+  credit_amount      Decimal   @db.Decimal(12, 2)
+  carrying_value     Decimal   @db.Decimal(12, 2)
+  recovery_value     Decimal?  @db.Decimal(12, 2)
+  condition_note     String?
+  inventory_status          String    @default("QUARANTINE") @db.VarChar(30)
+  resolution_note           String?
+  resolution_reference_type String?   @db.VarChar(40)
+  resolution_reference_id   Int?
+  resolved_by               Int?
+  resolved_at               DateTime? @db.Timestamp(6)
+  created_at                DateTime  @default(now()) @db.Timestamp(6)
+
+  legacy_exchange legacy_exchange_transactions @relation(fields: [legacy_exchange_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  product         products?                    @relation(fields: [product_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([legacy_exchange_id])
+  @@index([product_id])
+  @@index([inventory_status])
+  @@index([resolution_reference_type, resolution_reference_id])
+}
+
+
+model quarantine_items {
+  id Int @id @default(autoincrement())
+
+  product_id  Int
+  supplier_id Int?
+  customer_id Int?
+  sale_id     Int?
+
+  source_type String @db.VarChar(40)
+  source_id   Int?
+  source_line_id Int?
+
+  source_invoice_snapshot String? @db.VarChar(120)
+  customer_name_snapshot  String? @db.VarChar(255)
+  product_name_snapshot   String  @db.VarChar(255)
+  unit_name_snapshot      String? @db.VarChar(50)
+
+  source_qty    Decimal @db.Decimal(12, 2)
+  qty           Decimal @db.Decimal(12, 2)
+  remaining_qty Decimal @db.Decimal(12, 2)
+
+  reason_code       String @db.VarChar(40)
+  reason_note       String?
+  condition_code    String @default("UNINSPECTED") @db.VarChar(40)
+  customer_complaint String?
+  location_note     String?
+
+  // Posisi fisik barang: IN_STORE, AT_SUPPLIER, MIXED, atau RESOLVED.
+  physical_location String @default("IN_STORE") @db.VarChar(30)
+
+  // Asal pencatatan dan perlakuan stok untuk data lama/manual.
+  entry_mode              String @default("SYSTEM_FLOW") @db.VarChar(40)
+  stock_treatment         String @default("SYSTEM_MANAGED") @db.VarChar(40)
+  source_reference_status String @default("LINKED") @db.VarChar(50)
+
+  // Metadata ketika barang sudah dikirim ke supplier di luar alur transaksi lama.
+  supplier_sent_at          DateTime? @db.Timestamp(6)
+  external_return_reference String?   @db.VarChar(150)
+  proposed_return_value     Decimal?  @db.Decimal(14, 2)
+
+  status String @default("WAITING_INSPECTION") @db.VarChar(40)
+
+  cost_price_snapshot Decimal @default(0) @db.Decimal(14, 2)
+  total_cost_snapshot Decimal @default(0) @db.Decimal(14, 2)
+
+  inspection_note String?
+  inspected_by    Int?
+  inspected_at    DateTime? @db.Timestamp(6)
+
+  created_by Int?
+  created_at DateTime @default(now()) @db.Timestamp(6)
+  resolved_by Int?
+  resolved_at DateTime? @db.Timestamp(6)
+
+  products  products   @relation(fields: [product_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  suppliers suppliers? @relation(fields: [supplier_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  customers customers? @relation(fields: [customer_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sales     sales?     @relation(fields: [sale_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  batch_allocations      quarantine_batch_allocations[]
+  movements              quarantine_movements[]
+  supplier_return_items  supplier_return_items[]
+
+  @@index([status, created_at])
+  @@index([product_id, status])
+  @@index([supplier_id, status])
+  @@index([sale_id])
+  @@index([source_type, source_id])
+  @@index([physical_location, status])
+  @@unique([source_type, source_line_id])
+}
+
+model quarantine_batch_allocations {
+  id Int @id @default(autoincrement())
+
+  quarantine_item_id Int
+  product_id         Int
+  stock_batch_id     Int?
+  sale_item_batch_id Int?
+
+  qty           Decimal @db.Decimal(12, 2)
+  remaining_qty Decimal @db.Decimal(12, 2)
+  cost_price    Decimal @db.Decimal(14, 2)
+  total_cost    Decimal @db.Decimal(14, 2)
+
+  created_at DateTime @default(now()) @db.Timestamp(6)
+
+  quarantine_item quarantine_items @relation(fields: [quarantine_item_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  products        products         @relation(fields: [product_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  stock_batches   stock_batches?   @relation(fields: [stock_batch_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  sale_item_batches sale_item_batches? @relation(fields: [sale_item_batch_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  supplier_return_batches supplier_return_batches[]
+
+  @@index([quarantine_item_id])
+  @@index([stock_batch_id])
+  @@index([sale_item_batch_id])
+  @@index([product_id])
+}
+
+model quarantine_movements {
+  id Int @id @default(autoincrement())
+
+  quarantine_item_id Int
+  movement_type String @db.VarChar(50)
+  qty Decimal @db.Decimal(12, 2)
+
+  from_status String? @db.VarChar(40)
+  to_status   String? @db.VarChar(40)
+  reference_type String? @db.VarChar(50)
+  reference_id   Int?
+  notes String?
+
+  created_by Int?
+  created_at DateTime @default(now()) @db.Timestamp(6)
+
+  quarantine_item quarantine_items @relation(fields: [quarantine_item_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([quarantine_item_id, created_at])
+  @@index([reference_type, reference_id])
+}
+
+model exchange_transactions {
+  id                        Int      @id @default(autoincrement())
+  exchange_number           String   @unique
+  sale_id                   Int
+  customer_id               Int?
+  old_total                 Decimal  @db.Decimal(12, 2)
+  new_total                 Decimal  @db.Decimal(12, 2)
+  difference_amount         Decimal? @db.Decimal(12, 2)
+  suggested_difference      Decimal? @db.Decimal(12, 2)
+  manual_difference         Decimal? @db.Decimal(12, 2)
+  pricing_mode              String?  @default("MANUAL")
+  previous_paid_amount      Decimal?
+  previous_remaining_amount Decimal?
+  new_remaining_amount      Decimal?
+
+  previous_grand_total     Decimal?
+  new_grand_total          Decimal?
+  settlement_type          String
+  /**
+   * ADDITIONAL_PAYMENT
+   * REFUND
+   * EVEN
+   */
+  payment_method           String?
+  refund_method            String?
+  notes                    String?
+  created_by               Int?
+  created_at               DateTime?               @default(now())
+  sales                    sales                   @relation(fields: [sale_id], references: [id])
+  customers                customers?              @relation(fields: [customer_id], references: [id])
+  users                    users?                  @relation(fields: [created_by], references: [id])
+  exchange_return_items    exchange_return_items[]
+  exchange_new_items       exchange_new_items[]
+  exchange_settlement_mode String?                 @default("PAY_NOW") @db.VarChar(50)
+
+  // Status penyelesaian tambahan exchange dipisahkan dari status sale awal.
+  settlement_status String    @default("PAID") @db.VarChar(30)
+  paid_amount       Decimal   @default(0) @db.Decimal(12, 2)
+  remaining_amount  Decimal   @default(0) @db.Decimal(12, 2)
+  due_date          DateTime? @db.Timestamp(6)
+
+  // Jika tambahan exchange tidak tertagih, nilainya menjadi kerugian piutang.
+  written_off_amount Decimal   @default(0) @db.Decimal(12, 2)
+  written_off_reason String?
+  written_off_at     DateTime? @db.Timestamp(6)
+  written_off_by     Int?
+
+  @@index([settlement_status])
+  @@index([customer_id, settlement_status])
+}
+
+model exchange_return_items {
+  id                   Int  @id @default(autoincrement())
+  exchange_id          Int
+  sale_item_id         Int?
+  exchange_new_item_id Int?
+  product_id           Int
+
+  qty        Decimal @db.Decimal(12, 2)
+  unit_price Decimal @db.Decimal(12, 2)
+  total      Decimal @db.Decimal(12, 2)
+
+  created_at                   DateTime?                      @default(now()) @db.Timestamp(6)
+  exchange_return_item_batches exchange_return_item_batches[]
+  exchange_transactions        exchange_transactions          @relation(fields: [exchange_id], references: [id], onDelete: Cascade)
+  sale_items                   sale_items?                    @relation(fields: [sale_item_id], references: [id])
+  source_exchange_new_item     exchange_new_items?            @relation("ExchangeNewItemReturnSource", fields: [exchange_new_item_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  products                     products                       @relation(fields: [product_id], references: [id])
+
+  @@index([exchange_new_item_id])
+}
+
+model exchange_return_item_batches {
+  id                         Int  @id @default(autoincrement())
+  exchange_return_item_id    Int
+  sale_item_batch_id         Int?
+  exchange_new_item_batch_id Int?
+  stock_batch_id             Int
+  product_id                 Int
+
+  qty        Decimal @db.Decimal(12, 2)
+  cost_price Decimal @db.Decimal(12, 2)
+  total_cost Decimal @db.Decimal(12, 2)
+
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+
+  exchange_return_items        exchange_return_items     @relation(fields: [exchange_return_item_id], references: [id], onDelete: Cascade)
+  sale_item_batches            sale_item_batches?        @relation(fields: [sale_item_batch_id], references: [id])
+  source_exchange_new_item_batch exchange_new_item_batches? @relation("ExchangeNewItemBatchReturnSource", fields: [exchange_new_item_batch_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  stock_batches                stock_batches             @relation(fields: [stock_batch_id], references: [id])
+  products                     products                  @relation(fields: [product_id], references: [id])
+
+  @@index([exchange_new_item_batch_id])
+}
+
+model exchange_new_items {
+  id              Int  @id @default(autoincrement())
+  exchange_id     Int
+  product_id      Int
+  product_unit_id Int?
+
+  qty           Decimal @db.Decimal(12, 2)
+  unit_price    Decimal @db.Decimal(12, 2)
+  total         Decimal @db.Decimal(12, 2)
+  converted_qty Decimal @db.Decimal(12, 2)
+
+  // Snapshot reward produk baru saat exchange dibuat.
+  reward_amount_per_unit Decimal? @db.Decimal(12, 2)
+  reward_source          String?  @db.VarChar(40)
+
+  // Hubungan produk baru utama dengan control box pada exchange.
+  parent_exchange_new_item_id        Int?
+  product_component_id               Int?
+  classification_component_rule_id   Int?
+  item_role                          String @default("MAIN") @db.VarChar(20)
+  component_sale_mode_snapshot       String? @db.VarChar(30)
+  component_price_mode_snapshot      String? @db.VarChar(30)
+  component_print_mode_snapshot      String? @db.VarChar(30)
+  component_name_snapshot            String? @db.VarChar(255)
+
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+
+  exchange_new_item_batches exchange_new_item_batches[]
+  exchange_return_source_items exchange_return_items[] @relation("ExchangeNewItemReturnSource")
+  exchange_transactions     exchange_transactions       @relation(fields: [exchange_id], references: [id], onDelete: Cascade)
+  products                  products                    @relation(fields: [product_id], references: [id])
+  product_units             product_units?              @relation(fields: [product_unit_id], references: [id])
+
+  parent_exchange_new_item     exchange_new_items?  @relation("ExchangeNewItemComponents", fields: [parent_exchange_new_item_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  component_exchange_new_items exchange_new_items[] @relation("ExchangeNewItemComponents")
+  product_component              product_components? @relation(fields: [product_component_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  classification_component_rule product_classification_components? @relation(fields: [classification_component_rule_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([parent_exchange_new_item_id])
+  @@index([product_component_id])
+  @@index([classification_component_rule_id])
+}
+
+model exchange_new_item_batches {
+  id                   Int       @id @default(autoincrement())
+  exchange_new_item_id Int
+  stock_batch_id       Int
+  product_id           Int
+  qty                  Decimal   @db.Decimal(12, 2)
+  cost_price           Decimal   @db.Decimal(12, 2)
+  total_cost           Decimal   @db.Decimal(12, 2)
+  created_at           DateTime? @default(now()) @db.Timestamp(6)
+
+  exchange_new_items exchange_new_items @relation(fields: [exchange_new_item_id], references: [id], onDelete: Cascade)
+  exchange_return_source_batches exchange_return_item_batches[] @relation("ExchangeNewItemBatchReturnSource")
+  stock_batches      stock_batches      @relation(fields: [stock_batch_id], references: [id])
+  products           products           @relation(fields: [product_id], references: [id])
+}
+
+model customer_thr_transactions {
+  id Int @id @default(autoincrement())
+
+  customer_id Int
+  sale_id     Int?
+
+  qty    Decimal @db.Decimal(10, 2)
+  amount Decimal @db.Decimal(12, 2)
+
+  status           String @default("PENDING") @db.VarChar(30)
+  transaction_type String @default("SALE_EARN") @db.VarChar(50)
+
+  funding_source String @default("STORE_PROFIT") @db.VarChar(30)
+
+  source_type String? @db.VarChar(30)
+  source_id   Int?
+  notes       String?
+
+  created_at DateTime  @default(now())
+  earned_at  DateTime?
+
+  customers customers @relation(fields: [customer_id], references: [id])
+  sales     sales?    @relation(fields: [sale_id], references: [id])
+
+  @@unique([customer_id, source_type, source_id, transaction_type])
+  @@index([customer_id, status])
+  @@index([sale_id, status])
+  @@index([earned_at])
+}
+
+// ============================================================
+// AKUN KEUANGAN BISNIS
+// ============================================================
+
+model financial_accounts {
+  id           Int       @id @default(autoincrement())
+  code         String    @unique @db.VarChar(50)
+  name         String    @db.VarChar(100)
+  account_type String    @db.VarChar(30)
+  balance      Decimal   @default(0) @db.Decimal(14, 2)
+  is_active    Boolean   @default(true)
+  is_system    Boolean   @default(false)
+  created_at   DateTime? @default(now()) @db.Timestamp(6)
+  updated_at   DateTime  @updatedAt @db.Timestamp(6)
+
+  entries             financial_entries[]
+  employee_meal_payouts employee_meal_payouts[]
+  employee_advance_rows employee_advance_ledger[]
+  employee_payrolls     employee_payrolls[]
+
+  @@index([account_type])
+  @@index([is_active])
+}
+
+model financial_entries {
+  id             Int       @id @default(autoincrement())
+  account_id     Int
+  direction      String    @db.VarChar(10)
+  category       String    @db.VarChar(60)
+  amount         Decimal   @db.Decimal(14, 2)
+  balance_before Decimal   @db.Decimal(14, 2)
+  balance_after  Decimal   @db.Decimal(14, 2)
+  transfer_group String?   @db.VarChar(100)
+  reference_type String?   @db.VarChar(60)
+  reference_id   Int?
+  description    String?
+  created_by     Int?
+  created_at     DateTime? @default(now()) @db.Timestamp(6)
+
+  account financial_accounts @relation(fields: [account_id], references: [id], onDelete: Restrict)
+  creator users?             @relation(fields: [created_by], references: [id], onDelete: SetNull)
+
+  employee_meal_payouts employee_meal_payouts[]
+  employee_advance_rows employee_advance_ledger[]
+  employee_payrolls     employee_payrolls[]
+  third_party_liability_events third_party_liability_events[]
+
+  @@index([account_id, created_at])
+  @@index([reference_type, reference_id])
+  @@index([transfer_group])
+}
+
+
+model store_settings {
+  id             Int       @id
+  store_name     String    @default("Bubiq Retail") @db.VarChar(150)
+  store_address  String?
+  store_phone     String?   @db.VarChar(80)
+  owner_whatsapp String?   @db.VarChar(30)
+  store_email     String?   @db.VarChar(120)
+  store_logo_url  String?
+  invoice_prefix String?   @default("INV") @db.VarChar(30)
+  invoice_footer String?
+  created_at     DateTime? @default(now()) @db.Timestamp(6)
+  updated_at     DateTime  @updatedAt @db.Timestamp(6)
+}
+
+model printer_profiles {
+  id Int @id @default(autoincrement())
+
+  name         String @db.VarChar(100)
+  printer_type String @default("NCR_DOT_MATRIX") @db.VarChar(50)
+  /**
+   * NCR_DOT_MATRIX
+   * THERMAL
+   * PDF_A4
+   */
+
+  paper_width_mm  Decimal  @default(76) @db.Decimal(6, 2)
+  paper_height_mm Decimal? @db.Decimal(6, 2)
+
+  template String @default("NCR_COMPACT") @db.VarChar(50)
+  /**
+   * NCR_COMPACT
+   * THERMAL_58_COMPACT
+   * THERMAL_80_STANDARD
+   * PDF_A4_CORPORATE
+   */
+
+  show_logo Boolean @default(false)
+  logo_mode String  @default("TEXT_ONLY") @db.VarChar(50)
+  /**
+   * TEXT_ONLY
+   * IMAGE
+   * IMAGE_MONOCHROME
+   */
+
+  logo_size String @default("SMALL") @db.VarChar(20)
+  /**
+   * SMALL
+   * MEDIUM
+   * LARGE
+   */
+
+  font_family  String  @default("MONOSPACE") @db.VarChar(50)
+  font_size_pt Decimal @default(8.7) @db.Decimal(5, 2)
+  line_height  Decimal @default(1.15) @db.Decimal(5, 2)
+
+  margin_top_mm    Decimal @default(10) @db.Decimal(6, 2)
+  margin_right_mm  Decimal @default(5) @db.Decimal(6, 2)
+  margin_bottom_mm Decimal @default(10) @db.Decimal(6, 2)
+  margin_left_mm   Decimal @default(5) @db.Decimal(6, 2)
+
+  auto_cut Boolean @default(true)
+  copies   Int     @default(1)
+
+  is_default Boolean @default(false)
+  is_active  Boolean @default(true)
+
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+  updated_at DateTime  @updatedAt @db.Timestamp(6)
+
+  @@index([is_default])
+  @@index([is_active])
+}
+
+
+// ============================================================
+// KARYAWAN, UANG MAKAN, KASBON, DAN PENGGAJIAN
+// ============================================================
+
+model employees {
+  id                Int      @id @default(autoincrement())
+  employee_code     String   @unique @db.VarChar(30)
+  name              String   @db.VarChar(150)
+  base_salary       Decimal  @default(0) @db.Decimal(14, 2)
+  meal_rate         Decimal  @default(0) @db.Decimal(14, 2)
+  meal_payment_mode          String   @default("DAILY") @db.VarChar(30)
+  paid_leave_meal_days_per_month Int   @default(0)
+  commission_rate            Decimal  @default(0.01) @db.Decimal(8, 6)
+  advance_deduction_mode     String   @default("MANUAL") @db.VarChar(30)
+  advance_monthly_deduction  Decimal  @default(0) @db.Decimal(14, 2)
+  start_date        DateTime @db.Date
+  is_active         Boolean  @default(true)
+  notes             String?
+  created_by        Int?
+  created_at        DateTime @default(now()) @db.Timestamp(6)
+  updated_at        DateTime @updatedAt @db.Timestamp(6)
+
+  creator      users?                   @relation("employee_created_by", fields: [created_by], references: [id], onDelete: SetNull)
+  attendances  employee_attendances[]
+  meal_payouts employee_meal_payouts[]
+  advance_rows employee_advance_ledger[]
+  payroll_rows employee_payrolls[]
+
+  @@index([is_active, name])
+}
+
+model employee_attendances {
+  id                 Int      @id @default(autoincrement())
+  employee_id        Int
+  work_date          DateTime @db.Date
+  attendance_status  String   @default("PRESENT") @db.VarChar(30)
+  meal_entitlement   String   @default("FULL") @db.VarChar(20)
+  meal_rate_snapshot Decimal  @default(0) @db.Decimal(14, 2)
+  meal_amount        Decimal  @default(0) @db.Decimal(14, 2)
+  notes              String?
+  created_by         Int?
+  created_at         DateTime @default(now()) @db.Timestamp(6)
+  updated_at         DateTime @updatedAt @db.Timestamp(6)
+
+  employee employees @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+  creator  users?    @relation("attendance_created_by", fields: [created_by], references: [id], onDelete: SetNull)
+
+  @@unique([employee_id, work_date])
+  @@index([work_date])
+}
+
+model employee_payroll_payment_splits {
+  id                   Int       @id @default(autoincrement())
+  employee_payroll_id  Int
+  source_type          String    @db.VarChar(40)
+  amount               Decimal   @db.Decimal(14, 2)
+  payment_date         DateTime  @db.Date
+  cash_session_id      Int?
+  cash_entry_id        Int?
+  financial_account_id Int?
+  financial_entry_id   Int?
+  created_by           Int?
+  created_at           DateTime  @default(now()) @db.Timestamp(6)
+
+  payroll employee_payrolls @relation(fields: [employee_payroll_id], references: [id], onDelete: Cascade)
+
+  @@index([employee_payroll_id])
+  @@index([source_type, payment_date])
+  @@index([cash_entry_id])
+  @@index([financial_entry_id])
+}
+
+model employee_meal_payouts {
+  id                   Int      @id @default(autoincrement())
+  employee_id          Int
+  payout_date          DateTime @db.Date
+  amount               Decimal  @db.Decimal(14, 2)
+  source_type          String   @db.VarChar(40)
+  cash_session_id      Int?
+  cash_entry_id        Int?
+  financial_account_id Int?
+  financial_entry_id   Int?
+  employee_payroll_id  Int?
+  is_legacy_link       Boolean  @default(false)
+  notes                String?
+  created_by           Int?
+  created_at           DateTime @default(now()) @db.Timestamp(6)
+
+  employee          employees           @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+  cash_session      cash_sessions?      @relation(fields: [cash_session_id], references: [id], onDelete: SetNull)
+  cash_entry        cash_entries?       @relation(fields: [cash_entry_id], references: [id], onDelete: SetNull)
+  financial_account financial_accounts? @relation(fields: [financial_account_id], references: [id], onDelete: SetNull)
+  financial_entry   financial_entries?  @relation(fields: [financial_entry_id], references: [id], onDelete: SetNull)
+  payroll           employee_payrolls?  @relation(fields: [employee_payroll_id], references: [id], onDelete: SetNull)
+  creator           users?              @relation("meal_payout_created_by", fields: [created_by], references: [id], onDelete: SetNull)
+
+  @@index([employee_id, payout_date])
+  @@index([cash_entry_id])
+  @@index([financial_entry_id])
+}
+
+model employee_advance_ledger {
+  id                   Int      @id @default(autoincrement())
+  employee_id          Int
+  transaction_date     DateTime @db.Date
+  transaction_type     String   @db.VarChar(40)
+  direction            String   @db.VarChar(10)
+  amount               Decimal  @db.Decimal(14, 2)
+  source_type          String   @db.VarChar(40)
+  cash_session_id      Int?
+  cash_entry_id        Int?
+  financial_account_id Int?
+  financial_entry_id   Int?
+  employee_payroll_id  Int?
+  is_legacy_link       Boolean  @default(false)
+  notes                String?
+  created_by           Int?
+  created_at           DateTime @default(now()) @db.Timestamp(6)
+
+  employee          employees           @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+  cash_session      cash_sessions?      @relation(fields: [cash_session_id], references: [id], onDelete: SetNull)
+  cash_entry        cash_entries?       @relation(fields: [cash_entry_id], references: [id], onDelete: SetNull)
+  financial_account financial_accounts? @relation(fields: [financial_account_id], references: [id], onDelete: SetNull)
+  financial_entry   financial_entries?  @relation(fields: [financial_entry_id], references: [id], onDelete: SetNull)
+  payroll           employee_payrolls?  @relation(fields: [employee_payroll_id], references: [id], onDelete: SetNull)
+  creator           users?              @relation("advance_created_by", fields: [created_by], references: [id], onDelete: SetNull)
+
+  @@index([employee_id, transaction_date])
+  @@index([cash_entry_id])
+  @@index([financial_entry_id])
+}
+
+model payroll_periods {
+  id                Int       @id @default(autoincrement())
+  period_start      DateTime  @unique @db.Date
+  period_end        DateTime  @db.Date
+  status            String    @default("DRAFT") @db.VarChar(30)
+  turnover_snapshot Decimal   @default(0) @db.Decimal(16, 2)
+  created_by        Int?
+  finalized_by      Int?
+  finalized_at      DateTime? @db.Timestamp(6)
+  notes             String?
+  created_at        DateTime  @default(now()) @db.Timestamp(6)
+  updated_at        DateTime  @updatedAt @db.Timestamp(6)
+
+  creator   users? @relation("payroll_period_created_by", fields: [created_by], references: [id], onDelete: SetNull)
+  finalizer users? @relation("payroll_period_finalized_by", fields: [finalized_by], references: [id], onDelete: SetNull)
+  payrolls  employee_payrolls[]
+
+  @@index([status])
+}
+
+model employee_payrolls {
+  id                       Int       @id @default(autoincrement())
+  payroll_period_id        Int
+  employee_id              Int
+  base_salary_snapshot     Decimal   @default(0) @db.Decimal(14, 2)
+  present_days             Decimal   @default(0) @db.Decimal(8, 2)
+  meal_earned              Decimal   @default(0) @db.Decimal(14, 2)
+  meal_paid_before_payroll Decimal   @default(0) @db.Decimal(14, 2)
+  meal_due                 Decimal   @default(0) @db.Decimal(14, 2)
+  commission_rate_snapshot Decimal   @default(0) @db.Decimal(8, 6)
+  // Dasar omzet komisi diisi manual oleh Owner saat payroll.
+  // Tidak mengubah omzet laporan/transaksi toko.
+  commission_turnover_base Decimal   @default(0) @db.Decimal(16, 2)
+  // Nilai komisi hasil commission_turnover_base × commission_rate_snapshot.
+  commission_base          Decimal   @default(0) @db.Decimal(16, 2)
+  commission_adjustment    Decimal   @default(0) @db.Decimal(14, 2)
+  commission_final         Decimal   @default(0) @db.Decimal(14, 2)
+  advance_balance_before   Decimal   @default(0) @db.Decimal(14, 2)
+  advance_deduction        Decimal   @default(0) @db.Decimal(14, 2)
+  other_bonus              Decimal   @default(0) @db.Decimal(14, 2)
+  other_deduction          Decimal   @default(0) @db.Decimal(14, 2)
+  payroll_expense_amount   Decimal   @default(0) @db.Decimal(14, 2)
+  net_pay                  Decimal   @default(0) @db.Decimal(14, 2)
+  status                   String    @default("DRAFT") @db.VarChar(30)
+  payment_source           String?   @db.VarChar(40)
+  cash_session_id          Int?
+  cash_entry_id            Int?
+  financial_account_id     Int?
+  financial_entry_id       Int?
+  notes                    String?
+  created_by               Int?
+  finalized_by             Int?
+  paid_by                  Int?
+  finalized_at             DateTime? @db.Timestamp(6)
+  paid_at                  DateTime? @db.Timestamp(6)
+  created_at               DateTime  @default(now()) @db.Timestamp(6)
+  updated_at               DateTime  @updatedAt @db.Timestamp(6)
+
+  period            payroll_periods     @relation(fields: [payroll_period_id], references: [id], onDelete: Cascade)
+  employee          employees           @relation(fields: [employee_id], references: [id], onDelete: Restrict)
+  cash_session      cash_sessions?      @relation(fields: [cash_session_id], references: [id], onDelete: SetNull)
+  cash_entry        cash_entries?       @relation(fields: [cash_entry_id], references: [id], onDelete: SetNull)
+  financial_account financial_accounts? @relation(fields: [financial_account_id], references: [id], onDelete: SetNull)
+  financial_entry   financial_entries?  @relation(fields: [financial_entry_id], references: [id], onDelete: SetNull)
+  creator           users?              @relation("employee_payroll_created_by", fields: [created_by], references: [id], onDelete: SetNull)
+  finalizer         users?              @relation("employee_payroll_finalized_by", fields: [finalized_by], references: [id], onDelete: SetNull)
+  payer             users?              @relation("employee_payroll_paid_by", fields: [paid_by], references: [id], onDelete: SetNull)
+  meal_payouts      employee_meal_payouts[]
+  advance_rows      employee_advance_ledger[]
+  payment_splits    employee_payroll_payment_splits[]
+
+  @@unique([payroll_period_id, employee_id])
+  @@index([employee_id, status])
+  @@index([finalized_at])
+}
+
+// Urutan nota otomatis tersendiri untuk setiap supplier dan tahun pembelian.
+// Tahap 5: count-only immutable history after completion. Adjustments use the existing FIFO workflow.
+model stock_opname_sessions {
+  id                Int       @id @default(autoincrement())
+  period_type       String    @db.VarChar(10)
+  period_key        String    @db.VarChar(15)
+  label             String    @db.VarChar(150)
+  scope_category_id Int?
+  status            String    @default("DRAFT") @db.VarChar(20)
+  notes             String?
+  created_by        Int?
+  created_at        DateTime  @default(now()) @db.Timestamp(6)
+  completed_at      DateTime? @db.Timestamp(6)
+
+  creator users? @relation(fields: [created_by], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  items stock_opname_items[]
+
+  @@index([created_at])
+  @@index([status, period_key])
+}
+
+model stock_opname_items {
+  id            Int       @id @default(autoincrement())
+  session_id    Int
+  product_id    Int
+  sku           String    @db.VarChar(100)
+  product_name  String    @db.VarChar(255)
+  category_name String    @db.VarChar(100)
+  base_unit     String    @db.VarChar(50)
+  system_stock  Decimal   @db.Decimal(12, 2)
+  physical_stock Decimal? @db.Decimal(12, 2)
+  notes         String?
+  counted_at    DateTime? @db.Timestamp(6)
+
+  session stock_opname_sessions @relation(fields: [session_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  product products @relation(fields: [product_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([session_id, product_id])
+  @@index([session_id, counted_at])
+  @@index([product_id])
+}
+
+model supplier_invoice_counters {
+  supplier_id    Int
+  fiscal_year    Int
+  last_number    Int      @default(0)
+  suppliers      suppliers @relation(fields: [supplier_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([supplier_id, fiscal_year])
+}
+
+// Tahap 7C: aturan notifikasi stok. Produk tanpa row tidak diawasi (ON_DEMAND).
+model product_stock_policies {
+  product_id Int @id
+  policy String @default("ON_DEMAND") @db.VarChar(20)
+  alert_enabled Boolean @default(false)
+  min_alert_stock Decimal? @db.Decimal(12, 2)
+  updated_at DateTime @default(now()) @db.Timestamp(6)
+  updated_by Int?
+  products products @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  @@index([policy, alert_enabled])
+}
+
+// Commercial-only candidate: third-party services are obligations, not store revenue.
+// M2B3C1 creates NO database tables; a clean baseline is prepared in a later stage.
+// All events are append-only in the future service; NO cash/payment is applied here.
+model third_party_service_obligations {
+  id                 Int       @id @default(autoincrement())
+  sale_id            Int
+  sale_print_item_id Int?      @unique
+  payee_name         String    @db.VarChar(255)
+  service_name       String    @db.VarChar(255)
+  created_by         Int?
+  created_at         DateTime  @default(now()) @db.Timestamp(6)
+  updated_at         DateTime  @updatedAt @db.Timestamp(6)
+
+  sale       sales             @relation(fields: [sale_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  print_item sale_print_items? @relation(fields: [sale_print_item_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  creator    users?            @relation(fields: [created_by], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  entries    third_party_liability_events[]
+
+  @@index([sale_id])
+  @@index([payee_name])
+}
+
+// event_type: ASSESS, REDUCE, ALLOCATE, REMIT, REFUND.
+// ALLOCATE requires a real customer payment, REMIT/REFUND a real financial entry.
+// API and business rules will be wired only after cross-module reconciliation.
+model third_party_liability_events {
+  id                     Int      @id @default(autoincrement())
+  obligation_id          Int
+  event_type             String   @db.VarChar(20)
+  amount                 Decimal  @db.Decimal(14, 2)
+  customer_payment_id    Int?
+  financial_entry_id     Int?
+  idempotency_key        String?  @unique @db.VarChar(120)
+  notes                  String?
+  created_by             Int?
+  created_at             DateTime @default(now()) @db.Timestamp(6)
+
+  obligation       third_party_service_obligations @relation(fields: [obligation_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  customer_payment customer_payments?             @relation(fields: [customer_payment_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  financial_entry  financial_entries?             @relation(fields: [financial_entry_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  creator          users?                         @relation(fields: [created_by], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([obligation_id, created_at])
+  @@index([customer_payment_id])
+  @@index([financial_entry_id])
+}

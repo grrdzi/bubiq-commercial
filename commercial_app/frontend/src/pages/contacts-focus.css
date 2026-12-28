@@ -1,0 +1,43 @@
+/* M3E3 — Shared Focus visual styling for Customers + Suppliers only.
+   Presentation-only: existing API/CRUD, Owner/Staff guards, modals and pagination remain unchanged. */
+.bqf-contact-page { --bqc-border:#304948;--bqc-muted:#9cb9b4;--bqc-teal:#67dfc7;--bqc-deep:#142428; min-width:0; }
+.bqf-contact-page .bqf-contact-hero{display:flex;position:relative;isolation:isolate;align-items:flex-end;justify-content:space-between;gap:22px;
+  overflow:hidden;min-height:158px;padding:26px 28px;border:1px solid #2e4c49;border-radius:18px;background:radial-gradient(ellipse at 84% 15%,#1f65513a,transparent 50%),linear-gradient(115deg,#142629,#101e24)}
+.bqf-contact-page .bqf-contact-hero:after{content:"";position:absolute;z-index:-1;pointer-events:none;right:-80px;top:-135px;width:280px;height:280px;border-radius:50%;border:1px solid #5ce3c52b;box-shadow:0 0 0 45px #62e9c80a,0 0 0 95px #62e9c808}
+.bqf-contact-page .bqf-contact-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:13px;color:#6de1cb;letter-spacing:.16em;font-weight:750;font-size:10px}
+.bqf-contact-page .bqf-contact-eyebrow span{display:block;width:7px;height:7px;border-radius:50%;background:#72ead0;box-shadow:0 0 12px #53e9c4}
+.bqf-contact-page .bqf-contact-hero h1{color:#e9f6f2;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.045em;line-height:1.12;font-weight:700;margin:0}
+.bqf-contact-page .bqf-contact-hero p{color:#91b2ad;font-size:12px;line-height:1.8;margin-top:9px;max-width:600px}
+.bqf-contact-page .bqf-contact-hero .bqfd-btn{position:relative;z-index:1;flex-shrink:0}
+.bqf-contact-page .bqf-contact-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bqf-contact-page .bqf-contact-stats .bqfd-stat{min-height:126px;border-color:#2e4b49;background:linear-gradient(155deg,#192d30,#142328)}
+.bqf-contact-page .bqf-contact-stats .bqfd-stat-value{font-size:clamp(17px,1.5vw,23px);font-variant-numeric:tabular-nums}
+.bqf-contact-page .bqf-contact-toolbar{padding:15px 17px;border:1px solid #2e4b49;border-radius:15px;background:linear-gradient(120deg,#17292d,#142126)}
+.bqf-contact-page .bqf-contact-toolbar>div:first-child{border-color:#33524e!important}
+.bqf-contact-page .bqf-contact-toolbar>div:first-child button{border-radius:10px 10px 0 0;padding-inline:16px}
+.bqf-contact-page .bqf-contact-search{background:#0c1d22!important;border:1px solid #38524f!important;color:#e9f6f2!important;border-radius:10px!important;min-height:42px;font-size:12px!important;padding-left:34px!important}
+.bqf-contact-page .bqf-contact-search:focus{border-color:#6ce6ce!important;box-shadow:0 0 0 3px #56ddbc27}
+.bqf-contact-page .bqf-contact-toolbar button{border-radius:10px}
+.bqf-contact-page .bqf-contact-table{border:1px solid #2e4947!important;background:#142428;border-radius:16px;scrollbar-color:#3b5b55 transparent}
+.bqf-contact-page .bqf-contact-table table{border-collapse:separate;border-spacing:0}
+.bqf-contact-page .bqf-contact-table thead{background:#1d3233!important;backdrop-filter:none!important}
+.bqf-contact-page .bqf-contact-table th{color:#a3bfb7!important;border-color:#31514b!important;padding-top:14px!important;padding-bottom:14px!important;letter-spacing:.08em}
+.bqf-contact-page .bqf-contact-table td{padding-top:13px!important;padding-bottom:13px!important}
+.bqf-contact-page .bqf-contact-table tr:hover td{background:#203836}
+.bqf-contact-page .bqf-contact-table .number-display{font-variant-numeric:tabular-nums}
+.bqf-contact-page button:focus-visible,.bqf-contact-page input:focus-visible{outline:2px solid #6ce4c9;outline-offset:3px}
+@media(max-width:1120px){.bqf-contact-page .bqf-contact-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.bqf-contact-page .bqf-contact-hero{padding:20px;align-items:stretch;flex-direction:column;min-height:0;gap:16px}.bqf-contact-page .bqf-contact-hero .bqfd-btn{width:100%;justify-content:center}.bqf-contact-page .bqf-contact-stats{gap:8px}.bqf-contact-page .bqf-contact-stats .bqfd-stat{min-height:118px;padding:13px}.bqf-contact-page .bqf-contact-toolbar{padding:12px}.bqf-contact-page .bqf-contact-table th,.bqf-contact-page .bqf-contact-table td{padding-left:9px!important;padding-right:9px!important}}
+/* Light mode preserves readable contrast.  Specificity is intentionally scoped. */
+:root[data-theme="light"] .bqf-contact-page .bqf-contact-hero,.light .bqf-contact-page .bqf-contact-hero{background:linear-gradient(115deg,#e2f2eb,#d4eae2);border-color:#b6d4c8}
+:root[data-theme="light"] .bqf-contact-page .bqf-contact-hero h1,.light .bqf-contact-page .bqf-contact-hero h1{color:#183d35}
+:root[data-theme="light"] .bqf-contact-page .bqf-contact-hero p,.light .bqf-contact-page .bqf-contact-hero p{color:#526f69}
+:root[data-theme="light"] .bqf-contact-page .bqf-contact-eyebrow,.light .bqf-contact-page .bqf-contact-eyebrow{color:#1b7c6b}
+:root[data-theme="light"] .bqf-contact-page .bqf-contact-stats .bqfd-stat,.light .bqf-contact-page .bqf-contact-stats .bqfd-stat{background:#f5fbf8;border-color:#c7ddd3}
+:root[data-theme="light"] .bqf-contact-page .bqf-contact-toolbar,.light .bqf-contact-page .bqf-contact-toolbar{background:#f5faf8;border-color:#c7ddd3}
+:root[data-theme="light"] .bqf-contact-page .bqf-contact-search,.light .bqf-contact-page .bqf-contact-search{background:#fff!important;border-color:#bdd6cb!important;color:#193c32!important}
+:root[data-theme="light"] .bqf-contact-page .bqf-contact-table,.light .bqf-contact-page .bqf-contact-table{background:#fff;border-color:#c7ddd3!important}
+:root[data-theme="light"] .bqf-contact-page .bqf-contact-table thead,.light .bqf-contact-page .bqf-contact-table thead{background:#e5f2ed!important}
+:root[data-theme="light"] .bqf-contact-page .bqf-contact-table th,.light .bqf-contact-page .bqf-contact-table th{color:#426159!important;border-color:#c4ddd2!important}
+:root[data-theme="light"] .bqf-contact-page .bqf-contact-table tr:hover td,.light .bqf-contact-page .bqf-contact-table tr:hover td{background:#eaf5f0}
+@media(prefers-reduced-motion:reduce){.bqf-contact-page,.bqf-contact-page *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
